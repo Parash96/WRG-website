@@ -1,0 +1,6 @@
+{
+  "name": "file-tree",
+  "version": "0.1.0",
+  "description": "A side pane with a live file tree of Claude's working directory; /tree toggles it.",
+  "types": "./types/index.d.ts"
+}
