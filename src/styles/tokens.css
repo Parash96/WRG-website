@@ -1,0 +1,40 @@
+:root {
+  /* Colour */
+  --ivory: #F6F3EC;
+  --paper: #FBFAF6;
+  --limestone: #E7E1D5;
+  --line: #DCD4C4;
+  --ink: #1C1B19;
+  --graphite: #5E5A52;
+  --gold: #C8A05A;
+  --gold-deep: #7A5C26;
+
+  /* Type families */
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .7, .1, 1);
+
+  /* Fluid type scale */
+  --fs-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --fs-sm: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-md: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --fs-lg: clamp(1.4rem, 1.2rem + 0.9vw, 1.9rem);
+  --fs-xl: clamp(1.9rem, 1.5rem + 1.9vw, 2.9rem);
+  --fs-2xl: clamp(2.5rem, 1.8rem + 3.4vw, 4.6rem);
+  --fs-3xl: clamp(3.1rem, 2rem + 5.2vw, 6.8rem);
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+  --space-section: clamp(5rem, 4rem + 6vw, 9rem);
+}
