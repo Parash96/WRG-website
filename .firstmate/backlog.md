@@ -5,3 +5,4 @@
 - [done (retired)] T3 motion layer — crew-motion/sonnet — after T2
 - [done (retired)] T4 QA — crew-qa/sonnet — report .firstmate/reports/t4-qa.md
 - [done (retired)] T5 QA fixes — crew-fix/sonnet/fm/wrg-site
+- [done (retired)] T6 trim (captain follow-up) — crew-trim/sonnet/fm/wrg-site
