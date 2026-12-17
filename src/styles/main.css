@@ -1,1 +1,8 @@
-/* Layout and component styles land in T2. Tokens and reset only for now. */
+@import './layout.css';
+@import './nav.css';
+@import './hero.css';
+@import './about.css';
+@import './values.css';
+@import './sectors.css';
+@import './partners.css';
+@import './contact.css';
