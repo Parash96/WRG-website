@@ -15,17 +15,41 @@ export function init() {
   q('.hero-title').style.visibility = 'visible';
   gsap.set(img, { scale: 1.18 });
 
+  // The arch: a clip-path inset with rounded top corners (never border-radius or width). It wipes up
+  // on entrance, then on scroll the frame grows and the arch opens out.
+  const frame = q('.hero-media');
+  const vis = q('.hero-visual');
+  const R = () => Math.round(frame.offsetWidth / 2);
+  const arch = (top, r) => `inset(${top}% 0% 0% 0% round ${r}px ${r}px 0px 0px)`;
+  gsap.set(frame, { clipPath: arch(100, R()) });
+
   // Scroll: image drifts inside its frame, headline drifts up and fades.
   const area = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
   gsap.fromTo(img, { yPercent: 0 }, { yPercent: 7, ease: 'none', scrollTrigger: area });
   gsap.to('.hero-copy', { yPercent: -6, opacity: 0.2, ease: 'none', scrollTrigger: { ...area, end: 'bottom 20%' } });
 
+  // After the entrance: scrolling opens the arch (radius shrinks, frame scales toward the right edge).
+  let opened = false;
+  function openArch() {
+    if (opened) return;
+    opened = true;
+    gsap.fromTo(frame, { clipPath: () => arch(0, R()) }, {
+      clipPath: arch(0, 28), ease: 'none', immediateRender: false,
+      scrollTrigger: { ...area, end: 'bottom 30%', invalidateOnRefresh: true },
+    });
+    gsap.fromTo(vis, { scale: 1 }, {
+      scale: rich ? 1.16 : 1.06, transformOrigin: rich ? '100% 60%' : '50% 100%', ease: 'none', immediateRender: false,
+      scrollTrigger: { ...area, end: 'bottom 30%' },
+    });
+  }
+
   return {
     play() {
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-      tl.to('.hero-media', { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut' }, 0)
+      tl.to(frame, { clipPath: arch(0, R()), duration: 1.3, ease: 'power3.inOut' }, 0)
         .to(img, { scale: 1, duration: 1.6, ease: 'power3.out' }, 0)
-        .to(spans, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.08 }, 0.2);
+        .to(spans, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.08 }, 0.2)
+        .call(openArch, null, 1.35);
       if (!rich) return tl;
       tl.fromTo('.hero .eyebrow', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.1)
         .fromTo('.hero-lede', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 0.5)

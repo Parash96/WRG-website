@@ -1,4 +1,4 @@
-.partnerships { padding-block: var(--space-section); background: var(--stone); }
+.partnerships { padding-block: var(--space-section); background: linear-gradient(180deg, var(--stone) 0, var(--champagne) 8%, var(--champagne) 84%, rgba(239,230,214,0)); }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
 .card { display: flex; flex-direction: column; transition: transform .5s var(--ease); }
 .card:hover { transform: translateY(-2px); }

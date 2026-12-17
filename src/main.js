@@ -20,6 +20,10 @@ import { init as initValues } from './js/values.js';
 import { init as initIntro } from './js/intro.js';
 import { init as initBackground } from './js/background.js';
 import { init as initMagnet } from './js/magnet.js';
+import { init as initCursor } from './js/cursor.js';
+import { init as initBand } from './js/band.js';
+import { init as initContours } from './js/contours.js';
+import { init as initNav } from './js/nav.js';
 
 initMenu();
 initSmooth();
@@ -38,7 +42,7 @@ const refresh = () => { clearTimeout(refreshTimer); refreshTimer = setTimeout(()
 // Non-critical ornament waits for idle moments after first paint, one small task each.
 const idle = fn => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 200));
 requestAnimationFrame(() => setTimeout(() => {
-  idle(() => { initBackground(); idle(() => { initMagnet(); idle(() => { refresh(); }); }); });
+  idle(() => { initBackground(); idle(() => { initMagnet(); initNav(); initBand(); idle(() => { initContours(); initCursor(); idle(() => { refresh(); }); }); }); });
 }, 0));
 
 if (!reduced) {

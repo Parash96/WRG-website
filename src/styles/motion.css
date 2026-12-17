@@ -4,6 +4,7 @@
 @keyframes hero-fade { to { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal="lines"],
+  .js [data-reveal="chars"],
   .js .hero-title { visibility: hidden; }
   .js .hero .eyebrow, .js .hero-lede, .js .scroll-cue { opacity: 0; }
   /* Phones and touch: the supporting copy fades in by CSS alone, so first paint never waits on JS. */
@@ -12,11 +13,11 @@
     .js .hero-lede { opacity: 1; }
     .js .scroll-cue { animation-delay: .25s; }
   }
-  .js .hero-media { clip-path: inset(100% 0 0 0); }
+  .js .hero-media { clip-path: inset(100% 0% 0% 0% round 999px 999px 0px 0px); border-radius: 0; }
   .js .media:not(.hero-media):not(.values .media):not(.sectors .media) { clip-path: inset(0 0 100% 0); }
   .js .about-lead .w { opacity: .5; display: inline-block; will-change: opacity; }
   .js .about-lead em .w { opacity: .75; }
-  .js .about .rule, .js .partnerships .rule, .js .contact .rule { transform: scaleX(0); }
+  .js .sec-rule { transform: scaleX(0); }
 
   /* Frames are oversized so image parallax and skew never expose an edge. */
   .media.is-par img { height: 116%; margin-top: -8%; will-change: transform; }
@@ -28,7 +29,6 @@
   .intro { will-change: clip-path; }
 
   /* Background */
-  .bg-light { will-change: transform; }
 
   /* Magnetic button: GSAP owns transform, CSS keeps colour and shadow. */
   .btn.is-magnetic { transition: background-color .35s var(--ease), box-shadow .35s var(--ease), scale .2s var(--ease); will-change: transform; }

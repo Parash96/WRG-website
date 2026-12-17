@@ -1,4 +1,5 @@
-.nav { position: fixed; inset: 0 0 auto 0; z-index: 60; height: var(--nav-h); border-bottom: 1px solid transparent; transition: background-color .45s var(--ease), border-color .45s var(--ease), height .45s var(--ease); }
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 60; height: var(--nav-h); border-bottom: 1px solid transparent; transition: background-color .45s var(--ease), border-color .45s var(--ease), height .45s var(--ease), transform .55s var(--ease); }
+.nav.is-hidden { transform: translateY(-100%); }
 .nav.is-scrolled { height: 70px; background: color-mix(in srgb, var(--ivory) 94%, transparent); border-bottom-color: var(--line); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
 .nav-links ul { display: flex; gap: clamp(1.75rem, 3.4vw, 3.25rem); list-style: none; margin: 0; padding: 0; }
