@@ -23,7 +23,7 @@ export function init() {
     sectors.parentNode.insertBefore(runway, sectors);
     runway.appendChild(sectors);
     sectors.classList.add('is-horizontal');
-    panels.forEach(p => { p.querySelector('img').loading = 'eager'; p.querySelector('.media').classList.add('is-par'); });
+    panels.forEach(p => { const img = p.querySelector('img'); if (!img) return; img.loading = 'eager'; p.querySelector('.media').classList.add('is-par'); });
 
     const bar = document.createElement('div');
     bar.className = 'sectors-progress';
@@ -55,7 +55,9 @@ export function init() {
     const st = move.scrollTrigger;
 
     panels.forEach(p => {
-      gsap.fromTo(p.querySelector('img'), { xPercent: -6 }, {
+      const img = p.querySelector('.media img');
+      if (!img) return; // typographic panels have no photo to drift
+      gsap.fromTo(img, { xPercent: -6 }, {
         xPercent: 6, ease: 'none',
         scrollTrigger: { trigger: p, containerAnimation: move, start: 'left right', end: 'right left', scrub: true },
       });
@@ -89,8 +91,9 @@ export function init() {
   mm.add(STACK, () => {
     panels.forEach(p => {
       const frame = p.querySelector('.media'), img = frame.querySelector('img');
-      frame.classList.add('is-par');
       gsap.to(frame, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power4.inOut', scrollTrigger: { trigger: frame, start: 'top 85%', once: true } });
+      if (!img) return;
+      frame.classList.add('is-par');
       gsap.fromTo(img, { scale: 1.15 }, { scale: 1, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: frame, start: 'top 85%', once: true } });
       gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } });
     });

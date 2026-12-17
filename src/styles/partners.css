@@ -7,24 +7,6 @@
 .card .h3 { margin-top: .8rem; font-size: var(--fs-lg); }
 .card p:last-child { margin-top: 1rem; }
 
-.principals { padding-block: var(--space-section); overflow: hidden; }
-.principals .sec-head { margin-bottom: clamp(2.5rem, 4vw, 3.5rem); }
-
-/* Static fallback: a wrapped grid, the duplicate set hidden. */
-.marquee { padding-inline: var(--gutter); max-width: var(--wrap); margin-inline: auto; }
-.marquee + .marquee { margin-top: 1rem; }
-.marquee-set { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem clamp(.75rem, 1.6vw, 2rem); }
-.marquee-set li { display: flex; align-items: center; justify-content: center; min-height: 88px; padding: 0 clamp(.25rem, .8vw, .75rem); }
-.marquee-set img { width: auto; max-width: none; filter: grayscale(1) contrast(.9); opacity: .65; transition: filter .5s var(--ease), opacity .5s var(--ease); }
-.marquee-set li:hover img { filter: none; opacity: 1; }
-.marquee-dup { display: none; }
-
-/* Live marquee (class added by T3). T3 must not duplicate the set again. */
-.marquee.is-live { max-width: none; padding-inline: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee.is-live .marquee-track { display: flex; width: max-content; will-change: transform; }
-.marquee.is-live .marquee-set { flex: none; flex-wrap: nowrap; gap: 0 clamp(2.5rem, 5vw, 5rem); padding-right: clamp(2.5rem, 5vw, 5rem); justify-content: flex-start; }
-.marquee.is-live .marquee-dup { display: flex; }
-
 @media (max-width: 1024px) {
   .cards { grid-template-columns: 1fr; gap: 3.5rem; }
   .card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 2.5rem; align-content: start; }
@@ -34,5 +16,4 @@
 @media (max-width: 640px) {
   .card { display: flex; }
   .card-tag { margin-top: 1.5rem; }
-  .marquee-set li { min-height: 72px; }
 }

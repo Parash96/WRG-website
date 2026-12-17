@@ -36,9 +36,6 @@
   .btn.is-magnetic { transition: background-color .35s var(--ease), box-shadow .35s var(--ease), scale .2s var(--ease); will-change: transform; }
   .btn.is-magnetic:hover { transform: none; }
   .btn.is-magnetic:active { transform: none; scale: .985; }
-
-  /* Marquee: tracks are driven by GSAP */
-  .marquee.is-live .marquee-track { transform: translate3d(0, 0, 0); }
 }
 
 /* Sectors progress (desktop pinned only; element created by sectors.js) */

@@ -16,7 +16,6 @@ import { init as initSmooth, reduced } from './js/smooth.js';
 import { init as initHero } from './js/hero.js';
 import { init as initReveals } from './js/reveals.js';
 import { init as initSectors } from './js/sectors.js';
-import { init as initMarquee } from './js/marquee.js';
 import { init as initIntro } from './js/intro.js';
 import { init as initBackground } from './js/background.js';
 import { init as initMagnet } from './js/magnet.js';
@@ -37,7 +36,7 @@ const refresh = () => { clearTimeout(refreshTimer); refreshTimer = setTimeout(()
 // Non-critical ornament waits for idle moments after first paint, one small task each.
 const idle = fn => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 200));
 requestAnimationFrame(() => setTimeout(() => {
-  idle(() => { initBackground(); idle(() => { initMagnet(); idle(() => { initMarquee(); refresh(); }); }); });
+  idle(() => { initBackground(); idle(() => { initMagnet(); idle(() => { refresh(); }); }); });
 }, 0));
 
 if (!reduced) {

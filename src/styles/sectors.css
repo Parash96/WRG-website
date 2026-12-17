@@ -39,3 +39,10 @@
   .panel:nth-child(even) .panel-media, .panel:nth-child(even) .panel-body { order: 0; }
   .panel-media { aspect-ratio: 4 / 3; }
 }
+
+/* Typographic frame: for sectors without a photograph. Same size and reveal as an image frame. */
+.media--type { display: flex; flex-direction: column; justify-content: flex-end; gap: .6rem; padding: clamp(1.5rem, 3.2vw, 3rem); background: var(--limestone); }
+.media--type .type-mark { position: absolute; right: -9%; top: 50%; width: 78%; height: auto; transform: translateY(-50%); color: var(--gold); opacity: .12; pointer-events: none; }
+.media--type .type-fig, .media--type .type-cap { position: relative; margin: 0; }
+.media--type .type-fig { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.6rem); line-height: 1.08; letter-spacing: -.015em; color: var(--gold-deep); }
+.media--type .type-cap { padding-top: 1rem; border-top: 1px solid rgba(122,92,38,.35); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--graphite); }
