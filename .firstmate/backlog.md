@@ -12,4 +12,4 @@
 - [done (retired)] T10 about v3 wall + hero restored — decf916
 - [done (retired)] T11 drum — 55f41ca
 - [done (retired)] T12 logo cursor + ambient — a5449b6
-- [running] T13 integration perf + polish — sonnet/fm/wrg-site
+- [done (retired)] T13 integration — b99ed52
