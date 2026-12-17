@@ -91,7 +91,8 @@ function build(root) {
   };
 
   // --- visibility / pause
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '80px 0px' }).observe(stage);
+  // Off-screen the stage is visibility:hidden, so its ~90 composited layers (cards, backs, photos) are released.
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; stage.classList.toggle('is-off', !visible); }, { rootMargin: '120px 0px' }).observe(stage);
 
   // --- pointer: gentle nudge (fine pointers) and touch drag with inertia
   if (fine) {

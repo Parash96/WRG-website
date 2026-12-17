@@ -1,3 +1,4 @@
+import { gsap } from 'gsap';
 import { reduced } from './smooth.js';
 
 // "Gilded aurora": soft radial-gradient blobs on one small canvas, drawn at a quarter of the viewport
@@ -44,17 +45,17 @@ export function init() {
   cv.classList.add('is-on');
   if (reduced) { addEventListener('resize', () => { size(); draw(0); }); return; }
 
-  let raf = 0, last = 0;
-  const loop = now => {
-    raf = requestAnimationFrame(loop);
+  // One gsap.ticker callback (shared with Lenis and the other systems), ~30fps. It returns early when the
+  // canvas is off-screen or the tab is hidden.
+  let on = true, last = 0;
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(cv);
+  gsap.ticker.add(() => {
+    if (!on || document.hidden) return;
+    const now = performance.now();
     if (now - last < 33) return;
     last = now;
     draw(now);
-  };
-  const start = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(loop); };
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  });
   let rt;
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); draw(performance.now()); }, 150); });
-  start();
 }

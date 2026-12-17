@@ -132,14 +132,6 @@
       "licence": "Unsplash License"
     }
   },
-  "about": {
-    "src": "/img/about-1200.webp",
-    "srcset": "/img/about-1200.webp 1200w, /img/about-600.webp 600w",
-    "width": 1200,
-    "height": 1800,
-    "alt": "Golden spire and painted eyes of the Swayambhunath stupa against the sky, with prayer flags",
-    "credit": "White Rock Group"
-  },
   "values": {
     "src": "/img/values-2400.webp",
     "srcset": "/img/values-2400.webp 2400w, /img/values-1200.webp 1200w",

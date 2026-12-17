@@ -20,7 +20,7 @@ All stock images are used under the [Unsplash License](https://unsplash.com/lice
 
 ## Profile images
 
-`about` and `values` come from the White Rock Group company profile and are (c) White Rock Group.
+`values` (Kathmandu temple roofs) and the Swayambhunath stupa photograph (used only as a cropped thumbnail in the picture drum, `public/img/drum/d13-about.webp`) come from the White Rock Group company profile and are (c) White Rock Group. The wall and drum thumbnails (`public/img/wall`, `public/img/drum`) are cropped, re-encoded derivatives of the photographs credited above.
 
 ## Logo
 

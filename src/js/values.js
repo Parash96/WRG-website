@@ -123,14 +123,20 @@ export function init() {
       });
     }
     rows.forEach(r => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: r.li, start: 'top 88%', once: true } });
-      const split = new SplitText(r.title, { type: 'chars' });
-      gsap.set(r.title, { opacity: 1 });
-      gsap.set(split.chars, { opacity: 0, yPercent: 70, rotateX: -50, transformOrigin: '0% 100%', transformPerspective: 500 });
-      tl.to(r.rule, { scaleX: 1, duration: 1.2, ease: 'power3.inOut' }, 0)
-        .to(split.chars, { opacity: 1, yPercent: 0, rotateX: 0, duration: 0.9, ease: 'power3.out', stagger: 0.018, onComplete: () => split.revert() }, 0.1)
-        .fromTo(r.no, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.15)
-        .fromTo(r.icon, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.6)' }, 0.3);
+      // Split and animate only when the row enters: no per-character layers sit around before that.
+      ScrollTrigger.create({
+        trigger: r.li, start: 'top 88%', once: true,
+        onEnter: () => {
+          const tl = gsap.timeline();
+          const split = new SplitText(r.title, { type: 'chars' });
+          gsap.set(r.title, { opacity: 1 });
+          gsap.set(split.chars, { opacity: 0, yPercent: 70, rotateX: -50, transformOrigin: '0% 100%', transformPerspective: 500 });
+          tl.to(r.rule, { scaleX: 1, duration: 1.2, ease: 'power3.inOut' }, 0)
+            .to(split.chars, { opacity: 1, yPercent: 0, rotateX: 0, duration: 0.9, ease: 'power3.out', stagger: 0.018, onComplete: () => split.revert() }, 0.1)
+            .fromTo(r.no, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.15)
+            .fromTo(r.icon, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.6)' }, 0.3);
+        },
+      });
     });
   });
 }

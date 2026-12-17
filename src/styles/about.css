@@ -39,12 +39,12 @@
 .about-veil {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(var(--veil), .97) 0, rgba(var(--veil), .85) 12%, rgba(var(--veil), 0) 26%),
+    linear-gradient(180deg, rgba(var(--veil), 1) 0, rgba(var(--veil), .85) 12%, rgba(var(--veil), 0) 26%),
     linear-gradient(0deg, rgba(var(--veil-end), 1) 0, rgba(var(--veil-end), .94) 8%, rgba(var(--veil-end), 0) 24%),
     radial-gradient(78% 56% at 8% 86%, rgba(var(--veil), .95) 0, rgba(var(--veil), .93) 60%, rgba(var(--veil), 0) 100%),
     linear-gradient(90deg, rgba(var(--veil), .8) 0, rgba(var(--veil), .5) 34%, rgba(var(--veil), .14) 56%, rgba(var(--veil), 0) 72%);
 }
-.about-grain { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.about-grain { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .05; -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%); mask-image: linear-gradient(180deg, transparent, #000 14%); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 /* ---- Copy ---- */
 .about .sec-label { width: fit-content; }
@@ -87,8 +87,14 @@
 .about-go .about-rise { animation: about-in 1s var(--expo) both; animation-delay: calc(.2s + var(--d, 0s)); }
 .about-go .ghost { animation: ghost-take 1.7s var(--expo) 1.35s; }
 
-/* Off-screen: pause every loop */
-.about.is-off .wall-col, .about.is-off .xf, .about.is-off .ghost { animation-play-state: paused; }
+/* The wall runs only while it is live (>=30% in view, set by about.js). Without JS the rule does not apply:
+   the columns simply run (or stay static under reduced motion), they are never hidden. */
+.js .about-wall:not(.is-live) .wall-col { animation-play-state: paused; }
+
+/* Off-screen: pause the other loops */
+.about.is-off .xf, .about.is-off .ghost { animation-play-state: paused; }
+/* far away (>60% of a screen): release the wall's composited layers; JS-only, so no-JS never hides it */
+.js .about.is-off .about-wall { visibility: hidden; }
 
 @media (max-width: 1024px) {
   .stats { gap: 1.5rem; }
@@ -100,14 +106,15 @@
   .wall-cols { --g: 14px; }
   .wall-col:nth-child(n+5) { display: none; }
   .tile { border-radius: 16px; }
-  .about-inner { padding-block: 4rem 3.5rem; }
+  /* a band of wall above the copy: the veil is nearly clear there and solid behind the text */
+  .about-inner { padding-block: 17rem 3.5rem; }
   .about-title { font-size: clamp(3.1rem, 16vw, 8.5rem); padding-block: 2rem; margin: 0; }
   .about-bottom { flex-direction: column; align-items: stretch; gap: 2.25rem; }
   .about-foot { max-width: none; gap: 1.5rem; }
   .about-cta .btn { flex: 1 1 auto; justify-content: space-between; }
   .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
   .stat-label { max-width: none; }
-  .about-veil { background: linear-gradient(180deg, rgba(var(--veil), .97) 0, rgba(var(--veil), .9) 11%, rgba(var(--veil), .55) 20%, rgba(var(--veil), .55) 31%, rgba(var(--veil), .96) 37%, rgba(var(--veil-end), 1) 100%); }
+  .about-veil { background: linear-gradient(180deg, rgba(var(--veil), .96) 0, rgba(var(--veil), .25) 3.5rem, rgba(var(--veil), .12) 12rem, rgba(var(--veil), .9) 15.5rem, rgba(var(--veil), .97) 17rem, rgba(var(--veil-end), 1) 100%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

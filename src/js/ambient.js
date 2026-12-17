@@ -103,7 +103,7 @@ export function init() {
       s.classList.toggle('amb-paused', !en.isIntersecting);
       layers.forEach(l => { if (l.section === s) l.visible = en.isIntersecting; });
     });
-  }, { rootMargin: '10% 0px 10% 0px' });
+  }, { rootMargin: '40% 0px 40% 0px' });
   sections.forEach(s => { s.classList.add('amb-paused'); vis.observe(s); });
 
   const near = new IntersectionObserver(entries => {
