@@ -13,3 +13,4 @@
 - [done (retired)] T11 drum — 55f41ca
 - [done (retired)] T12 logo cursor + ambient — a5449b6
 - [done (retired)] T13 integration — b99ed52
+- [running] T14 hero v4 picture column + falling WRG — sonnet/fm/wrg-site
