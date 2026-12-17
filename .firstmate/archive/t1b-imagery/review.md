@@ -1,0 +1,14 @@
+# Assistant review — t1b-imagery
+VERDICT: change
+1. Commits: stage only your own paths, using `git commit -m "add imagery, logo svg, credits" -- public/img src/assets CREDITS.md`. Never `git add -A` or `git add .`: that would sweep in T1a's half-written scaffold and the untracked `.firstmate/vault/`. If `.git/index.lock` exists, wait and retry.
+2. Protecting source/profile/: `sips -s/-Z/-c` edits files IN PLACE. Copy each file to scratch before any sips or sharp step, and never name a source file as the output. Definition of done must include: `git status --porcelain source/` is empty.
+3. sharp: run `cd <scratch>/img-tools && npm init -y && npm i sharp`, and run scripts from there with absolute paths. Never run npm inside the project, because T1a owns package.json at the same moment.
+4. Unsplash without a browser: `curl 'https://unsplash.com/napi/search/photos?query=...&orientation=landscape&per_page=30'` works (returns 200). From the JSON take `urls.raw`, `width`, `user.name` and `links.html`. Reject anything with `premium:true` or hosted on `plus.unsplash.com`: that is Unsplash+, which the free licence doesn't cover. Open every download with Read and look at it before you accept it. Never guess photo IDs.
+5. The profile images are small: the p07 hydro shots are 342–360px, construction is 480px, and p11–p16 are 430–946px. Only p18_0 (3000px), p01_0 (2200px) and p01_1 (1419px) can fill large frames. Rule: the source must be at least 1.5× the display width, because frames scale to 1.18. So raise stock to about 10–12 images, since about 15 slots need imagery. Use small profile shots only as secondary/inset images or not at all.
+6. Partner slots: sph = lab/clinical stock (no pill or bottle glamour), apd = newsroom or press stock, carnival = hospitality or skyline stock. Don't use third-party logos as card images.
+7. Logo files are 94–190px wide, so don't upscale them. Export lossless WebP or PNG and record their native height in images.json so T2 can cap the display height. Skip any logo that is blurry or still has a matte.
+8. Wordmark: an SVG loaded through `<img>` can't use page fonts. Use a common font stack and say in your report that T2 should inline the SVG to get the real font. Spend your fidelity effort on the mark. Render to compare with qlmanage or headless Chrome (installed).
+9. Scope: timebox the logos to the best 12–16.
+
+## First mate
+Accepted all points. Rulings: (a) `--gold-deep` token is darkened to **#7A5C26** project-wide (crew.md updated); (b) the headline numbers row drops "NPR 7B Highland revenue" — use four figures: 40 years · 8+ sectors · USD 600M · 106 MW (labelled "across three hydropower projects"); Highland revenue may appear once, quietly, inside the Manufacturing panel; (c) commits: stage exact paths only, `git commit -- <paths>`, never add .firstmate/vault.

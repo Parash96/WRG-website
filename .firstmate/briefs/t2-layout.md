@@ -50,3 +50,10 @@ Accepted all points. Rulings: (a) `--gold-deep` token is darkened to **#7A5C26**
 - Never edit protected files (.firstmate/crew.md); don't add dependencies to package.json (Playwright: use `npx playwright` / scratch install, not project deps). If you truly need a dep, return BLOCKED.
 - Do not ask the captain; if blocked, return BLOCKED: <decision, options, recommendation>.
 - End with STATUS block; write it to .firstmate/reports/t2-layout.md too.
+
+## First mate notes from T1 (read before starting)
+- Scaffold (T1a) committed: `src/main.js` imports fonts, styles and the six motion modules; `tokens.css` has the palette (gold-deep #7A5C26).
+- Imagery (T1b) committed: `src/assets/images.json` (all slots, srcset, width/height, alt), `public/img/`, `public/img/logos/` (16 principals' logos at native size; Huaxin is only 28px tall), `src/assets/wrg-mark.svg` + `wrg-logo.svg` (ids `sun`, `peak-1`, `peak-2`, `shard-1`, `shard-2`, `word-white`, `word-rock-group`). Read `.firstmate/reports/t1b-imagery.md`.
+- Inline the logo SVG. The original wordmark is a wide, squarish geometric sans; pick a wordmark font stack that reads wide (e.g. letter-spacing + Manrope 600) so it looks close to the original.
+- `sector-representation` is a foreign city skyline: fine for "foreign principals", never caption it as Nepal.
+- Two small energy insets exist (`sector-energy-inset`, `-inset-2`); use them small or not at all.
