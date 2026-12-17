@@ -21,13 +21,14 @@
 /* ---------- WRG letters (inline SVG outlines of Manrope 800, so no font and no LCP candidate) ----------
    --lh is the cap height. Each letter has a hand-tuned settled pose: --lx / --ly (left, bottom), --r (rotation). */
 .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: clip; }
-.hero-wrg { position: absolute; inset: 0; --lh: min(72vh, 44vw); }
+.hero-wrg { position: absolute; inset: 0; --lh: min(62vh, 40vw); }
 .wl { position: absolute; height: var(--lh); left: var(--lx); bottom: var(--ly); transform: rotate(var(--r)); transform-origin: 50% 82%; }
 .wl-in { display: block; width: 100%; height: 100%; }
 .wl svg { display: block; width: 100%; height: 100%; max-width: none; overflow: visible; fill: var(--wrg); }
-.wl-w { aspect-ratio: 969 / 720; --lx: -5vw;  --ly: -13vh; --r: -9deg; }
-.wl-r { aspect-ratio: 560 / 720; --lx: 35vw;  --ly: -17vh; --r: 8deg; z-index: 1; }
-.wl-g { aspect-ratio: 681 / 750; height: calc(var(--lh) * 1.0417); --lx: 62vw; --ly: -15vh; --r: -5deg; }
+.wl.wl-r svg { fill: #DECEAE; }
+.wl-w { aspect-ratio: 969 / 720; --lx: -11vw;  --ly: -9vh; --r: -9deg; }
+.wl-r { aspect-ratio: 560 / 720; --lx: 32vw;  --ly: -7vh; --r: 8deg; z-index: 1; }
+.wl-g { aspect-ratio: 681 / 750; height: calc(var(--lh) * 1.0417); --lx: 68vw; --ly: -10vh; --r: -5deg; }
 .js .wl-in { transform: translateY(-130vh); }
 
 /* ---------- Picture column: a drum turning about the horizontal axis ---------- */
@@ -46,13 +47,13 @@
 .hc img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 12px; border: 1px solid rgba(251, 250, 246, .9); background: var(--limestone); box-shadow: 0 18px 30px -20px rgba(60, 44, 16, .5); }
 
 /* Thin gold corner brackets around the centre slot, and the label beside it */
-.hc-frame { position: absolute; left: 50%; top: 54%; width: calc(var(--cw) + 28px); height: calc(var(--ch) + 28px); transform: translate(-50%, -50%); }
+.hc-frame { position: absolute; left: 50%; top: 54%; width: calc(var(--cw) + 24px); height: calc(var(--ch) + 24px); transform: translate(-50%, -50%); }
 .hc-frame i { position: absolute; width: 22px; height: 22px; border: 0 solid var(--gold-deep); }
 .hc-frame i:nth-child(1) { left: 0; top: 0; border-width: 1.5px 0 0 1.5px; }
 .hc-frame i:nth-child(2) { right: 0; top: 0; border-width: 1.5px 1.5px 0 0; }
 .hc-frame i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1.5px 1.5px; }
 .hc-frame i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1.5px 1.5px 0; }
-.hc-label { position: absolute; top: calc(54% - var(--ch) / 2 - 14px); left: calc(50% + var(--cw) / 2 + 28px); width: 9.5rem; display: flex; flex-direction: column; gap: .5rem; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; line-height: 1.5; color: #4A3711; transition: opacity .3s var(--ease); }
+.hc-label { position: absolute; top: calc(54% - var(--ch) / 2 - 12px); left: calc(50% + var(--cw) / 2 + 28px); width: 9.5rem; display: flex; flex-direction: column; gap: .5rem; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; line-height: 1.5; color: #4A3711; transition: opacity .3s var(--ease); }
 .hc-no { color: #5E4A22; font-variant-numeric: tabular-nums; }
 .hc-label.is-swap { opacity: 0; }
 
@@ -71,8 +72,8 @@
   .hc-drum, .hc-frame { top: 50%; }
   .hc-view { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%); }
   .hc-label { top: auto; bottom: .25rem; left: 0; right: 0; width: auto; align-items: center; text-align: center; flex-direction: row; justify-content: center; gap: .9rem; letter-spacing: .16em; }
-  .hero-wrg { --lh: 46vw; }
-  .wl-w { --lx: -14vw;  --ly: 2vw; --r: -9deg; }
-  .wl-r { --lx: 34vw;  --ly: -1vw; --r: 8deg; }
-  .wl-g { --lx: 62vw; --ly: 1vw; --r: -5deg; }
+  .hero-wrg { --lh: 50vw; }
+  .wl-w { --lx: -12vw;  --ly: 14vw; --r: -9deg; }
+  .wl-r { --lx: 31vw;  --ly: 12vw; --r: 8deg; }
+  .wl-g { --lx: 58vw; --ly: 13vw; --r: -5deg; }
 }

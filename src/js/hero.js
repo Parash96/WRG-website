@@ -3,7 +3,8 @@ import { lenis, reduced } from './smooth.js';
 
 const q = (s, r = document) => r.querySelector(s);
 const STEP = 30;                 // deg between cards on the drum
-const SPEED = STEP / 3.5;        // deg/s: one card every ~3.5s
+const CYCLE = 3.5, GLIDE = 1.1;  // s: a card holds in the frame, then eases one step down in ~1.1s
+const glide = gsap.parseEase('power3.inOut');
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 
 // Hero: line-mask entrance for the copy, WRG letters that fall and settle, and the picture drum that turns
@@ -27,7 +28,7 @@ export function init() {
   const cards = gsap.utils.toArray('.hc', col);
   const N = cards.length;
   const label = q('.hc-label', col), nameEl = q('.hc-name', col), noEl = q('.hc-no', col);
-  let R = 600, offset = 0, shown = -1, labelTimer = 0;
+  let R = 600, offset = 0, phase = 0, shown = -1, labelTimer = 0;
   let on = true, drumBusy = false, vis = true;
   let tx = 0, ty = 0, tgx = 0, tgy = 0;
 
@@ -59,7 +60,7 @@ export function init() {
     };
     if (first) { apply(); return; }
     label.classList.add('is-swap');
-    labelTimer = setTimeout(apply, 280);
+    labelTimer = setTimeout(apply, 200);
   };
   measure();
   render();
@@ -88,8 +89,10 @@ export function init() {
     const v = lenis ? Math.abs(lenis.velocity) : 0;
     const target = Math.min(2.2, 1 + v / 20);
     boost += (target - boost) * (1 - Math.exp(-dt / (target > boost ? 0.15 : 0.5)));
-    offset -= SPEED * boost * dt;           // decreasing theta = cards move down the screen
-    if (offset < -3600) offset += 3600;
+    phase += boost * dt;                    // glide-and-hold: hold, then one eased step down (theta decreases)
+    const n = Math.floor(phase / CYCLE), f = phase - n * CYCLE, g = Math.max(0, (f - (CYCLE - GLIDE)) / GLIDE);
+    offset = -STEP * (n + glide(Math.min(1, g)));
+    if (n >= 120) phase -= 120 * CYCLE;      // 120 steps = 10 full turns: same picture, small numbers
     const k = 1 - Math.exp(-dt / 0.2);
     tx += (tgx - tx) * k; ty += (tgy - ty) * k;
     render();
