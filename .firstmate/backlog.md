@@ -3,4 +3,5 @@
 - [done (retired)] T1b imagery + logo SVG — crew-logo/sonnet/fm/wrg-site — parallel with T1a
 - [done (retired)] T2 layout + content — crew-build/sonnet — after T1
 - [done (retired)] T3 motion layer — crew-motion/sonnet — after T2
-- [running] T4 QA — crew-qa/sonnet — after T3
+- [done (retired)] T4 QA — crew-qa/sonnet — report .firstmate/reports/t4-qa.md
+- [done (retired)] T5 QA fixes — crew-fix/sonnet/fm/wrg-site
