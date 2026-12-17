@@ -1,16 +1,15 @@
 {
   "hero": {
-    "src": "/img/hero-2400.webp",
-    "srcset": "/img/hero-2400.webp 2400w, /img/hero-1200.webp 1200w",
-    "width": 2400,
-    "height": 1600,
+    "src": "/img/hero-1200.webp",
+    "srcset": "/img/hero-1200.webp 1200w",
+    "width": 1200,
+    "height": 800,
     "alt": "Snow-capped Himalayan range rising above hazy terraced hills in warm morning light",
     "credit": {
       "photographer": "Avel Chuklanov",
       "url": "https://unsplash.com/photos/green-trees-and-mountains-under-blue-sky-during-daytime-8__IZFB9AD8",
       "licence": "Unsplash License"
-    },
-    "avif": "/img/hero-2400.avif"
+    }
   },
   "contact": {
     "src": "/img/contact-2400.webp",

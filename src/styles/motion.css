@@ -14,8 +14,7 @@
     .js .hero-lede { animation-delay: .1s; }
     .js .scroll-cue { animation-delay: .25s; }
   }
-  .js .hero-media { clip-path: inset(100% 0% 0% 0% round 999px 999px 0px 0px); border-radius: 0; }
-  .js .media:not(.hero-media):not(.values .media):not(.sectors .media) { clip-path: inset(0 0 100% 0); }
+  .js .media:not(.values .media):not(.sectors .media) { clip-path: inset(0 0 100% 0); }
   .js .about-lead .w { opacity: .5; display: inline-block; will-change: opacity; }
   .js .about-lead em .w { opacity: .75; }
   .js .sec-rule { transform: scaleX(0); }

@@ -12,7 +12,6 @@
     <meta name="twitter:card" content="summary" />
     <script>(function(d){var c=d.documentElement.classList;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;c.add('js');var seen=0;try{seen=sessionStorage.getItem('wrg-intro')}catch(e){}if(!seen&&!location.hash&&matchMedia('(min-width:821px) and (pointer:fine)').matches)c.add('intro-pending');setTimeout(function(){if(!window.__wrg)c.remove('js','intro-pending')},6000)})(document)</script>
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2240%2030%20770%20760%22%3E%3Cdefs%3E%3Cmask%20id%3D%22m%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22840%22%20height%3D%22800%22%3E%3Crect%20width%3D%22840%22%20height%3D%22800%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M66%20512%20L312%20200%20L430%20435%20L305%20650%20L305%20800%20L0%20800%20L0%20512%20Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M305%20650%20L578%20332%20L762%20540%20L840%20540%20L840%20800%20L200%20800%20Z%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%22421%22%20cy%3D%22409%22%20r%3D%22369%22%20fill%3D%22%23C8A05A%22%20mask%3D%22url(%23m)%22%2F%3E%3Cpath%20fill%3D%22%23C8A05A%22%20d%3D%22M260%20380%20L108%20608%20L124%20628%20Z%22%2F%3E%3Cpath%20fill%3D%22%23C8A05A%22%20d%3D%22M512%20472%20L324%20712%20L366%20725%20Z%22%2F%3E%3C%2Fsvg%3E" />
-    <link rel="preload" as="image" type="image/avif" href="/img/hero-1200.avif" imagesrcset="/img/hero-2400.avif 2400w, /img/hero-1200.avif 1200w" imagesizes="(min-width: 821px) max(1260px, 100vw), 165vw" />
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
@@ -40,6 +39,9 @@
 
     <main id="main">
       <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-bg" aria-hidden="true" data-cursor="">
+          <div class="hero-wrg"><span class="wl wl-w"><span class="wl-in"><svg viewBox="10 -720 969 720" focusable="false"><path d="M355 0L221 0L10-720L153-720L288-225L423-719L566-720L701-225L836-720L979-720L768 0L634 0L494.5-486Z"/></svg></span></span><span class="wl wl-r"><span class="wl-in"><svg viewBox="70 -720 560 720" focusable="false"><path d="M206 0L70 0L70-720L374-720Q384.5-720 402.3-719.2Q420-718.5 434-716Q498.5-706 539.8-673.5Q581-641 600.5-591.7Q620-542.5 620-482Q620-391.5 575-327.5Q547-287.5 500-266.5L630 0L476 0L357.5-244L206-244L206 0M206-593L206-371L368-371Q378.5-371 391-372Q403.5-373 414-376Q441.5-383.5 456.5-401.2Q471.5-419 477.3-440.7Q483-462.5 483-482Q483-501.5 477.3-523.2Q471.5-545 456.5-562.7Q441.5-580.5 414-588Q403.5-591 391-592Q378.5-593 368-593Z"/></svg></span></span><span class="wl wl-g"><span class="wl-in"><svg viewBox="30 -735 681 750" focusable="false"><path d="M370 15Q302 15 240.5-9.2Q179-33.5 131.8-81Q84.5-128.5 57.3-198.5Q30-268.5 30-360Q30-479.5 75.8-563.2Q121.5-647 198.8-691Q276-735 370-735Q509-735 588.5-670.5Q668-606 695-488L556-468Q536.5-531 492.3-568.7Q448-606.5 379-607Q310.5-608 265-577.5Q219.5-547 196.8-491Q174-435 174-360Q174-285 196.8-230Q219.5-175 265-144.5Q310.5-114 379-113Q425.5-112 463.3-129Q501-146 527-182.5Q553-219 564-276L450-276L450-381L709-381Q710-374.5 710.5-358Q711-341.5 711-339Q711-235.5 669-155.5Q627-75.5 550.5-30.2Q474 15 370 15Z"/></svg></span></span></div>
+        </div>
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">Kathmandu, Nepal</p>
@@ -49,7 +51,24 @@
               <a class="scroll-cue" href="#about"><span class="scroll-cue-line" aria-hidden="true"></span><span>Scroll</span></a>
             </div>
           </div>
-          <div class="hero-visual"><div class="media hero-media arch"><picture><source type="image/avif" srcset="/img/hero-2400.avif 2400w, /img/hero-1200.avif 1200w" sizes="(min-width: 821px) max(1260px, 100vw), 165vw"><source type="image/webp" srcset="/img/hero-2400.webp 2400w, /img/hero-1200.webp 1200w" sizes="(min-width: 821px) max(1260px, 100vw), 165vw"><img src="/img/hero-2400.webp" srcset="/img/hero-2400.webp 2400w, /img/hero-1200.webp 1200w" sizes="(min-width: 821px) max(1260px, 100vw), 165vw" width="2400" height="1600" alt="Snow-capped Himalayan range rising above hazy terraced hills in warm morning light" fetchpriority="high" decoding="async"></picture></div></div>
+        </div>
+        <div class="hero-col" aria-hidden="true" data-cursor="">
+          <div class="hc-view"><div class="hc-drum">
+            <div class="hc" data-label="Himalaya" style="--a:0;opacity:1"><img src="/img/hero-1200.webp" width="1200" height="800" alt="" decoding="async" fetchpriority="low"></div>
+            <div class="hc" data-label="Energy &amp; Hydropower" style="--a:30;opacity:1"><img src="/img/sector-energy-800.webp" width="800" height="299" alt="" decoding="async" fetchpriority="low"></div>
+            <div class="hc" data-label="Kathmandu" style="--a:60;opacity:.42"><img src="/img/values-1200.webp" width="1200" height="800" alt="" decoding="async" loading="lazy" fetchpriority="low"></div>
+            <div class="hc" data-label="Engineering &amp; Construction" style="--a:90;opacity:0"><img src="/img/sector-engineering-800.webp" width="800" height="533" alt="" decoding="async" loading="lazy" fetchpriority="low"></div>
+            <div class="hc" data-label="Healthcare" style="--a:120;opacity:0"><img src="/img/sector-healthcare-800.webp" width="800" height="533" alt="" decoding="async" loading="lazy" fetchpriority="low"></div>
+            <div class="hc" data-label="Himalaya" style="--a:150;opacity:0"><img src="/img/contact-1200.webp" width="1200" height="800" alt="" decoding="async" loading="lazy" fetchpriority="low"></div>
+            <div class="hc" data-label="Manufacturing" style="--a:180;opacity:0"><img src="/img/sector-manufacturing-800.webp" width="800" height="533" alt="" decoding="async" loading="lazy" fetchpriority="low"></div>
+            <div class="hc" data-label="Shanghai Pharmaceuticals" style="--a:-150;opacity:0"><img src="/img/partner-sph-800.webp" width="800" height="533" alt="" decoding="async" loading="lazy" fetchpriority="low"></div>
+            <div class="hc" data-label="Trading &amp; Lifestyle" style="--a:-120;opacity:0"><img src="/img/sector-trading-800.webp" width="800" height="450" alt="" decoding="async" loading="lazy" fetchpriority="low"></div>
+            <div class="hc" data-label="Asia Pacific Daily" style="--a:-90;opacity:0"><img src="/img/partner-apd-800.webp" width="800" height="533" alt="" decoding="async" loading="lazy" fetchpriority="low"></div>
+            <div class="hc" data-label="Consumer Distribution" style="--a:-60;opacity:.42"><img src="/img/sector-distribution-800.webp" width="800" height="533" alt="" decoding="async" loading="lazy" fetchpriority="low"></div>
+            <div class="hc" data-label="Carnival Group" style="--a:-30;opacity:1"><img src="/img/partner-carnival-800.webp" width="800" height="450" alt="" decoding="async" fetchpriority="low"></div>
+          </div></div>
+          <div class="hc-frame"><i></i><i></i><i></i><i></i></div>
+          <p class="hc-label"><span class="hc-no">01 / 12</span><span class="hc-name">Himalaya</span></p>
         </div>
       </section>
 

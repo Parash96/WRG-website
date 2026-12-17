@@ -10,7 +10,7 @@
 .contours-svg { position: absolute; left: 0; width: 100%; top: -6%; height: 112%; max-width: none; }
 .contours-svg path { fill: none; stroke: var(--gold); stroke-opacity: .30; stroke-width: 1; }
 .contours-svg path.is-index { stroke-opacity: .5; stroke-width: 1.4; }
-.hero > .wrap, .contact > .wrap { position: relative; z-index: 1; }
+.contact > .wrap { position: relative; z-index: 1; }
 
 /* Gold shimmer on large italic accent words (hero, partnerships, contact; 3 of 5 allowed on the page) */
 .shimmer { color: var(--gold-deep); }

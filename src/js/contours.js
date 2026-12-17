@@ -48,10 +48,6 @@ function build(host, peaks) {
 
 export function init() {
   const jobs = [
-    ['.hero', [
-      { x: 1180, y: 330, r0: 40, dr: 38, n: 11, k: { a: 0.4, b: 1.7, c: 3.1, sx: 1.25 } },
-      { x: 180, y: 760, r0: 30, dr: 34, n: 7, k: { a: 2.2, b: 0.3, c: 5.0, sx: 1.35 } },
-    ]],
     ['.contact', [
       { x: 330, y: 420, r0: 40, dr: 40, n: 8, k: { a: 1.4, b: 2.9, c: 0.6, sx: 1.3 } },
       { x: 1150, y: 640, r0: 36, dr: 36, n: 6, k: { a: 3.5, b: 1.1, c: 2.4, sx: 1.2 } },
@@ -68,8 +64,7 @@ export function init() {
     if (reduced) return;
     gsap.set(paths, { strokeDasharray: 1, strokeDashoffset: 1 });
     const draw = () => gsap.to(paths, { strokeDashoffset: 0, duration: 2.6, ease: 'power2.inOut', stagger: { each: 0.07, from: 'start' } });
-    if (sel === '.hero') draw();
-    else ScrollTrigger.create({ trigger: section, start: 'top 75%', once: true, onEnter: draw });
+    ScrollTrigger.create({ trigger: section, start: 'top 75%', once: true, onEnter: draw });
     // After the draw-in, only a slow translate with the scroll.
     gsap.fromTo(svg, { yPercent: 4 }, {
       yPercent: -8, ease: 'none',

@@ -61,12 +61,7 @@ if (!reduced) {
   const introPending = document.documentElement.classList.contains('intro-pending');
   const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
   if (introPending) {
-    const heroImg = document.querySelector('.hero-media img');
-    const decoded = Promise.race([
-      heroImg && heroImg.decode ? heroImg.decode().catch(() => {}) : Promise.resolve(),
-      new Promise(r => setTimeout(r, 1200)),
-    ]);
-    initIntro().then(() => Promise.all([decoded, fonts])).then(() => hero.play());
+    initIntro().then(() => fonts).then(() => hero.play());
   } else {
     // No intro (phones, coarse pointers, repeat visits): the entrance plays straight away.
     initIntro();

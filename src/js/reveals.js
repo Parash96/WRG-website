@@ -111,7 +111,7 @@ function counters() {
 
 // Frame wipe-in plus scrubbed image parallax. #values and #sectors media are owned by values.js / sectors.js.
 function frames() {
-  all('.media:not(.hero-media):not(.panel-media)').filter(f => !f.closest('#values, #sectors')).forEach(frame => {
+  all('.media:not(.panel-media)').filter(f => !f.closest('#values, #sectors')).forEach(frame => {
     const img = frame.querySelector('img');
     frame.classList.add('is-par');
     gsap.to(frame, {
