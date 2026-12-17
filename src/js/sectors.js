@@ -17,6 +17,11 @@ export function init() {
 
   // Showpiece: pinned horizontal sectors (desktop, fine pointer).
   mm.add(DESK, () => {
+    // Sticky runway instead of a pin: no pin-spacer, so no layout shift when the section enters or leaves.
+    const runway = document.createElement('div');
+    runway.className = 'sectors-runway';
+    sectors.parentNode.insertBefore(runway, sectors);
+    runway.appendChild(sectors);
     sectors.classList.add('is-horizontal');
     panels.forEach(p => { p.querySelector('img').loading = 'eager'; p.querySelector('.media').classList.add('is-par'); });
 
@@ -32,10 +37,14 @@ export function init() {
     setCount(0);
 
     const dist = () => track.scrollWidth - innerWidth;
+    const LEN = 0.65; // scroll length as a share of the track distance
+    const size = () => runway.style.setProperty('--run', Math.round(dist() * LEN) + 'px');
+    size();
+    ScrollTrigger.addEventListener('refreshInit', size);
     const move = gsap.to(track, {
       x: () => -dist(), ease: 'none',
       scrollTrigger: {
-        trigger: sectors, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6,
+        trigger: runway, start: 'top top', end: 'bottom bottom', scrub: 0.6,
         invalidateOnRefresh: true, refreshPriority: 1,
         onUpdate: self => {
           gsap.set(fill, { scaleX: self.progress });
@@ -65,11 +74,14 @@ export function init() {
     sectors.addEventListener('focusin', onFocus);
 
     return () => {
+      ScrollTrigger.removeEventListener('refreshInit', size);
       sectors.removeEventListener('scroll', lock);
       sectors.removeEventListener('focusin', onFocus);
       bar.remove();
       panels.forEach(p => p.querySelector('.media').classList.remove('is-par'));
       sectors.classList.remove('is-horizontal');
+      runway.parentNode.insertBefore(sectors, runway);
+      runway.remove();
     };
   });
 

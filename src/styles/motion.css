@@ -1,14 +1,22 @@
 /* Motion layer. Initial hidden states live here, under .js (added in <head>, never under
    prefers-reduced-motion) so there is no flash, and content shows if JS is off or fails
    (the head script removes .js after 6s if main.js never ran). */
+@keyframes hero-fade { to { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal="lines"],
   .js .hero-title { visibility: hidden; }
   .js .hero .eyebrow, .js .hero-lede, .js .scroll-cue { opacity: 0; }
+  /* Phones and touch: the supporting copy fades in by CSS alone, so first paint never waits on JS. */
+  @media not ((min-width: 821px) and (pointer: fine)) {
+    .js .hero .eyebrow, .js .scroll-cue { opacity: 0; animation: hero-fade .7s var(--ease) forwards; }
+    .js .hero-lede { opacity: 1; }
+    .js .scroll-cue { animation-delay: .25s; }
+  }
   .js .hero-media { clip-path: inset(100% 0 0 0); }
   .js .media:not(.hero-media) { clip-path: inset(0 0 100% 0); }
   .js .is-horizontal .media { clip-path: none; }
-  .js .about-lead .w { opacity: .2; display: inline-block; will-change: opacity; }
+  .js .about-lead .w { opacity: .5; display: inline-block; will-change: opacity; }
+  .js .about-lead em .w { opacity: .75; }
   .js .rule { transform: scaleX(0); }
   .js .value-no, .js .value-body { opacity: 0; }
 

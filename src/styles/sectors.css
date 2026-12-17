@@ -19,7 +19,8 @@
 .panel-fig span { font-size: var(--fs-sm); color: var(--graphite); }
 
 /* Opt-in horizontal track (class added by T3 inside matchMedia). */
-.sectors.is-horizontal { height: 100svh; overflow: hidden; display: flex; align-items: center; }
+.sectors-runway { height: calc(var(--run, 0px) + 100svh); }
+.sectors.is-horizontal { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
 .is-horizontal .sectors-track { display: flex; width: max-content; gap: clamp(2rem, 4vw, 4rem); padding-inline: var(--gutter); }
 .is-horizontal .panel { flex: none; width: min(1120px, 80vw); height: min(620px, 74svh); max-width: none; margin: 0; padding: 0; border: 0; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(1.5rem, 3vw, 3rem); align-items: stretch; }
 .is-horizontal .panel:nth-child(even) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }

@@ -14,14 +14,15 @@ All stock images are used under the [Unsplash License](https://unsplash.com/lice
 | sector-distribution | Adrian Sulyok | https://unsplash.com/photos/workers-walking-through-warehouse-aisle-c_4eaGRDSVU | Unsplash License |
 | sector-trading | Jejo Jose | https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-large-window-p2oz7Bkk5t4 | Unsplash License |
 | sector-healthcare | Marcel Scholte | https://unsplash.com/photos/operating-room-with-surgical-table-LPurJnihmQI | Unsplash License |
-| sector-automobile | Dillon Kydd | https://unsplash.com/photos/a-highway-filled-with-lots-of-traffic-next-to-a-forest-G6VNKqR8NvM | Unsplash License |
+| sector-representation | john renzzel | https://unsplash.com/photos/modern-conference-room-with-oval-table-and-chairs-rr12y4qEbps | Unsplash License |
+| sector-automobile | Msganaw Wogaso | https://unsplash.com/photos/a-blue-articulated-bus-parked-under-an-overpass-Y2wbFolybaY | Unsplash License |
 | partner-sph | ThisisEngineering | https://unsplash.com/photos/scientist-using-laptop-in-laboratory-8yS04veb1TQ | Unsplash License |
 | partner-apd | AbsolutVision | https://unsplash.com/photos/business-newspaper-article-WYd_PkCa1BY | Unsplash License |
 | partner-carnival | Aalo Lens | https://unsplash.com/photos/modern-lounge-area-with-contemporary-furniture-and-large-windows-yGEohCLnrl0 | Unsplash License |
 
 ## Profile images
 
-`about`, `values`, `sector-representation`, `sector-energy-inset` and `sector-energy-inset-2` come from the White Rock Group company profile and are (c) White Rock Group.
+`about`, `values`, `sector-energy-inset` and `sector-energy-inset-2` come from the White Rock Group company profile and are (c) White Rock Group.
 
 ## Third-party logos
 
