@@ -24,7 +24,7 @@ Backend: Claude Code Agent tool (no Herdr in this session).
 - Skills crew should use: design-taste-frontend, ui-ux-pro-max, frontend-design, web-design-guidelines, webapp-testing.
 
 ## Quality bar
-- Light (ivory #F6F3EC) background; palette from the logo: gold #C8A05A, deep gold #93702F (gold text), ink #1C1B19, limestone #E7E1D5, graphite #5E5A52.
+- Light (ivory #F6F3EC) background; palette from the logo: gold #C8A05A, deep gold #7A5C26 (gold text; AA on ivory+limestone), ink #1C1B19, limestone #E7E1D5, graphite #5E5A52.
 - Classy and calm: editorial serif headlines, generous whitespace, no gimmicks, no generic "AI template" look.
 - Motion on picture, text and background: masked line reveals, scroll-lit paragraphs, image clip-wipes + parallax, slow gold-light/grain background; showpieces = pinned horizontal sectors (desktop) and velocity-reactive logo marquee.
 - prefers-reduced-motion fully honoured; mobile (≤820px) gets no pin.
