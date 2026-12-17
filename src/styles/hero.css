@@ -2,7 +2,7 @@
    letters that fall and settle behind everything. Every rule here is the settled, static composition:
    no JS, reduced motion and the final frame of the fall are all the same picture. hero.js only moves it. */
 .hero {
-  --wrg: #E3D5BA;
+  --wrg: #E0D0B1;
   position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; min-height: 100svh;
   padding-top: calc(var(--nav-h) + clamp(1rem, 3vh, 2.5rem)); padding-bottom: clamp(1.5rem, 4vh, 3rem);
   background: linear-gradient(180deg, #F6F3EC 0%, #F2ECDF 38%, #ECE3CF 72%, #EAE0CB 100%);
@@ -21,39 +21,39 @@
 /* ---------- WRG letters (inline SVG outlines of Manrope 800, so no font and no LCP candidate) ----------
    --lh is the cap height. Each letter has a hand-tuned settled pose: --lx / --ly (left, bottom), --r (rotation). */
 .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: clip; }
-.hero-wrg { position: absolute; inset: 0; --lh: min(62vh, 40vw); }
+.hero-wrg { position: absolute; inset: 0; --lh: min(57.5vh, 37vw); }
 .wl { position: absolute; height: var(--lh); left: var(--lx); bottom: var(--ly); transform: rotate(var(--r)); transform-origin: 50% 82%; }
 .wl-in { display: block; width: 100%; height: 100%; }
 .wl svg { display: block; width: 100%; height: 100%; max-width: none; overflow: visible; fill: var(--wrg); }
-.wl.wl-r svg { fill: #DECEAE; }
-.wl-w { aspect-ratio: 969 / 720; --lx: -11vw;  --ly: -9vh; --r: -9deg; }
-.wl-r { aspect-ratio: 560 / 720; --lx: 32vw;  --ly: -7vh; --r: 8deg; z-index: 1; }
-.wl-g { aspect-ratio: 681 / 750; height: calc(var(--lh) * 1.0417); --lx: 68vw; --ly: -10vh; --r: -5deg; }
+.wl.wl-r svg { fill: #D7C49F; }
+.wl-w { aspect-ratio: 969 / 720; --lx: 1.5vw;  --ly: -.5vw; --r: -3deg; }
+.wl-r { aspect-ratio: 560 / 720; --lx: 42.5vw;  --ly: 0vw; --r: 5deg; z-index: 1; }
+.wl-g { aspect-ratio: 681 / 750; height: calc(var(--lh) * 1.0417); --lx: 65.5vw; --ly: -2vw; --r: -4deg; }
 .js .wl-in { transform: translateY(-130vh); }
 
 /* ---------- Picture column: a drum turning about the horizontal axis ---------- */
 .hero-col {
-  --cw: clamp(280px, 32vw, 480px); --ch: calc(var(--cw) * 2 / 3); --R: calc(var(--ch) * 2.044);
-  position: absolute; z-index: 1; top: 0; bottom: 0; left: 45%; width: 45%; pointer-events: none;
+  --cw: clamp(280px, 26vw, 400px); --ch: calc(var(--cw) * 2 / 3); --R: calc(var(--ch) * 2.044);
+  position: absolute; z-index: 1; top: calc(var(--nav-h) + .5rem); height: 50%; left: 47%; width: 45%; pointer-events: none;
 }
 .js .hero-col { opacity: 0; }
 .hc-view {
-  position: absolute; inset: 0; perspective: calc(var(--R) * 2.1); perspective-origin: 50% 54%;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 26%, #000 82%, transparent 100%);
+  position: absolute; inset: 0; perspective: calc(var(--R) * 2.1); perspective-origin: 50% 50%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
 }
-.hc-drum { position: absolute; left: 50%; top: 54%; width: 0; height: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--R) * -1)); }
+.hc-drum { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--R) * -1)); }
 .hc { position: absolute; left: calc(var(--cw) / -2); top: calc(var(--ch) / -2); width: var(--cw); height: var(--ch); transform: rotateX(calc(var(--a) * 1deg)) translateZ(var(--R)); }
 .hc img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 12px; border: 1px solid rgba(251, 250, 246, .9); background: var(--limestone); box-shadow: 0 18px 30px -20px rgba(60, 44, 16, .5); }
 
 /* Thin gold corner brackets around the centre slot, and the label beside it */
-.hc-frame { position: absolute; left: 50%; top: 54%; width: calc(var(--cw) + 24px); height: calc(var(--ch) + 24px); transform: translate(-50%, -50%); }
+.hc-frame { position: absolute; left: 50%; top: 50%; width: calc(var(--cw) + 24px); height: calc(var(--ch) + 24px); transform: translate(-50%, -50%); }
 .hc-frame i { position: absolute; width: 22px; height: 22px; border: 0 solid var(--gold-deep); }
 .hc-frame i:nth-child(1) { left: 0; top: 0; border-width: 1.5px 0 0 1.5px; }
 .hc-frame i:nth-child(2) { right: 0; top: 0; border-width: 1.5px 1.5px 0 0; }
 .hc-frame i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1.5px 1.5px; }
 .hc-frame i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1.5px 1.5px 0; }
-.hc-label { position: absolute; top: calc(54% - var(--ch) / 2 - 12px); left: calc(50% + var(--cw) / 2 + 28px); width: 9.5rem; display: flex; flex-direction: column; gap: .5rem; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; line-height: 1.5; color: #4A3711; transition: opacity .3s var(--ease); }
+.hc-label { position: absolute; top: calc(50% - var(--ch) / 2 - 12px); left: calc(50% + var(--cw) / 2 + 28px); width: 9.5rem; display: flex; flex-direction: column; gap: .5rem; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; line-height: 1.5; color: #4A3711; transition: opacity .3s var(--ease); }
 .hc-no { color: #5E4A22; font-variant-numeric: tabular-nums; }
 .hc-label.is-swap { opacity: 0; }
 
@@ -61,19 +61,20 @@
 
 /* Phones and narrow tablets: copy first, then a shorter curved column below it; letters still fill the width */
 @media (max-width: 820px) {
-  .hero { min-height: 0; padding-top: calc(var(--nav-h) + 1.5rem); padding-bottom: 3.5rem; }
+  .hero { min-height: 0; padding-top: calc(var(--nav-h) + 1.5rem); padding-bottom: calc(36vw + 3.25rem); }
   .hero-grid { min-height: 0; flex: none; }
   .hero-copy { gap: 1.75rem; padding-top: .5rem; min-height: 0; height: auto; }
   .hero-title { margin-top: 1.25rem; }
   .scroll-cue { display: none; }
-  .hero-col { --cw: min(58vw, 340px); position: relative; left: auto; width: 100%; top: auto; bottom: auto; height: calc(var(--ch) * 2.35 + 3rem); margin-top: 1rem; }
+  .hero-col { --cw: min(58vw, 340px); position: relative; left: auto; width: 100%; top: auto; bottom: auto; height: calc(var(--ch) * 1.7 + 3.25rem); margin-top: 1rem; }
   .hc-view, .hc-frame { }
-  .hc-view { perspective-origin: 50% 50%; }
-  .hc-drum, .hc-frame { top: 50%; }
+  .hc-view { perspective-origin: 50% 50%; inset: 0 0 2.25rem; }
+  .hc-drum { top: 50%; }
+  .hc-frame { top: calc(50% - 1.125rem); }
   .hc-view { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%); }
   .hc-label { top: auto; bottom: .25rem; left: 0; right: 0; width: auto; align-items: center; text-align: center; flex-direction: row; justify-content: center; gap: .9rem; letter-spacing: .16em; }
-  .hero-wrg { --lh: 50vw; }
-  .wl-w { --lx: -12vw;  --ly: 14vw; --r: -9deg; }
-  .wl-r { --lx: 31vw;  --ly: 12vw; --r: 8deg; }
-  .wl-g { --lx: 58vw; --ly: 13vw; --r: -5deg; }
+  .hero-wrg { --lh: 36vw; }
+  .wl-w { --lx: 1vw;  --ly: 4vw; --r: -3deg; }
+  .wl-r { --lx: 43vw;  --ly: 4vw; --r: 3deg; }
+  .wl-g { --lx: 64vw; --ly: 3.5vw; --r: -3deg; }
 }
