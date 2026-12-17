@@ -58,7 +58,7 @@ export function init() {
     setRot(-a);
     for (let i = 0; i < N; i++) {
       const d = Math.abs(mod(i * STEP - a + 180, 360) - 180);
-      const o = d < 8 ? 1 : Math.pow(Math.max(0, 1 - d / 108), 1.15);
+      const o = d < 8 ? 1 : Math.pow(Math.max(0, 1 - d / 100), 1.4);
       setOp[i](o);
       const f = d > 100;
       if (f !== far[i]) { far[i] = f; cards[i].classList.toggle('is-far', f); }
@@ -74,6 +74,8 @@ export function init() {
     cards.forEach((c, i) => {
       const dist = Math.min(mod(i - idx, N), mod(idx - i, N));
       c.classList.toggle('is-front', i === idx);
+      // Cursor cue: the neighbours say "Go"; the front card falls back to the stage's "Drag".
+      if (isDesk ? Math.abs(i - idx) === 1 : dist === 1) c.setAttribute('data-cursor', 'Go'); else c.removeAttribute('data-cursor');
       const side = dist <= 1;
       if (side) c.removeAttribute('inert'); else c.setAttribute('inert', '');
       if (i === idx) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
@@ -93,7 +95,7 @@ export function init() {
     detail.innerHTML = `<div class="rd-main"><p class="rd-no">${d.no} / ${pad(N)}</p><p class="rd-name">${d.name}</p><p class="rd-cos">${d.cos}</p></div><p class="rd-text">${d.text}</p><p class="rd-fig"><strong>${d.fig}</strong><span>${d.cap}</span></p>`;
     if (!animate) return;
     const q = s => detail.querySelector(s);
-    const nameSplit = new SplitText(q('.rd-name'), { type: 'chars' });
+    const nameSplit = new SplitText(q('.rd-name'), { type: 'words,chars', wordsClass: 'rd-word', charsClass: 'rd-char' });
     const textSplit = new SplitText(q('.rd-text'), { type: 'lines', mask: 'lines' });
     splits.push(nameSplit, textSplit);
     const done = () => { splits.forEach(s => s.revert()); splits = []; };
@@ -146,6 +148,7 @@ export function init() {
       const c = e.target.closest('.panel');
       if (!c || !ring.contains(c)) return;
       const i = cards.indexOf(c);
+      if (isDesk && Math.abs(i - api.index()) > 1) return; // the runway is linear: card 08 only sits beside 01 visually
       if (i !== api.index()) { api.interacted(); api.goTo(api.nearest(i)); }
     };
     const key = e => {

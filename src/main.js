@@ -28,8 +28,6 @@ import { init as initNav } from './js/nav.js';
 initMenu();
 initSmooth();
 const hero = initHero();
-// Order matters: the pinned sectors go in before the triggers that sit below them.
-initSectors();
 initReveals();
 initValues();
 ScrollTrigger.sort();
@@ -38,6 +36,16 @@ window.__wrg = true;
 // One debounced refresh, however many things ask for it (idle inits, fonts, load).
 let refreshTimer;
 const refresh = () => { clearTimeout(refreshTimer); refreshTimer = setTimeout(() => { ScrollTrigger.sort(); ScrollTrigger.refresh(); }, 250); };
+
+// The ring is the heaviest init on the page: it waits until the sectors are about a screen away.
+// (Its runway is sticky, so its height is pure CSS and nothing below it moves when it starts.)
+const sectorsEl = document.querySelector('.sectors-section');
+let ringStarted = false;
+const startRing = () => { if (ringStarted) return; ringStarted = true; initSectors(); ScrollTrigger.sort(); refresh(); };
+if (sectorsEl && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); startRing(); } }, { rootMargin: '100% 0px 100% 0px' });
+  io.observe(sectorsEl);
+} else startRing();
 
 // Non-critical ornament waits for idle moments after first paint, one small task each.
 const idle = fn => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 200));

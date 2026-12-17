@@ -12,7 +12,7 @@
     <meta name="twitter:card" content="summary" />
     <script>(function(d){var c=d.documentElement.classList;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;c.add('js');var seen=0;try{seen=sessionStorage.getItem('wrg-intro')}catch(e){}if(!seen&&!location.hash&&matchMedia('(min-width:821px) and (pointer:fine)').matches)c.add('intro-pending');setTimeout(function(){if(!window.__wrg)c.remove('js','intro-pending')},6000)})(document)</script>
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2240%2030%20770%20760%22%3E%3Cdefs%3E%3Cmask%20id%3D%22m%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22840%22%20height%3D%22800%22%3E%3Crect%20width%3D%22840%22%20height%3D%22800%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M66%20512%20L312%20200%20L430%20435%20L305%20650%20L305%20800%20L0%20800%20L0%20512%20Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M305%20650%20L578%20332%20L762%20540%20L840%20540%20L840%20800%20L200%20800%20Z%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%22421%22%20cy%3D%22409%22%20r%3D%22369%22%20fill%3D%22%23C8A05A%22%20mask%3D%22url(%23m)%22%2F%3E%3Cpath%20fill%3D%22%23C8A05A%22%20d%3D%22M260%20380%20L108%20608%20L124%20628%20Z%22%2F%3E%3Cpath%20fill%3D%22%23C8A05A%22%20d%3D%22M512%20472%20L324%20712%20L366%20725%20Z%22%2F%3E%3C%2Fsvg%3E" />
-    <link rel="preload" as="image" type="image/avif" href="/img/hero-1200.avif" imagesrcset="/img/hero-2400.avif 2400w, /img/hero-1200.avif 1200w" imagesizes="(min-width: 821px) 46vw, 100vw" />
+    <link rel="preload" as="image" type="image/avif" href="/img/hero-1200.avif" imagesrcset="/img/hero-2400.avif 2400w, /img/hero-1200.avif 1200w" imagesizes="(min-width: 821px) max(1260px, 100vw), 165vw" />
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
@@ -49,7 +49,7 @@
               <a class="scroll-cue" href="#about"><span class="scroll-cue-line" aria-hidden="true"></span><span>Scroll</span></a>
             </div>
           </div>
-          <div class="hero-visual"><div class="media hero-media arch"><picture><source type="image/avif" srcset="/img/hero-2400.avif 2400w, /img/hero-1200.avif 1200w" sizes="(min-width: 821px) 46vw, 100vw"><source type="image/webp" srcset="/img/hero-2400.webp 2400w, /img/hero-1200.webp 1200w" sizes="(min-width: 821px) 46vw, 100vw"><img src="/img/hero-2400.webp" srcset="/img/hero-2400.webp 2400w, /img/hero-1200.webp 1200w" sizes="(min-width: 821px) 46vw, 100vw" width="2400" height="1600" alt="Snow-capped Himalayan range rising above hazy terraced hills in warm morning light" fetchpriority="high" decoding="async"></picture></div></div>
+          <div class="hero-visual"><div class="media hero-media arch"><picture><source type="image/avif" srcset="/img/hero-2400.avif 2400w, /img/hero-1200.avif 1200w" sizes="(min-width: 821px) max(1260px, 100vw), 165vw"><source type="image/webp" srcset="/img/hero-2400.webp 2400w, /img/hero-1200.webp 1200w" sizes="(min-width: 821px) max(1260px, 100vw), 165vw"><img src="/img/hero-2400.webp" srcset="/img/hero-2400.webp 2400w, /img/hero-1200.webp 1200w" sizes="(min-width: 821px) max(1260px, 100vw), 165vw" width="2400" height="1600" alt="Snow-capped Himalayan range rising above hazy terraced hills in warm morning light" fetchpriority="high" decoding="async"></picture></div></div>
         </div>
       </section>
 
@@ -77,7 +77,7 @@
         <div class="wrap values-grid">
           <div class="values-side">
             <div class="values-sticky">
-              <p class="eyebrow">Our values</p>
+              <p class="eyebrow sec-label"><span class="sec-no" aria-hidden="true">02</span><span class="sec-rule" aria-hidden="true"></span>Values</p>
               <h2 data-reveal="lines" id="values-title" class="h2">What we <em>stand for</em></h2>
               <div class="values-arch" data-arch>
                 <div class="values-arch-frame">
@@ -101,14 +101,14 @@
       <section class="sectors-section" id="sectors" aria-labelledby="sectors-title">
         <div class="wrap sectors-head">
           <div>
-            <p class="eyebrow">Sectors</p>
+            <p class="eyebrow sec-label"><span class="sec-no" aria-hidden="true">03</span><span class="sec-rule" aria-hidden="true"></span>Sectors</p>
             <h2 data-reveal="lines" id="sectors-title" class="h2">Where <em>we work</em></h2>
           </div>
           <p class="lede">Eight sectors, one group: from international representation and hydropower to healthcare and new-energy vehicles.</p>
         </div>
         <div class="sectors-runway">
         <div class="sectors" data-sectors>
-          <div class="ring-stage">
+          <div class="ring-stage" data-cursor="Drag">
            <div class="ring-tilt">
           <div class="sectors-track ring">
             <article class="panel" style="--i:0" aria-labelledby="sec-1">

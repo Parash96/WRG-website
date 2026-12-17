@@ -72,6 +72,15 @@ html:not(.js) .band-set[data-clone] { display: none; }
 .cursor-ring.is-hover { scale: 1.55; background-color: rgba(200,160,90,.14); }
 .cursor-ring.is-label { scale: 2.1; background-color: rgba(246,243,236,.82); }
 .cursor-ring.is-down { scale: .8; }
+.has-cursor .cursor-ring.is-dot { scale: .2; opacity: .55; background-color: var(--gold-deep); }
 .cursor-label { font-size: 7px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: 0; transition: opacity .3s; }
 .cursor-ring.is-label .cursor-label { opacity: 1; }
 @media (hover: none), (pointer: coarse), (max-width: 820px), (prefers-reduced-motion: reduce) { .cursor-dot, .cursor-ring { display: none; } }
+
+/* Soft seams: fixed-height gradients (never section-wide) so every join blends. They sit at z-index -1,
+   above the fixed aurora and under all content, so the sticky ring stage is never tinted or clipped. */
+:root { --seam: clamp(5rem, 16vh, 9rem); }
+.values::before, .values::after, .partnerships::before { content: ""; position: absolute; left: 0; right: 0; height: var(--seam); z-index: -1; pointer-events: none; }
+.values::before { bottom: 100%; background: linear-gradient(180deg, transparent, var(--stone)); }
+.values::after { top: 100%; background: linear-gradient(180deg, var(--stone), transparent); }
+.partnerships::before { bottom: 100%; background: linear-gradient(180deg, transparent, var(--stone)); }

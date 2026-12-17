@@ -51,9 +51,11 @@ export function init() {
         .to(spans, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.08 }, 0.2)
         .call(openArch, null, 1.35);
       if (!rich) return tl;
-      tl.fromTo('.hero .eyebrow', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.1)
-        .fromTo('.hero-lede', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 0.5)
-        .fromTo('.scroll-cue', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.7);
+      // Clip and rise, never opacity: the copy keeps full contrast the whole way in.
+      const rise = (sel, at, d) => tl.fromTo(sel, { clipPath: 'inset(-10px -10px 100% -10px)', y: 16 }, { clipPath: 'inset(-10px -10px -10px -10px)', y: 0, duration: d, ease: 'power3.out' }, at);
+      rise('.hero .eyebrow', 0.1, 0.8);
+      rise('.hero-lede', 0.5, 0.9);
+      rise('.scroll-cue', 0.7, 0.8);
       return tl;
     },
   };

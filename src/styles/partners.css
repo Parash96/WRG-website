@@ -2,7 +2,7 @@
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
 .card { display: flex; flex-direction: column; transition: transform .5s var(--ease); }
 .card:hover { transform: translateY(-2px); }
-.card-media { aspect-ratio: 4 / 3; }
+.card-media { aspect-ratio: 4 / 3; width: 100%; flex: none; }
 .card-tag { margin-top: 1.75rem; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep); }
 .card .h3 { margin-top: .8rem; font-size: var(--fs-lg); }
 .card p:last-child { margin-top: 1rem; }

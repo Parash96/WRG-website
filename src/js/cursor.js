@@ -4,6 +4,8 @@ import { reduced } from './smooth.js';
 // Custom cursor (fine pointers, desktop widths, no reduced motion): the native cursor stays; a small
 // ink dot and a gold ring that lerps behind it are layered on top. Over links and images the ring grows.
 // Contract: any element with data-cursor="View" (or "Drag") makes the ring grow and show that label.
+const TEXT = '.value-body, .ring-detail, .about-lead, .lede, .hero-lede, .stat-label, .card p, .contact-info';
+
 export function init() {
   if (reduced || !matchMedia('(min-width: 821px) and (hover: hover) and (pointer: fine)').matches) return;
   const dot = document.createElement('div');
@@ -27,11 +29,15 @@ export function init() {
   }, { passive: true });
   document.addEventListener('pointerleave', () => root.classList.remove('has-cursor'));
   document.addEventListener('pointerover', e => {
-    const t = e.target.closest && e.target.closest('[data-cursor], a, button, .media--hover, .arch');
+    const el = e.target.closest ? e.target : e.target.parentElement;
+    const t = el && el.closest('[data-cursor], a, button, .media--hover, .arch');
+    // Over reading text the ring shrinks to the dot, so it never sits on the words. Links and cues win.
+    const inText = !t && el && el.closest(TEXT);
     const text = t && t.dataset ? t.dataset.cursor : '';
     label.textContent = text || '';
     ring.classList.toggle('is-label', !!text);
     ring.classList.toggle('is-hover', !!t && !text);
+    ring.classList.toggle('is-dot', !!inText);
   });
   addEventListener('pointerdown', () => ring.classList.add('is-down'));
   addEventListener('pointerup', () => ring.classList.remove('is-down'));

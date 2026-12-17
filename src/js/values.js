@@ -37,7 +37,8 @@ export function init() {
   }));
 
   // Closed by default. CSS already collapsed the panels, so this changes no layout.
-  rows.forEach(r => { r.btn.setAttribute('aria-expanded', 'false'); r.panel.inert = true; });
+  // The cue sits on the +/x icon only, so the cursor label never covers a title.
+  rows.forEach(r => { r.btn.setAttribute('aria-expanded', 'false'); r.panel.inert = true; r.icon.dataset.cursor = 'Open'; });
 
   /* ---------- arch image ---------- */
   const arch = root.querySelector('[data-arch]');
@@ -71,6 +72,7 @@ export function init() {
   let openIdx = -1;
   const setOpen = (r, on) => {
     r.btn.setAttribute('aria-expanded', String(on));
+    r.icon.dataset.cursor = on ? 'Close' : 'Open';
     gsap.killTweensOf([r.panel, r.icon, r.no]);
     if (r.split) { r.split.revert(); r.split = null; }
     if (on) {
