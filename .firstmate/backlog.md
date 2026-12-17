@@ -8,4 +8,4 @@
 - [done (retired)] T6 trim (captain follow-up) — crew-trim/sonnet/fm/wrg-site
 - [done (retired)] T7 visual v2 (global) — crew-visual/sonnet/worktree
 - [done (retired)] T8 values accordion + 3D ring — crew-sections/sonnet/worktree
-- [running] T9 integrate v2 + QA — crew-integrate/sonnet/fm/wrg-site
+- [done (retired)] T9 integrate v2 + QA — crew-integrate/sonnet/fm/wrg-site
