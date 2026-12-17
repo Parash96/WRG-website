@@ -14,7 +14,23 @@ Use skills: design-taste-frontend, ui-ux-pro-max (GSAP presets), frontend-design
 - You are working in your own git worktree/branch; first mate merges into `fm/wrg-site`.
 
 ## Assistant's advice
-(filled after review)
+Follow every numbered point below; they override the Spec where they conflict.
+VERDICT: change (do a prep commit on fm/wrg-site before forking T7 and T8)
+1. Ownership is split today and has to be fixed first. The values reveal lives in `reveals.js:76-90` (T7's file), and the values/sectors hidden states (`.js .rule`, `.js .value-no/.value-body`, `.sectors-progress*`, `.is-horizontal .sectors-track`) live in `motion.css` (T7's file). If T8 changes that markup, those elements stay at opacity 0 or get animated twice.
+   Prep commit (first mate): move `values()` into a stub `src/js/values.js`, move those CSS rules into values.css/sectors.css, and wire `initValues()` into main.js next to `initSectors()`. After that, T8 never touches main.js.
+2. `.js .media:not(.hero-media){clip-path:inset(0 0 100% 0)}` (motion.css) will hide T8's ring and accordion images. Scope it in the prep commit (e.g. `:not(.panel-media):not([data-own-reveal])`), or T7 must not broaden it.
+3. Merge hygiene: no reformatting of index.html or CSS (no prettier, no reindent). Keep the lines `<section id="values"…>`, `<section id="sectors"…>` and their closing `</section>` byte-identical. Put band markup in its own lines. Add new imports and init calls to main.js only after the magnet lines.
+4. Contracts with T8 (put them in both briefs): the cursor reads `[data-cursor="View|Drag"]`, so T8 sets the attributes and T7 renders the cursor. Section labels use one shared class (`.sec-label`). `smooth.js` keeps exporting `lenis` and `reduced` unchanged, because sectors.js imports them.
+5. Aurora: use radial-gradient blobs (CSS or canvas `createRadialGradient`) with no blur at all. That's cheaper than pre-blurred elements and looks the same. Mobile gets 2 blobs. Pause with `document.hidden` and IntersectionObserver.
+6. Hero arch on scroll: animate `clip-path: inset(... round R R 0 0)` plus `scale`. Never `border-radius` or `width`. The hero image is the desktop LCP, so its first paint must not wait for SplitText.
+7. Char reveals: use SplitText with `aria:'auto'`, or `aria-label` on the parent and `aria-hidden` on the chars. On the hero H1 keep the line reveal (no per-char split) to protect LCP and TBT. Call `revert()` after the reveal finishes.
+8. Shimmer: animating `background-position` repaints every frame. Fine on 3–5 large words, but keep the gradient's darkest stop at `--gold-deep #7A5C26` and use it only on large text, for legibility.
+9. Restraint, in priority order: aurora, char reveals, arch images, band, then the cursor last and optional. Keep the native cursor (no `cursor:none`); the ring follows it as an ornament. The band is `aria-hidden` and appears once on the page, not between every section.
+10. Contour SVG: draw it in once (stroke-dashoffset), then translate only. No per-frame dash animation, and at most ~40 paths.
+11. Done also needs: the T6 deep-link and nav-click checks, nav hide/show not covering focused elements, and reduced-motion showing a static band, with no cursor and no aurora motion.
+
+## First mate
+Accepted all points. Prep commit done by first mate on fm/wrg-site before forking: values motion moved to `src/js/values.js` (initValues wired in main.js after initReveals); values/sectors hidden states + sectors progress CSS moved from motion.css into values.css / sectors.css; reveals.js `frames()` now skips `#values` and `#sectors` media. Therefore: T8 does NOT edit `src/main.js`, `reveals.js` or `motion.css`; T7 does NOT edit `values.js`, `values.css`, `sectors.js`, `sectors.css`. Both: run `npm ci` in your worktree first (never `npm install <pkg>`). Custom cursor: keep native cursor visible; the custom ring is an enhancement layered on top, lowest priority.
 
 ## Definition of done
 - `npm run build` passes; no console errors/warnings; no 404s.

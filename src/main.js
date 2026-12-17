@@ -16,6 +16,7 @@ import { init as initSmooth, reduced } from './js/smooth.js';
 import { init as initHero } from './js/hero.js';
 import { init as initReveals } from './js/reveals.js';
 import { init as initSectors } from './js/sectors.js';
+import { init as initValues } from './js/values.js';
 import { init as initIntro } from './js/intro.js';
 import { init as initBackground } from './js/background.js';
 import { init as initMagnet } from './js/magnet.js';
@@ -26,6 +27,7 @@ const hero = initHero();
 // Order matters: the pinned sectors go in before the triggers that sit below them.
 initSectors();
 initReveals();
+initValues();
 ScrollTrigger.sort();
 window.__wrg = true;
 

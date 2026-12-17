@@ -53,9 +53,9 @@ function counters() {
   });
 }
 
-// Frame wipe-in plus scrubbed image parallax. Sector panels are handled in sectors.js.
+// Frame wipe-in plus scrubbed image parallax. #values and #sectors media are owned by values.js / sectors.js.
 function frames() {
-  all('.media:not(.hero-media):not(.panel-media)').forEach(frame => {
+  all('.media:not(.hero-media):not(.panel-media)').filter(f => !f.closest('#values, #sectors')).forEach(frame => {
     const img = frame.querySelector('img');
     frame.classList.add('is-par');
     gsap.to(frame, {
@@ -73,19 +73,10 @@ function frames() {
   });
 }
 
-function values() {
-  all('.value').forEach(v => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: v, start: 'top 85%', once: true } });
-    tl.to(all('.rule', v), { scaleX: 1, duration: 1.2, ease: 'power3.inOut' }, 0)
-      .fromTo(all('.value-no, .value-body', v), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1 }, 0.15);
-  });
-}
-
 export function init() {
   if (reduced) return;
   lineReveals();
   wordScrub();
   counters();
   frames();
-  values();
 }

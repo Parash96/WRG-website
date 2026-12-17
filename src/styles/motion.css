@@ -13,12 +13,10 @@
     .js .scroll-cue { animation-delay: .25s; }
   }
   .js .hero-media { clip-path: inset(100% 0 0 0); }
-  .js .media:not(.hero-media) { clip-path: inset(0 0 100% 0); }
-  .js .is-horizontal .media { clip-path: none; }
+  .js .media:not(.hero-media):not(.values .media):not(.sectors .media) { clip-path: inset(0 0 100% 0); }
   .js .about-lead .w { opacity: .5; display: inline-block; will-change: opacity; }
   .js .about-lead em .w { opacity: .75; }
-  .js .rule { transform: scaleX(0); }
-  .js .value-no, .js .value-body { opacity: 0; }
+  .js .about .rule, .js .partnerships .rule, .js .contact .rule { transform: scaleX(0); }
 
   /* Frames are oversized so image parallax and skew never expose an edge. */
   .media.is-par img { height: 116%; margin-top: -8%; will-change: transform; }
@@ -38,12 +36,3 @@
   .btn.is-magnetic:active { transform: none; scale: .985; }
 }
 
-/* Sectors progress (desktop pinned only; element created by sectors.js) */
-.sectors-progress { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(1.25rem, 4svh, 2.5rem); display: flex; align-items: center; gap: 1.5rem; pointer-events: none; }
-.sectors-progress-bar { position: relative; flex: 1; height: 1px; background: var(--line); }
-.sectors-progress-fill { position: absolute; inset: 0; background: var(--gold-deep); transform: scaleX(0); transform-origin: left; }
-.sectors-progress-count { font-family: var(--serif); font-style: italic; font-size: var(--fs-md); color: var(--gold-deep); font-variant-numeric: tabular-nums; min-width: 4.2ch; text-align: right; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .is-horizontal .sectors-track { will-change: transform; }
-}

@@ -6,5 +6,5 @@
 - [done (retired)] T4 QA — crew-qa/sonnet — report .firstmate/reports/t4-qa.md
 - [done (retired)] T5 QA fixes — crew-fix/sonnet/fm/wrg-site
 - [done (retired)] T6 trim (captain follow-up) — crew-trim/sonnet/fm/wrg-site
-- [in-review] T7 visual v2 (global) — crew-visual/sonnet/worktree
-- [in-review] T8 values accordion + 3D ring — crew-sections/sonnet/worktree
+- [running] T7 visual v2 (global) — crew-visual/sonnet/worktree
+- [running] T8 values accordion + 3D ring — crew-sections/sonnet/worktree

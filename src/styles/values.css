@@ -17,3 +17,10 @@
   .value:first-child .rule { display: block; }
   .value { grid-template-columns: 3rem minmax(0, 1fr); }
 }
+
+/* Motion states moved from motion.css (prep for T8) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .values .rule { transform: scaleX(0); }
+  .js .value-no, .js .value-body { opacity: 0; }
+  .js .values .media { clip-path: inset(0 0 100% 0); }
+}
