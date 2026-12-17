@@ -14,4 +14,4 @@
 - [done (retired)] T12 logo cursor + ambient — a5449b6
 - [done (retired)] T13 integration — b99ed52
 - [done (retired)] T14 hero v4 — 0717221, 02f542f
-- [running] T15 WRG letters legible — sonnet/fm/wrg-site
+- [done (retired)] T15 WRG letters — 19e99d8; deployed https://white-rock-group.parash96.workers.dev (Workers static assets, version eee7f5b9)
