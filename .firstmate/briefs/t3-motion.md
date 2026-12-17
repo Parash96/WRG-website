@@ -50,3 +50,10 @@ Accepted all points. Rulings: (a) `--gold-deep` token is darkened to **#7A5C26**
 - Never edit protected files; no new deps in package.json (return BLOCKED if needed).
 - Do not ask the captain; if blocked, return BLOCKED: <decision, options, recommendation>.
 - End with STATUS block; write it to .firstmate/reports/t3-motion.md too.
+
+## First mate notes from T2 (read before starting)
+- Static page is committed (7702a4d) and verified visually at 1440/1024/390; read `.firstmate/reports/t2-layout.md` for every hook. Screens: `.firstmate/reports/t2-shots/`.
+- Hooks: `.nav.is-scrolled`; `.intro[hidden]` with inline stacked logo (ids sun, peak-1, peak-2, shard-1, shard-2, word-white, word-rock-group); `.line > span` masks; `.w` word spans; `.num[data-to]` with final value in text; `.rule`; `.media > picture > img` (hover zoom uses CSS `scale` property, so GSAP may own `transform`); `.sectors.is-horizontal` CSS is ready (opt-in); marquee rows already contain the aria-hidden duplicate, add `.is-live` to show it.
+- `index.html` is now the source of truth (the T2 generator script in scratch is not to be used).
+- Sectors are tall alternating rows in the stacked layout; in horizontal mode make each panel fit a 1024×768 viewport (image + text side-by-side or stacked within ~85vh).
+- Keep it classy: when in doubt, smaller and slower.
