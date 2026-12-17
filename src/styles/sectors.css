@@ -2,8 +2,9 @@
 .sectors-head { display: flex; justify-content: space-between; align-items: end; gap: 3rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .sectors-head .lede { margin: 0 0 .4rem; }
 
-/* Default: vertical stack at every width and under reduced motion. */
+/* Default (no JS, reduced motion): a plain stacked list of all eight sectors. */
 .sectors-track { display: block; }
+.ring-ui, .ring-glow { display: none; }
 .panel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 6vw, 7rem); align-items: center; max-width: var(--wrap); margin-inline: auto; padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter); border-top: 1px solid var(--line); }
 .panel:last-child { border-bottom: 1px solid var(--line); }
 .panel-media { aspect-ratio: 16 / 10.5; }
@@ -18,18 +19,6 @@
 .panel-fig strong { font-family: var(--serif); font-weight: 400; font-size: var(--fs-xl); line-height: 1; color: var(--gold-deep); letter-spacing: -.01em; }
 .panel-fig span { font-size: var(--fs-sm); color: var(--graphite); }
 
-/* Opt-in horizontal track (class added by T3 inside matchMedia). */
-.sectors-runway { height: calc(var(--run, 0px) + 100svh); }
-.sectors.is-horizontal { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
-.is-horizontal .sectors-track { display: flex; width: max-content; gap: clamp(2rem, 4vw, 4rem); padding-inline: var(--gutter); }
-.is-horizontal .panel { flex: none; width: min(1120px, 80vw); height: min(620px, 74svh); max-width: none; margin: 0; padding: 0; border: 0; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(1.5rem, 3vw, 3rem); align-items: stretch; }
-.is-horizontal .panel:nth-child(even) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
-.is-horizontal .panel:nth-child(even) .panel-media, .is-horizontal .panel:nth-child(even) .panel-body { order: 0; }
-.is-horizontal .panel:last-child { border: 0; }
-.is-horizontal .panel-media { aspect-ratio: auto; height: 100%; }
-.is-horizontal .panel-body { align-self: center; }
-.is-horizontal .panel .h3 { font-size: var(--fs-xl); }
-
 @media (max-width: 1024px) {
   .panel { column-gap: 2.5rem; }
 }
@@ -40,24 +29,93 @@
   .panel-media { aspect-ratio: 4 / 3; }
 }
 
-/* Typographic frame: for sectors without a photograph. Same size and reveal as an image frame. */
+/* Typographic frame: for sectors without a photograph. */
 .media--type { display: flex; flex-direction: column; justify-content: flex-end; gap: .6rem; padding: clamp(1.5rem, 3.2vw, 3rem); background: var(--limestone); }
 .media--type .type-mark { position: absolute; right: -9%; top: 50%; width: 78%; height: auto; transform: translateY(-50%); color: var(--gold); opacity: .12; pointer-events: none; }
 .media--type .type-fig, .media--type .type-cap { position: relative; margin: 0; }
 .media--type .type-fig { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.6rem); line-height: 1.08; letter-spacing: -.015em; color: var(--gold-deep); }
 .media--type .type-cap { padding-top: 1rem; border-top: 1px solid rgba(122,92,38,.35); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--graphite); }
 
-/* Motion states moved from motion.css (prep for T8) */
-@media (prefers-reduced-motion: no-preference) {
-  .js .sectors .media:not(.media--type) { clip-path: inset(0 0 100% 0); }
-  .js .sectors.is-horizontal .media:not(.media--type) { clip-path: none; }
+/* ===== 3D ring (only when the head script added .js, so never under reduced motion) ===== */
+.js .sectors {
+  --cw: clamp(200px, min(30vw, 44svh), 420px);
+  --R: calc(var(--cw) * 1.32);
+  --ch: calc(var(--cw) * .656 + 4.6rem + 1.1rem);
+  --sh: calc(var(--ch) + var(--R) * .15 + 3rem);
 }
-/* Sectors progress (desktop pinned only; element created by sectors.js) */
-.sectors-progress { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(1.25rem, 4svh, 2.5rem); display: flex; align-items: center; gap: 1.5rem; pointer-events: none; }
-.sectors-progress-bar { position: relative; flex: 1; height: 1px; background: var(--line); }
-.sectors-progress-fill { position: absolute; inset: 0; background: var(--gold-deep); transform: scaleX(0); transform-origin: left; }
-.sectors-progress-count { font-family: var(--serif); font-style: italic; font-size: var(--fs-md); color: var(--gold-deep); font-variant-numeric: tabular-nums; min-width: 4.2ch; text-align: right; }
+.js .ring-ui { display: block; }
+.js .ring-glow { display: block; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .is-horizontal .sectors-track { will-change: transform; }
+/* clip the wide ring on the stage, never on a runway ancestor (that would break sticky) */
+.js .ring-stage { position: relative; height: var(--sh); overflow: clip; perspective: 1900px; perspective-origin: 50% 38%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.js .ring-stage.is-drag { cursor: grabbing; }
+.js .ring-stage:focus-visible { outline-offset: -4px; }
+.js .ring-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--R) * -1)) rotateX(-7deg); }
+.js .ring { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.js .ring-glow { position: absolute; z-index: -1; left: 50%; bottom: .2rem; width: min(calc(var(--R) * 2.3), 110vw); height: calc(var(--R) * .42); transform: translateX(-50%); background: radial-gradient(closest-side, rgba(200, 160, 90, .30), rgba(200, 160, 90, .08) 62%, transparent); pointer-events: none; }
+
+.js .sectors .panel, .js .sectors .panel:nth-child(even) {
+  position: absolute; top: 1.5rem; left: 50%; display: flex; flex-direction: column; align-items: stretch;
+  width: var(--cw); height: var(--ch); max-width: none; margin: 0 0 0 calc(var(--cw) / -2); padding: .55rem .55rem 0;
+  background: var(--paper); border: 1px solid var(--line); box-shadow: 0 34px 60px -34px rgba(70, 50, 20, .45);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transform: rotateY(calc(var(--i) * 45deg)) translateZ(var(--R));
+  transition: border-color .5s var(--ease);
+}
+.js .sectors .panel:last-child { border-bottom: 1px solid var(--line); }
+.js .sectors .panel.is-front { border-color: rgba(122, 92, 38, .55); }
+.js .sectors .panel.is-far { pointer-events: none; }
+.js .sectors .panel .panel-media, .js .sectors .panel:nth-child(even) .panel-media { order: 0; aspect-ratio: 16 / 10.5; flex: none; }
+.js .sectors .panel .media img { pointer-events: none; -webkit-user-drag: none; }
+.js .sectors .panel-body, .js .sectors .panel:nth-child(even) .panel-body { order: 0; display: flex; align-items: baseline; gap: .9rem; padding: .95rem .5rem 1rem; }
+.js .sectors .panel-no { margin: 0; font-size: var(--fs-md); }
+.js .sectors .panel .h3 { font-size: clamp(1.15rem, 1rem + .55vw, 1.5rem); line-height: 1.1; }
+.js .sectors .panel-cos, .js .sectors .panel-text, .js .sectors .panel-fig { display: none; }
+.js .sectors .media--type { padding: 1rem; gap: .4rem; }
+.js .sectors .media--type .type-fig { font-size: clamp(1.5rem, calc(var(--cw) * .11), 2.7rem); }
+.js .sectors .media--type .type-cap { padding-top: .6rem; letter-spacing: .12em; }
+.js .sectors .panel-media.media:hover img { scale: 1; }
+
+/* controls */
+.ring-bar { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: .25rem var(--gutter) 0; }
+.ring-btn { display: inline-grid; place-items: center; flex: none; width: 52px; height: 52px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; transition: background-color .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease), opacity .3s; }
+.ring-btn:hover { background: var(--gold); border-color: var(--gold); }
+.ring-btn:active { transform: scale(.94); }
+.ring-btn[aria-disabled="true"] { opacity: .35; pointer-events: none; }
+.ring-meter { display: flex; align-items: center; gap: 1.1rem; width: min(26rem, 46vw); }
+.ring-count { font-family: var(--serif); font-style: italic; font-size: var(--fs-md); color: var(--gold-deep); font-variant-numeric: tabular-nums; min-width: 4.4ch; }
+.ring-track { position: relative; flex: 1; height: 1px; background: var(--line); }
+.ring-fill { position: absolute; inset: 0; background: var(--gold-deep); transform: scaleX(0); transform-origin: left; }
+.ring-auto { display: none; }
+.ring-auto .i-play { display: none; }
+.ring-auto[aria-pressed="false"] .i-play { display: block; }
+.ring-auto[aria-pressed="false"] .i-pause { display: none; }
+
+/* active sector detail */
+.ring-detail { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); column-gap: clamp(2rem, 5vw, 6rem); align-items: start; max-width: var(--wrap); margin: clamp(1.25rem, 3svh, 2.25rem) auto 0; padding: 0 var(--gutter); height: clamp(11rem, 27svh, 14rem); }
+.rd-no { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-deep); }
+.rd-name { margin-top: .5rem; font-family: var(--serif); font-size: var(--fs-xl); line-height: 1.04; letter-spacing: -.01em; color: var(--ink); }
+.rd-cos { margin-top: .7rem; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); line-height: 1.7; }
+.rd-text { max-width: 32rem; padding-top: .35rem; }
+.rd-fig { display: flex; flex-direction: column; gap: .3rem; padding-top: .35rem; }
+.rd-fig strong { font-family: var(--serif); font-weight: 400; font-size: var(--fs-xl); line-height: 1.04; color: var(--gold-deep); letter-spacing: -.01em; }
+.rd-fig span { font-size: var(--fs-sm); color: var(--graphite); }
+
+/* desktop, fine pointer: sticky runway (not a pin), scroll turns the ring */
+@media (min-width: 821px) and (pointer: fine) {
+  .js .sectors-runway { --run: calc(7 * 62svh); height: calc(var(--run) + 100svh); }
+  .js .sectors { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: var(--nav-h); padding-bottom: 1.5rem; }
+}
+/* narrow or touch: not pinned; swipe, buttons and a gentle auto-turn */
+@media (max-width: 820px), (pointer: coarse) {
+  .js .sectors { --cw: clamp(200px, 48vw, 300px); padding-bottom: 1rem; }
+  .js .sectors-head { margin-bottom: 1rem; }
+  .ring-auto { display: inline-grid; }
+  .ring-meter { width: auto; flex: 1; max-width: 12rem; }
+  .ring-detail { grid-template-columns: 1fr; row-gap: 1.25rem; height: auto; min-height: 22.5rem; margin-top: 1.5rem; }
+  .rd-text, .rd-fig { padding-top: 0; }
+}
+@media (max-width: 820px) {
+  .js .sectors { --cw: clamp(190px, 52vw, 300px); }
+  .ring-bar { gap: .75rem; }
 }
