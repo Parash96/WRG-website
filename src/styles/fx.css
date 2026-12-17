@@ -47,19 +47,6 @@
 .sec-no { font-variant-numeric: lining-nums; }
 .sec-rule { display: block; width: clamp(2.5rem, 5vw, 4rem); height: 1px; background: var(--gold); transform-origin: left; }
 
-/* Kinetic type band */
-.band { position: relative; overflow: hidden; padding-block: clamp(1.25rem, 3vw, 2.5rem); border-block: 1px solid color-mix(in srgb, var(--gold) 28%, transparent); background: linear-gradient(180deg, rgba(251,250,246,.55), rgba(239,230,214,.5)); }
-.band-track { display: flex; width: max-content; will-change: transform; }
-.band-set { display: flex; align-items: center; flex: none; margin: 0; padding-right: clamp(1.5rem, 3vw, 3rem); gap: clamp(1.5rem, 3vw, 3rem); }
-.band-word { font-family: var(--serif); font-weight: 500; font-size: clamp(3.6rem, 2rem + 7vw, 9rem); line-height: 1; letter-spacing: -.01em; color: transparent; -webkit-text-stroke: 1.25px #B38E45; white-space: nowrap; transition: color .5s var(--ease); cursor: default; }
-.band-word:hover { color: #C8A05A; }
-.band-set i { flex: none; width: .55rem; height: .55rem; background: var(--gold); transform: rotate(45deg); }
-/* Static (reduced motion, no JS): wrapped, centred, one copy */
-html:not(.js) .band-track { width: auto; justify-content: center; }
-html:not(.js) .band-word { font-size: clamp(2.6rem, 1.5rem + 5vw, 6rem); }
-html:not(.js) .band-set { flex: 0 1 auto; max-width: 100%; flex-wrap: wrap; justify-content: center; padding-right: 0; row-gap: .25rem; }
-html:not(.js) .band-set[data-clone] { display: none; }
-
 /* Scroll progress hairline */
 .progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 70; pointer-events: none; }
 .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-deep), var(--gold) 60%, #E0BE7E); transform: scaleX(0); transform-origin: left; }

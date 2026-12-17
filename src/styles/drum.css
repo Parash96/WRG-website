@@ -1,0 +1,27 @@
+/* Picture drum: a belt of WRG photographs on a slowly turning 3D cylinder (replaces the word band).
+   Base rules are the static, readable row (no JS / reduced motion). `html.js` switches to the 3D stage;
+   drum.js owns every transform. Clipping lives on the stage, never on the preserve-3d belt. */
+.drum { --h: 84px; --gap: 10px; position: relative; padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2.75rem, 5.5vw, 5rem); }
+.drum-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem .9rem; margin: 0 auto clamp(1.5rem, 3vw, 2.5rem); padding-inline: var(--gutter); text-align: center; }
+.drum-dot { width: 4px; height: 4px; background: var(--gold); transform: rotate(45deg); flex: none; }
+
+/* Static: a wrapped, centred row of pictures, one copy of each */
+.drum-belt { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); max-width: 1180px; margin-inline: auto; padding-inline: var(--gutter); }
+.drum-card { height: var(--h); aspect-ratio: var(--ar); flex: none; }
+.drum-card[data-dupe] { display: none; }
+.drum-card img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; border: 1px solid rgba(251, 250, 246, .85); box-shadow: 0 10px 22px -12px rgba(28, 27, 25, .45); background: var(--limestone); }
+
+@media (min-width: 821px) { .drum { --h: 120px; --gap: 18px; } }
+
+/* 3D stage */
+.js .drum { --h: 116px; --gap: 12px; --persp: 1200px; --stage: 290px; }
+@media (min-width: 821px) { .js .drum { --h: 150px; --gap: 20px; --persp: 1800px; --stage: 330px; } }
+.js .drum-stage { position: relative; height: var(--stage); overflow: clip; perspective: var(--persp); perspective-origin: 50% 50%; touch-action: pan-y; opacity: 0; user-select: none; -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.js .drum-stage.is-live { opacity: 1; transition: opacity .6s var(--ease); }
+.js .drum-belt { position: absolute; left: 50%; top: 58%; display: block; width: 0; height: 0; max-width: none; padding: 0; transform-style: preserve-3d; }
+.js .drum-card { position: absolute; left: 0; top: 0; height: var(--h); width: calc(var(--h) * var(--ar)); margin: calc(var(--h) / -2) 0 0 calc(var(--h) * var(--ar) / -2); transform-style: preserve-3d; }
+.js .drum-card[data-dupe] { display: block; }
+.js .drum-card img, .js .drum-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; }
+.js .drum-back { transform: rotateY(180deg); background: var(--limestone) center / cover no-repeat; border: 1px solid rgba(251, 250, 246, .85); box-sizing: border-box; }
+.js .drum-card img { box-sizing: border-box; }
