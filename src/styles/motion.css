@@ -1,0 +1,44 @@
+/* Motion layer. Initial hidden states live here, under .js (added in <head>, never under
+   prefers-reduced-motion) so there is no flash, and content shows if JS is off or fails
+   (the head script removes .js after 6s if main.js never ran). */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal="lines"],
+  .js .hero-title { visibility: hidden; }
+  .js .hero .eyebrow, .js .hero-lede, .js .scroll-cue { opacity: 0; }
+  .js .hero-media { clip-path: inset(100% 0 0 0); }
+  .js .media:not(.hero-media) { clip-path: inset(0 0 100% 0); }
+  .js .is-horizontal .media { clip-path: none; }
+  .js .about-lead .w { opacity: .2; display: inline-block; will-change: opacity; }
+  .js .rule { transform: scaleX(0); }
+  .js .value-no, .js .value-body { opacity: 0; }
+
+  /* Frames are oversized so image parallax and skew never expose an edge. */
+  .media.is-par img { height: 116%; margin-top: -8%; will-change: transform; }
+  .is-horizontal .media.is-par img { width: 116%; max-width: none; height: 106%; margin: -3% 0 0 -8%; }
+
+  /* Intro */
+  .intro-pending .intro[hidden] { display: grid; }
+  .intro-pending .intro-logo { visibility: hidden; }
+  .intro { will-change: clip-path; }
+
+  /* Background */
+  .bg-light { will-change: transform; }
+
+  /* Magnetic button: GSAP owns transform, CSS keeps colour and shadow. */
+  .btn.is-magnetic { transition: background-color .35s var(--ease), box-shadow .35s var(--ease), scale .2s var(--ease); will-change: transform; }
+  .btn.is-magnetic:hover { transform: none; }
+  .btn.is-magnetic:active { transform: none; scale: .985; }
+
+  /* Marquee: tracks are driven by GSAP */
+  .marquee.is-live .marquee-track { transform: translate3d(0, 0, 0); }
+}
+
+/* Sectors progress (desktop pinned only; element created by sectors.js) */
+.sectors-progress { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(1.25rem, 4svh, 2.5rem); display: flex; align-items: center; gap: 1.5rem; pointer-events: none; }
+.sectors-progress-bar { position: relative; flex: 1; height: 1px; background: var(--line); }
+.sectors-progress-fill { position: absolute; inset: 0; background: var(--gold-deep); transform: scaleX(0); transform-origin: left; }
+.sectors-progress-count { font-family: var(--serif); font-style: italic; font-size: var(--fs-md); color: var(--gold-deep); font-variant-numeric: tabular-nums; min-width: 4.2ch; text-align: right; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-horizontal .sectors-track { will-change: transform; }
+}
