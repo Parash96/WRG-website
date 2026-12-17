@@ -2,5 +2,5 @@
 - [done (retired)] T1a scaffold — crew-scaffold/haiku/fm/wrg-site — vite+gsap+lenis
 - [done (retired)] T1b imagery + logo SVG — crew-logo/sonnet/fm/wrg-site — parallel with T1a
 - [done (retired)] T2 layout + content — crew-build/sonnet — after T1
-- [running] T3 motion layer — crew-motion/sonnet — after T2
-- [queued] T4 QA — crew-qa/sonnet — after T3
+- [done (retired)] T3 motion layer — crew-motion/sonnet — after T2
+- [running] T4 QA — crew-qa/sonnet — after T3

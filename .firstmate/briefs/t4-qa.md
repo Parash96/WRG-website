@@ -32,3 +32,8 @@ Accepted all points. Rulings: (a) `--gold-deep` token is darkened to **#7A5C26**
 
 ## Rules
 - Read-only on the project except `.firstmate/reports/`. No push/publish/delete. Do not ask the captain; return BLOCKED if needed.
+
+## First mate notes from T3
+- Motion committed (e116e8f); read `.firstmate/reports/t3-motion.md` (deviations: velocity skew removed for perf; grain blend-mode and nav backdrop-filter removed; SplitText from gsap package used for h2s).
+- Also judge: is the ~8000px sectors pin too long at 1440 (suggest an `end` scale if so)? Does the intro show a white (not ivory) first frame? Any element that stays invisible because a reveal never fires (e.g. deep-linked #contact load, resize from 390→1440)?
+- Ports 5173/5192/5193 belong to other projects — do not kill them; use your own port (e.g. 5199) and kill only your PID.
