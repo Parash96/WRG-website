@@ -9,3 +9,7 @@
 - [done (retired)] T7 visual v2 (global) — crew-visual/sonnet/worktree
 - [done (retired)] T8 values accordion + 3D ring — crew-sections/sonnet/worktree
 - [done (retired)] T9 integrate v2 + QA — crew-integrate/sonnet/fm/wrg-site
+- [done (retired)] T10 about v3 wall + hero restored — decf916
+- [done (retired)] T11 drum — 55f41ca
+- [done (retired)] T12 logo cursor + ambient — a5449b6
+- [running] T13 integration perf + polish — sonnet/fm/wrg-site
