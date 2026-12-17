@@ -17,6 +17,7 @@ import { init as initHero } from './js/hero.js';
 import { init as initReveals } from './js/reveals.js';
 import { init as initSectors } from './js/sectors.js';
 import { init as initValues } from './js/values.js';
+import { init as initAbout } from './js/about.js';
 import { init as initIntro } from './js/intro.js';
 import { init as initBackground } from './js/background.js';
 import { init as initMagnet } from './js/magnet.js';
@@ -30,6 +31,7 @@ initSmooth();
 const hero = initHero();
 initReveals();
 initValues();
+initAbout();
 ScrollTrigger.sort();
 window.__wrg = true;
 
