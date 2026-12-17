@@ -24,6 +24,7 @@ import { init as initCursor } from './js/cursor.js';
 import { init as initBand } from './js/band.js';
 import { init as initContours } from './js/contours.js';
 import { init as initNav } from './js/nav.js';
+import { init as initAmbient } from './js/ambient.js';
 
 initMenu();
 initSmooth();
@@ -52,6 +53,7 @@ const idle = fn => ('requestIdleCallback' in window ? requestIdleCallback(fn, { 
 requestAnimationFrame(() => setTimeout(() => {
   idle(() => { initBackground(); idle(() => { initMagnet(); initNav(); initBand(); idle(() => { initContours(); initCursor(); idle(() => { refresh(); }); }); }); });
 }, 0));
+requestAnimationFrame(() => setTimeout(() => idle(initAmbient), 1500)); // ambient layers: after the idle chain above
 
 if (!reduced) {
   const introPending = document.documentElement.classList.contains('intro-pending');
