@@ -1,0 +1,317 @@
+{
+  "hero": {
+    "src": "/img/hero-2400.webp",
+    "srcset": "/img/hero-2400.webp 2400w, /img/hero-1200.webp 1200w",
+    "width": 2400,
+    "height": 1600,
+    "alt": "Snow-capped Himalayan range rising above hazy terraced hills in warm morning light",
+    "credit": {
+      "photographer": "Avel Chuklanov",
+      "url": "https://unsplash.com/photos/green-trees-and-mountains-under-blue-sky-during-daytime-8__IZFB9AD8",
+      "licence": "Unsplash License"
+    },
+    "avif": "/img/hero-2400.avif"
+  },
+  "contact": {
+    "src": "/img/contact-2400.webp",
+    "srcset": "/img/contact-2400.webp 2400w, /img/contact-1200.webp 1200w",
+    "width": 2400,
+    "height": 1600,
+    "alt": "Pink-lit Himalayan peaks above a sea of clouds at first light",
+    "credit": {
+      "photographer": "Ingeborg Korme",
+      "url": "https://unsplash.com/photos/a-view-of-a-mountain-range-with-clouds-below-eN8RCVmPoBQ",
+      "licence": "Unsplash License"
+    }
+  },
+  "sector-energy": {
+    "src": "/img/sector-energy-1600.webp",
+    "srcset": "/img/sector-energy-1600.webp 1600w, /img/sector-energy-800.webp 800w",
+    "width": 1600,
+    "height": 599,
+    "alt": "Concrete hydropower dam with water spilling through its gates beside a wooded hillside",
+    "credit": {
+      "photographer": "Aleksei Zaitcev",
+      "url": "https://unsplash.com/photos/gray-concrete-dam-during-daytime-EHERXo3WoHA",
+      "licence": "Unsplash License"
+    }
+  },
+  "sector-engineering": {
+    "src": "/img/sector-engineering-1600.webp",
+    "srcset": "/img/sector-engineering-1600.webp 1600w, /img/sector-engineering-800.webp 800w",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Floating crane lifting a steel bridge section into place over a river",
+    "credit": {
+      "photographer": "Wolfgang Weiser",
+      "url": "https://unsplash.com/photos/crane-lifting-bridge-section-over-water-Lu4oAzjEAdk",
+      "licence": "Unsplash License"
+    }
+  },
+  "sector-manufacturing": {
+    "src": "/img/sector-manufacturing-1600.webp",
+    "srcset": "/img/sector-manufacturing-1600.webp 1600w, /img/sector-manufacturing-800.webp 800w",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Long automated production line inside a bright modern factory hall",
+    "credit": {
+      "photographer": "Homa Appliances",
+      "url": "https://unsplash.com/photos/a-large-machine-in-a-large-building-pWUyHVJgLhg",
+      "licence": "Unsplash License"
+    }
+  },
+  "sector-distribution": {
+    "src": "/img/sector-distribution-1600.webp",
+    "srcset": "/img/sector-distribution-1600.webp 1600w, /img/sector-distribution-800.webp 800w",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Staff walking along a wide aisle of tall pallet racking in a bright warehouse",
+    "credit": {
+      "photographer": "Adrian Sulyok",
+      "url": "https://unsplash.com/photos/workers-walking-through-warehouse-aisle-c_4eaGRDSVU",
+      "licence": "Unsplash License"
+    }
+  },
+  "sector-trading": {
+    "src": "/img/sector-trading-1600.webp",
+    "srcset": "/img/sector-trading-1600.webp 1600w, /img/sector-trading-800.webp 800w",
+    "width": 1600,
+    "height": 900,
+    "alt": "Calm interior with a pendant lamp, two armchairs and a screen of green plants",
+    "credit": {
+      "photographer": "Jejo Jose",
+      "url": "https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-large-window-p2oz7Bkk5t4",
+      "licence": "Unsplash License"
+    }
+  },
+  "sector-healthcare": {
+    "src": "/img/sector-healthcare-1600.webp",
+    "srcset": "/img/sector-healthcare-1600.webp 1600w, /img/sector-healthcare-800.webp 800w",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Clean, well-equipped operating theatre with surgical lights and an operating table",
+    "credit": {
+      "photographer": "Marcel Scholte",
+      "url": "https://unsplash.com/photos/operating-room-with-surgical-table-LPurJnihmQI",
+      "licence": "Unsplash License"
+    }
+  },
+  "sector-automobile": {
+    "src": "/img/sector-automobile-1600.webp",
+    "srcset": "/img/sector-automobile-1600.webp 1600w, /img/sector-automobile-800.webp 800w",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Trucks and cars driving along a multi-lane highway under a clear sky",
+    "credit": {
+      "photographer": "Dillon Kydd",
+      "url": "https://unsplash.com/photos/a-highway-filled-with-lots-of-traffic-next-to-a-forest-G6VNKqR8NvM",
+      "licence": "Unsplash License"
+    }
+  },
+  "partner-sph": {
+    "src": "/img/partner-sph-1600.webp",
+    "srcset": "/img/partner-sph-1600.webp 1600w, /img/partner-sph-800.webp 800w",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Researcher in a white coat working at a laboratory bench",
+    "credit": {
+      "photographer": "ThisisEngineering",
+      "url": "https://unsplash.com/photos/scientist-using-laptop-in-laboratory-8yS04veb1TQ",
+      "licence": "Unsplash License"
+    }
+  },
+  "partner-apd": {
+    "src": "/img/partner-apd-1600.webp",
+    "srcset": "/img/partner-apd-1600.webp 1600w, /img/partner-apd-800.webp 800w",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Stack of folded newspapers in soft blue light",
+    "credit": {
+      "photographer": "AbsolutVision",
+      "url": "https://unsplash.com/photos/business-newspaper-article-WYd_PkCa1BY",
+      "licence": "Unsplash License"
+    }
+  },
+  "partner-carnival": {
+    "src": "/img/partner-carnival-1600.webp",
+    "srcset": "/img/partner-carnival-1600.webp 1600w, /img/partner-carnival-800.webp 800w",
+    "width": 1600,
+    "height": 900,
+    "alt": "Bright hotel lounge with a reception desk, round light fittings and tall windows",
+    "credit": {
+      "photographer": "Aalo Lens",
+      "url": "https://unsplash.com/photos/modern-lounge-area-with-contemporary-furniture-and-large-windows-yGEohCLnrl0",
+      "licence": "Unsplash License"
+    }
+  },
+  "about": {
+    "src": "/img/about-1200.webp",
+    "srcset": "/img/about-1200.webp 1200w, /img/about-600.webp 600w",
+    "width": 1200,
+    "height": 1800,
+    "alt": "Golden spire and painted eyes of the Swayambhunath stupa against the sky, with prayer flags",
+    "credit": "White Rock Group"
+  },
+  "values": {
+    "src": "/img/values-2400.webp",
+    "srcset": "/img/values-2400.webp 2400w, /img/values-1200.webp 1200w",
+    "width": 2400,
+    "height": 1600,
+    "alt": "Pagoda roofs of Kathmandu Durbar Square with red eaves and pigeons against a pale sky",
+    "credit": "White Rock Group"
+  },
+  "sector-representation": {
+    "src": "/img/sector-representation-1600.webp",
+    "srcset": "/img/sector-representation-1600.webp 1600w, /img/sector-representation-800.webp 800w",
+    "width": 1600,
+    "height": 984,
+    "alt": "Aerial view of a dense city skyline beside the sea at dusk",
+    "credit": "White Rock Group"
+  },
+  "sector-energy-inset": {
+    "src": "/img/sector-energy-inset-480.webp",
+    "srcset": "/img/sector-energy-inset-480.webp 480w",
+    "width": 480,
+    "height": 288,
+    "alt": "Inside a hydropower station cavern, with an overhead crane above the generator hall",
+    "credit": "White Rock Group"
+  },
+  "sector-energy-inset-2": {
+    "src": "/img/sector-energy-inset-2-342.webp",
+    "srcset": "/img/sector-energy-inset-2-342.webp 342w",
+    "width": 342,
+    "height": 257,
+    "alt": "Transformers and steel pylons at a hillside substation",
+    "credit": "White Rock Group"
+  },
+  "logos": [
+    {
+      "name": "Huawei",
+      "src": "/img/logos/huawei.png",
+      "width": 77,
+      "height": 76,
+      "alt": "Huawei logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "PowerChina",
+      "src": "/img/logos/powerchina.png",
+      "width": 74,
+      "height": 77,
+      "alt": "PowerChina logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "ZTE",
+      "src": "/img/logos/zte.png",
+      "width": 121,
+      "height": 41,
+      "alt": "ZTE logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "Harbin Electric",
+      "src": "/img/logos/harbin-electric.png",
+      "width": 92,
+      "height": 95,
+      "alt": "Harbin Electric logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "Huaxin Cement",
+      "src": "/img/logos/huaxin-cement.png",
+      "width": 168,
+      "height": 28,
+      "alt": "Huaxin Cement logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "UWE",
+      "src": "/img/logos/uwe.png",
+      "width": 116,
+      "height": 55,
+      "alt": "UWE logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "KEC International",
+      "src": "/img/logos/kec.png",
+      "width": 150,
+      "height": 98,
+      "alt": "KEC International logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "Andritz Hydro",
+      "src": "/img/logos/andritz-hydro.png",
+      "width": 504,
+      "height": 193,
+      "alt": "Andritz Hydro logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "METTA Services",
+      "src": "/img/logos/metta.png",
+      "width": 198,
+      "height": 179,
+      "alt": "METTA Services logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "CISPDR",
+      "src": "/img/logos/cispdr.png",
+      "width": 147,
+      "height": 45,
+      "alt": "CISPDR logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "WRG Medtech Solutions",
+      "src": "/img/logos/wrg-medtech.png",
+      "width": 745,
+      "height": 203,
+      "alt": "WRG Medtech Solutions logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "Shanghai Pharma (SPH)",
+      "src": "/img/logos/sph.png",
+      "width": 366,
+      "height": 134,
+      "alt": "Shanghai Pharma (SPH) logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "SWS Medical",
+      "src": "/img/logos/sws-medical.png",
+      "width": 216,
+      "height": 124,
+      "alt": "SWS Medical logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "MinFound",
+      "src": "/img/logos/minfound.png",
+      "width": 256,
+      "height": 61,
+      "alt": "MinFound logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "Comen",
+      "src": "/img/logos/comen.png",
+      "width": 295,
+      "height": 50,
+      "alt": "Comen logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    },
+    {
+      "name": "Gient",
+      "src": "/img/logos/gient.png",
+      "width": 308,
+      "height": 106,
+      "alt": "Gient logo",
+      "note": "native size; do not upscale, cap display height at native height"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 36 746 700" role="img" aria-labelledby="wrg-mark-t">
+  <title id="wrg-mark-t">White Rock Group</title>
+  <defs>
+    <mask id="wrg-peaks-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="840" height="800">
+      <rect width="840" height="800" fill="#fff"/>
+      <path id="peak-1" fill="#000" d="M66 512 L312 200 L430 435 L305 650 L305 800 L0 800 L0 512 Z"/>
+      <path id="peak-2" fill="#000" d="M305 650 L578 332 L762 540 L840 540 L840 800 L200 800 Z"/>
+    </mask>
+  </defs>
+  <circle id="sun" cx="421" cy="409" r="369" fill="#C8A05A" mask="url(#wrg-peaks-mask)"/>
+  <path id="shard-1" fill="#C8A05A" d="M260 380 L108 608 L124 628 Z"/>
+  <path id="shard-2" fill="#C8A05A" d="M512 472 L324 712 L366 725 Z"/>
+</svg>
