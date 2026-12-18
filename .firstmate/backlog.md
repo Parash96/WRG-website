@@ -20,3 +20,4 @@
 - [done (retired)] T17 values manuscript book — f794524
 - [done (retired)] T18 values book v2 — 39b4db8
 - [done (retired)] T19 partnerships 3D WRG + clouds — 07a1011
+- [running] T20 partnerships orbit — sonnet/fm/wrg-site
