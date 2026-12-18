@@ -17,6 +17,10 @@ All stock images are used under the [Unsplash License](https://unsplash.com/lice
 | partner-sph | ThisisEngineering | https://unsplash.com/photos/scientist-using-laptop-in-laboratory-8yS04veb1TQ | Unsplash License |
 | partner-apd | AbsolutVision | https://unsplash.com/photos/business-newspaper-article-WYd_PkCa1BY | Unsplash License |
 | partner-carnival | Aalo Lens | https://unsplash.com/photos/modern-lounge-area-with-contemporary-furniture-and-large-windows-yGEohCLnrl0 | Unsplash License |
+| sector-page intl-kathmandu (context band, International Representation) | Raimond Klavins | https://unsplash.com/photos/n0RIwkDfJ1g | Unsplash License |
+| sector-page energy-river (context band, Energy & Hydropower) | Sushanta Rokka | https://unsplash.com/photos/Gh9l3kG14CU | Unsplash License |
+| sector-page eng-tunnel (context band, Engineering & Construction) | Ricardo Gomez Angel | https://unsplash.com/photos/construction-truck-inside-dark-tunnel-F2iCP_knaj8 | Unsplash License |
+| sector-page mfg-stills (context band, Manufacturing & Distilleries) | François Hoppet | https://unsplash.com/photos/-WXWaQ2yyzk | Unsplash License |
 
 ## Profile images
 
@@ -40,3 +44,9 @@ The line illustration behind the picture ring (hills, pylons, skyline, dam, trai
 - `src/assets/tex/parchment.webp` and `leather.webp` are original textures generated offline (procedural noise, fibres, foxing), no third-party source.
 - The six Unsplash value plates were removed along with their credits.
 The Asia Pacific Daily and Shanghai Pharmaceuticals logos shown on the partnerships orbit (`public/img/partner-logo-apd.webp`, `public/img/partner-logo-sph.webp`) are trademarks of their owners, reproduced from the White Rock Group company profile to identify the partnerships. The Carnival Group and Far East Credit Rating Agency badges are plain text, not their logos.
+
+## Sector pages v2 (T24)
+
+- The four new stock photographs above are shown only as sector context bands, tagged "Stock photograph" in the caption, and are never presented as a WRG project. Downloaded from images.unsplash.com (real photo pages recorded above), WebP at 800 and 1600 px wide. The tunnel image is cropped to none, the others are uncropped.
+- Considered and rejected: a Nepal "dam" photograph that turned out to show a concrete terrace with motorbikes; a municipal refuse truck (readable slogan and logos on the body); a museum CT scanner (a museum exhibit, not a hospital); a hospital ICU shelf (equipment with legible screens). None is used.
+- Company-block images are all from the WRG Group Profile (client-supplied): endoscopy tower, anaesthesia machine and Kundal bottles (profile pages 14 and 12), subsidiary crests (page 9), and the Prime International and Spirits International logos (pages 10 and 11). They are shown at or below native size. Third-party client logos (profile page 6) are not used.
