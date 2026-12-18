@@ -88,26 +88,41 @@ export function init() {
       const hl = trainCars[0].querySelector('.hl'); if (hl) gsap.set(hl, { opacity: 0.7 });
       const tr = root.querySelector('.trail'); if (tr) gsap.set(tr, { opacity: 0 });
     } else {
-      const from = at(-80), to = at(2010), DUR = 17, R = 5;
-      trainCars.forEach(c => c.removeAttribute('transform'));
-      const tl = gsap.timeline({ repeat: -1, repeatDelay: 7, paused: true });
-      trainCars.forEach((c, i) => tl.to(c, { motionPath: mp(c, i, from, to), duration: DUR, ease: 'power2.inOut', immediateRender: true }, 0));
-      // wheels turn with the distance travelled; the speed-line trail fades in with speed
-      const lead = tl.getChildren()[0];
+      // Continuous loop at a gentle, constant speed while the section is on screen. Each pass runs from just past
+      // the left edge of what this screen shows to just past its right edge (the SVG is cropped with "slice", so
+      // phones see a narrower strip), and the train restarts from the left every time the section comes into view.
+      const svg = trackEl.ownerSVGElement;
+      const PX_PER_S = 95;                                   // on-screen speed, the same on every screen size
+      const TRAIN = 400;                                     // nose to tail plus a margin, in user units
       const trail = root.querySelector('.trail');
       const spinW = wheels.map(w => gsap.quickSetter(w, 'rotation'));
-      const setTrail = trail ? gsap.quickSetter(trail, 'opacity') : null;
-      let lastD = 0, lastT = performance.now();
-      tl.eventCallback('onUpdate', () => {
-        const d = lead.progress() * (to - from), now = performance.now();
-        const v = Math.max(0, (d - lastD) / Math.max(1, now - lastT) * 1000);     // units per second
-        lastD = d; lastT = now;
-        const deg = d / R * 57.2958;
-        spinW.forEach(set => set(deg));
-        if (setTrail) setTrail(Math.min(0.85, v / 230));
-      });
-      if (import.meta.env.DEV) window.__trainTl = tl;
-      loops.push(tl);
+      if (trail) gsap.set(trail, { opacity: 0.4 });
+      trainCars.forEach(c => c.removeAttribute('transform'));
+      const R = 5;
+      let tl = null, lead = null, from = 0, to = 1;
+      const build = () => {
+        const wasPaused = tl ? tl.paused() : true;
+        if (tl) { loops.splice(loops.indexOf(tl), 1); tl.kill(); }
+        const r = svg.getBoundingClientRect();
+        // the visible strip in user units: slice scales by max(w/1600, h/720), centred horizontally
+        const s = Math.max(r.width / 1600, r.height / 720) || 1;
+        // map the on-screen part of the svg (it can be wider than the viewport) back to user units
+        const cx = r.left + r.width / 2, sL = Math.max(0, r.left), sR = Math.min(window.innerWidth, r.right);
+        const x0 = 800 + (sL - cx) / s, x1 = 800 + (sR - cx) / s;
+        from = at(Math.max(-900, x0 - 20)); to = at(Math.min(2650, x1 + TRAIN));
+        const dur = Math.max(8, (to - from) * s / PX_PER_S);
+        tl = gsap.timeline({ repeat: -1, repeatDelay: 0.6, paused: wasPaused });
+        trainCars.forEach((c, i) => tl.fromTo(c, { motionPath: mp(c, i, from, from + 0.001) }, { motionPath: mp(c, i, from, to), duration: dur, ease: 'none', immediateRender: true }, 0));
+        lead = tl.getChildren()[0];
+        tl.eventCallback('onUpdate', () => { const deg = lead.progress() * (to - from) / R * 57.2958; spinW.forEach(set => set(deg)); });
+        loops.push(tl);
+      };
+      build();
+      let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); if (inView && !document.hidden) tl.restart(); }, 250); });
+      // start from the left each time the section scrolls into view
+      new IntersectionObserver(([e]) => { if (e.isIntersecting && tl) tl.restart(); }, { threshold: 0.15 }).observe(root);
+      Object.defineProperty(root, '__trainTl', { get: () => tl, configurable: true });
+      if (import.meta.env.DEV) window.__trainTl = () => tl;
       trainCars.forEach((c, i) => {
         const sw = c.querySelector('.sw');
         gsap.set(sw, { svgOrigin: '0 0' });
