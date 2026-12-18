@@ -22,4 +22,4 @@
 - [done (retired)] T19 partnerships 3D WRG + clouds — 07a1011
 - [done (retired)] T20 partnerships orbit — 6cdc302 ; deployed live (version a2e1190e)
 - [done (retired)] T21 contact people ring — 3a81ff0 merged
-- [done (retired)] T22 sector pages — 2131958 merged
+- [done (retired)] T22 sector pages — 2131958 merged ; deployed live (version f876da75)
