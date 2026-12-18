@@ -15,5 +15,5 @@
 - [done (retired)] T13 integration — b99ed52
 - [done (retired)] T14 hero v4 — 0717221, 02f542f
 - [done (retired)] T15 WRG letters — 19e99d8; deployed https://white-rock-group.parash96.workers.dev (Workers static assets, version eee7f5b9)
-- [running] T16 ring section — sonnet/fm/wrg-site
-- [running] T16s web facts scout — sonnet
+- [done (retired)] T16 ring section — 66d4851
+- [done (retired)] T16s web facts — context/web-facts.md
