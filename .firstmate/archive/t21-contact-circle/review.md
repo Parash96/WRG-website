@@ -1,0 +1,15 @@
+VERDICT: change
+
+Brief is sound; fix path errors, make the art/3D approach explicit, and fence shared files.
+
+1. Paths: the entry is `src/main.js` (not `src/js/main.js`). Contact ambient is CSS-only: `ambient.js` has no contact branch (it builds only the values dust), the panning band lives in `ambient.css` lines ~73-86 (`.amb-contact .amb-band`, `::after` veil). Say "edit ambient.css and drop the band markup; leave ambient.js untouched." Keep `.contact .contours` (z-index 1).
+2. Shared-file conflict with T22: both add one line to `src/main.js` and `src/styles/main.css`. Tell T21 to append its import/init AFTER the `initPartners()` line and its CSS import at the END of main.css; tell T22 to put its lines elsewhere (sectors already imported, so T22 likely needs none). The first mate merges T22 first, T21 second; conflicts are then trivial one-liners.
+3. Art quality (the main risk): do not hand-draw 12 unique silhouettes. Build 3 to 4 base `<symbol>`s (adult, tall, kurta/skirt, child-height scale) with the arms as part of the symbol, mirror and scale for variety, tone via `fill` classes (gold / deep gold / champagne / graphite). Hands: draw arms as one gold hairline path per pair, positioned in 3D between neighbours, not baked into each card, so clasps never gap as the ring turns.
+4. 3D approach default: `rotateX(-14deg)` tilt wrapper, inner `rotateY(angle)`, each figure `rotateY(i*step) translateZ(R)` then counter-face outward (do not billboard). Flat cards seen edge-on at the sides vanish and look broken; default to BILLBOARD (counter-rotate each figure by -angle so it always faces the viewer, flip scaleX by side). Depth scale and opacity from sin/cos per frame; sort via z-index, not preserve-3d on 14 cards.
+5. Ticker: reuse `gsap.ticker` like ambient.js, gate with IntersectionObserver plus `document.hidden`, and write transforms only. The wave: one travelling phase `sin(t - i*k)` driving arm lift (translateY 2-4px), never layout props. Pause pointer-parallax on coarse pointers.
+6. Title: keep `h2#contact-title` with `data-reveal="chars"` (reveals.js already supports it), centred over the ring with `z-index` above and `pointer-events:none`. Pointer shift is optional; default skip it. Sample contrast of the title against ring figures behind it; put a soft ivory radial veil behind the title if any figure crosses it.
+7. Fallbacks: figures static in HTML at a fixed angle (no JS); reduced motion = same static (check `reduced` from smooth.js); 8 figures at <=820 via CSS `display:none` on extras plus a smaller radius token. `data-cursor=""` on the ring so the WRG cursor shows no label. Keep the `contact` anchor scroll-margin at 72px.
+8. Perf/verification: figures `loading` is not an issue (inline SVG), but keep each symbol under ~1.5 KB and total ring markup under ~12 KB. `will-change: transform` only on the 14 cards, removed in reduced motion. Screenshot check should include a frame at wave peak and one at 180 degrees rotation (back view).
+
+## First mate
+Accepted all points. (Stand-in Sonnet reviewer.)
