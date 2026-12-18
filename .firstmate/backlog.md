@@ -24,4 +24,4 @@
 - [done (retired)] T21 contact people ring — 3a81ff0 merged
 - [done (retired)] T22 sector pages — 2131958 merged ; deployed live (version f876da75)
 - [done (retired)] T23 values three-scroll — 7052c05 merged
-- [done (retired)] T24 sector pages v2 — 05c4825 merged
+- [done (retired)] T24 sector pages v2 — 05c4825 merged ; deployed live (version 6b33a636); pushed to github.com/Parash96/WRG-website main
