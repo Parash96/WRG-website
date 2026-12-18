@@ -10,7 +10,7 @@
     <meta property="og:description" content="With a legacy spanning 40 years, White Rock Group is one of Nepal’s most prominent business conglomerates, with interests in hydropower, construction, manufacturing, distribution, healthcare and more." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
-    <script>(function(d){var c=d.documentElement.classList;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;c.add('js');var seen=0;try{seen=sessionStorage.getItem('wrg-intro')}catch(e){}if(!seen&&!location.hash&&matchMedia('(min-width:821px) and (pointer:fine)').matches)c.add('intro-pending');setTimeout(function(){if(!window.__wrg)c.remove('js','intro-pending')},6000)})(document)</script>
+    <script>(function(d){var c=d.documentElement.classList;c.add('has-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;c.add('js');var seen=0;try{seen=sessionStorage.getItem('wrg-intro')}catch(e){}if(!seen&&!location.hash&&matchMedia('(min-width:821px) and (pointer:fine)').matches)c.add('intro-pending');setTimeout(function(){if(!window.__wrg)c.remove('js','intro-pending','has-js')},6000)})(document)</script>
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2240%2030%20770%20760%22%3E%3Cdefs%3E%3Cmask%20id%3D%22m%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22840%22%20height%3D%22800%22%3E%3Crect%20width%3D%22840%22%20height%3D%22800%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M66%20512%20L312%20200%20L430%20435%20L305%20650%20L305%20800%20L0%20800%20L0%20512%20Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M305%20650%20L578%20332%20L762%20540%20L840%20540%20L840%20800%20L200%20800%20Z%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%22421%22%20cy%3D%22409%22%20r%3D%22369%22%20fill%3D%22%23C8A05A%22%20mask%3D%22url(%23m)%22%2F%3E%3Cpath%20fill%3D%22%23C8A05A%22%20d%3D%22M260%20380%20L108%20608%20L124%20628%20Z%22%2F%3E%3Cpath%20fill%3D%22%23C8A05A%22%20d%3D%22M512%20472%20L324%20712%20L366%20725%20Z%22%2F%3E%3C%2Fsvg%3E" />
     <script type="module" src="/src/main.js"></script>
   </head>
@@ -191,28 +191,153 @@
       </section>
 
       <section class="values" id="values" aria-labelledby="values-title">
-        <div class="amb amb-values" aria-hidden="true"><div class="amb-wash"></div><div class="amb-wash"></div><div class="amb-photo"><picture><source type="image/webp" srcset="/img/sector-energy-800.webp 800w" sizes="60vw"><img src="/img/sector-energy-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async"></picture></div><svg class="amb-rings" viewBox="-500 -500 1000 1000" focusable="false"><circle r="120"/><ellipse rx="210" ry="190"/><circle class="is-dash" r="290"/><ellipse rx="380" ry="350"/><circle class="is-dash" r="460"/></svg><div class="amb-dust"></div></div>
-        <div class="wrap values-grid">
-          <div class="values-side">
-            <div class="values-sticky">
-              <p class="eyebrow sec-label"><span class="sec-no" aria-hidden="true">02</span><span class="sec-rule" aria-hidden="true"></span>Values</p>
-              <h2 data-reveal="lines" id="values-title" class="h2">What we <em>stand for</em></h2>
-              <div class="values-arch" data-arch>
-                <div class="values-arch-frame">
-                  <div class="values-arch-layer"><picture><source type="image/webp" srcset="/img/values-2400.webp 2400w, /img/values-1200.webp 1200w" sizes="(min-width: 821px) 64vw, 150vw"><img src="/img/values-2400.webp" srcset="/img/values-2400.webp 2400w, /img/values-1200.webp 1200w" sizes="(min-width: 821px) 64vw, 150vw" width="2400" height="1600" alt="Pagoda roofs of Kathmandu Durbar Square with red eaves and pigeons against a pale sky" loading="lazy" decoding="async"></picture></div>
-                  <div class="values-arch-layer" aria-hidden="true"><picture><source type="image/webp" srcset="/img/values-2400.webp 2400w, /img/values-1200.webp 1200w" sizes="(min-width: 821px) 64vw, 150vw"><img src="/img/values-2400.webp" srcset="/img/values-2400.webp 2400w, /img/values-1200.webp 1200w" sizes="(min-width: 821px) 64vw, 150vw" width="2400" height="1600" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="amb amb-values" aria-hidden="true"><div class="amb-dust"></div></div>
+        <div class="values-bg" aria-hidden="true"><div class="values-bg-in"><picture><source type="image/avif" srcset="/img/values-bg.avif"><img src="/img/values-bg.webp" width="1500" height="1000" alt="" loading="lazy" decoding="async"></picture></div></div>
+        <div class="wrap values-head">
+          <p class="eyebrow sec-label"><span class="sec-no" aria-hidden="true">02</span><span class="sec-rule" aria-hidden="true"></span>Values</p>
+          <h2 data-reveal="lines" id="values-title" class="h2">What we <em>stand for</em></h2>
+        </div>
+        <div class="values-stage">
+          <div class="book" role="region" aria-roledescription="book" aria-label="The Company Values, an illuminated book of six spreads" tabindex="0" style="--n:4">
+            <div class="book-shadow" aria-hidden="true"></div>
+            <div class="book-tilt">
+              <div class="book-cover" aria-hidden="true"></div>
+              <div class="book-stack stack-l" aria-hidden="true"></div>
+              <div class="book-stack stack-r" aria-hidden="true"></div>
+              <div class="book-stack stack-b" aria-hidden="true"></div>
+              <div class="book-ribbon" aria-hidden="true"></div>
+              <div class="book-spreads">
+            <article class="spread" id="spread-1" data-show="both" data-title="People, capital and reputation" aria-labelledby="vt-1">
+              <div class="page page-l">
+                <div class="page-in">
+                  <p class="v-kicker">Value I of VI</p>
+                  <h3 class="v-title" id="vt-1">People, capital and reputation</h3>
+                  <svg class="v-orn" viewBox="0 0 120 14" aria-hidden="true" focusable="false"><path d="M2 7h40M78 7h40" fill="none" stroke="currentColor" stroke-width="1"/><path d="M60 1.5c3 3 3 8 0 11-3-3-3-8 0-11zM50 7c4-4 7-4 10 0-3 4-6 4-10 0zM70 7c-4-4-7-4-10 0 3 4 6 4 10 0z" fill="currentColor"/></svg>
+                  <p class="v-text">Our assets are our people, capital and reputation. If any of these is diminished, the last is the hardest to restore. We comply fully with the letter and spirit of the laws and ethical principles that govern us.</p>
+                  <p class="v-folio" aria-hidden="true">I</p>
                 </div>
               </div>
+              <div class="page page-r">
+                <div class="page-in">
+                  <figure class="plate" data-cursor="">
+                    <div class="plate-img"><picture><source type="image/webp" srcset="/img/values-people-800.webp 800w, /img/values-people-1200.webp 1200w" sizes="(min-width: 821px) 24vw, 80vw"><img src="/img/values-people-800.webp" width="800" height="1000" alt="Two hands clasped across a table in agreement" loading="lazy" decoding="async"></picture></div>
+                    <figcaption class="plate-cap">Plate I. A hand given in good faith.</figcaption>
+                  </figure>
+                  <p class="v-folio" aria-hidden="true">Plate I</p>
+                </div>
+              </div>
+            </article>
+            <article class="spread" id="spread-2" data-show="none" inert data-title="Professional quality" aria-labelledby="vt-2">
+              <div class="page page-l">
+                <div class="page-in">
+                  <p class="v-kicker">Value II of VI</p>
+                  <h3 class="v-title" id="vt-2">Professional quality</h3>
+                  <svg class="v-orn" viewBox="0 0 120 14" aria-hidden="true" focusable="false"><path d="M2 7h40M78 7h40" fill="none" stroke="currentColor" stroke-width="1"/><path d="M60 1.5c3 3 3 8 0 11-3-3-3-8 0-11zM50 7c4-4 7-4 10 0-3 4-6 4-10 0zM70 7c-4-4-7-4-10 0 3 4 6 4 10 0z" fill="currentColor"/></svg>
+                  <p class="v-text">We take great pride in the quality of our work and are determined to achieve excellence in everything we do. Given a choice, we would rather be best than biggest.</p>
+                  <p class="v-folio" aria-hidden="true">II</p>
+                </div>
+              </div>
+              <div class="page page-r">
+                <div class="page-in">
+                  <figure class="plate" data-cursor="">
+                    <div class="plate-img"><picture><source type="image/webp" srcset="/img/values-quality-800.webp 800w, /img/values-quality-1200.webp 1200w" sizes="(min-width: 821px) 24vw, 80vw"><img src="/img/values-quality-800.webp" width="800" height="1000" alt="An antique brass surveying level resting on a polished wooden table" loading="lazy" decoding="async"></picture></div>
+                    <figcaption class="plate-cap">Plate II. A surveyor’s level, brass and true.</figcaption>
+                  </figure>
+                  <p class="v-folio" aria-hidden="true">Plate II</p>
+                </div>
+              </div>
+            </article>
+            <article class="spread" id="spread-3" data-show="none" inert data-title="Teamwork" aria-labelledby="vt-3">
+              <div class="page page-l">
+                <div class="page-in">
+                  <p class="v-kicker">Value III of VI</p>
+                  <h3 class="v-title" id="vt-3">Teamwork</h3>
+                  <svg class="v-orn" viewBox="0 0 120 14" aria-hidden="true" focusable="false"><path d="M2 7h40M78 7h40" fill="none" stroke="currentColor" stroke-width="1"/><path d="M60 1.5c3 3 3 8 0 11-3-3-3-8 0-11zM50 7c4-4 7-4 10 0-3 4-6 4-10 0zM70 7c-4-4-7-4-10 0 3 4 6 4 10 0z" fill="currentColor"/></svg>
+                  <p class="v-text">Individual creativity is always encouraged, but we have found that team effort often produces the best results.</p>
+                  <p class="v-folio" aria-hidden="true">III</p>
+                </div>
+              </div>
+              <div class="page page-r">
+                <div class="page-in">
+                  <figure class="plate" data-cursor="">
+                    <div class="plate-img"><picture><source type="image/webp" srcset="/img/values-team-800.webp 800w, /img/values-team-1200.webp 1200w" sizes="(min-width: 821px) 24vw, 80vw"><img src="/img/values-team-800.webp" width="800" height="1000" alt="A party of trekkers gathered together on a snowy Himalayan trail" loading="lazy" decoding="async"></picture></div>
+                    <figcaption class="plate-cap">Plate III. A party on the high trail.</figcaption>
+                  </figure>
+                  <p class="v-folio" aria-hidden="true">Plate III</p>
+                </div>
+              </div>
+            </article>
+            <article class="spread" id="spread-4" data-show="none" inert data-title="Dedication" aria-labelledby="vt-4">
+              <div class="page page-l">
+                <div class="page-in">
+                  <p class="v-kicker">Value IV of VI</p>
+                  <h3 class="v-title" id="vt-4">Dedication</h3>
+                  <svg class="v-orn" viewBox="0 0 120 14" aria-hidden="true" focusable="false"><path d="M2 7h40M78 7h40" fill="none" stroke="currentColor" stroke-width="1"/><path d="M60 1.5c3 3 3 8 0 11-3-3-3-8 0-11zM50 7c4-4 7-4 10 0-3 4-6 4-10 0zM70 7c-4-4-7-4-10 0 3 4 6 4 10 0z" fill="currentColor"/></svg>
+                  <p class="v-text">The dedication of our people to the firm, and the effort they give their work, is greater than one finds in most organisations. It is an important part of our success.</p>
+                  <p class="v-folio" aria-hidden="true">IV</p>
+                </div>
+              </div>
+              <div class="page page-r">
+                <div class="page-in">
+                  <figure class="plate" data-cursor="">
+                    <div class="plate-img"><picture><source type="image/webp" srcset="/img/values-dedication-800.webp 800w, /img/values-dedication-1200.webp 1200w" sizes="(min-width: 821px) 24vw, 80vw"><img src="/img/values-dedication-800.webp" width="800" height="1000" alt="Two hikers with heavy packs climbing stone steps under prayer flags in Nepal" loading="lazy" decoding="async"></picture></div>
+                    <figcaption class="plate-cap">Plate IV. Stone steps, one at a time.</figcaption>
+                  </figure>
+                  <p class="v-folio" aria-hidden="true">Plate IV</p>
+                </div>
+              </div>
+            </article>
+            <article class="spread" id="spread-5" data-show="none" inert data-title="Fair competition" aria-labelledby="vt-5">
+              <div class="page page-l">
+                <div class="page-in">
+                  <p class="v-kicker">Value V of VI</p>
+                  <h3 class="v-title" id="vt-5">Fair competition</h3>
+                  <svg class="v-orn" viewBox="0 0 120 14" aria-hidden="true" focusable="false"><path d="M2 7h40M78 7h40" fill="none" stroke="currentColor" stroke-width="1"/><path d="M60 1.5c3 3 3 8 0 11-3-3-3-8 0-11zM50 7c4-4 7-4 10 0-3 4-6 4-10 0zM70 7c-4-4-7-4-10 0 3 4 6 4 10 0z" fill="currentColor"/></svg>
+                  <p class="v-text">Our business is highly competitive and we actively seek to grow our key relationships. We must always be fair competitors and never denigrate other firms.</p>
+                  <p class="v-folio" aria-hidden="true">V</p>
+                </div>
+              </div>
+              <div class="page page-r">
+                <div class="page-in">
+                  <figure class="plate" data-cursor="">
+                    <div class="plate-img"><picture><source type="image/webp" srcset="/img/values-fair-800.webp 800w, /img/values-fair-1200.webp 1200w" sizes="(min-width: 821px) 24vw, 80vw"><img src="/img/values-fair-800.webp" width="800" height="1000" alt="Black and white chess pieces mid-game on a chequered board" loading="lazy" decoding="async"></picture></div>
+                    <figcaption class="plate-cap">Plate V. A game played by the rules.</figcaption>
+                  </figure>
+                  <p class="v-folio" aria-hidden="true">Plate V</p>
+                </div>
+              </div>
+            </article>
+            <article class="spread" id="spread-6" data-show="none" inert data-title="Integrity and honesty" aria-labelledby="vt-6">
+              <div class="page page-l">
+                <div class="page-in">
+                  <p class="v-kicker">Value VI of VI</p>
+                  <h3 class="v-title" id="vt-6">Integrity and honesty</h3>
+                  <svg class="v-orn" viewBox="0 0 120 14" aria-hidden="true" focusable="false"><path d="M2 7h40M78 7h40" fill="none" stroke="currentColor" stroke-width="1"/><path d="M60 1.5c3 3 3 8 0 11-3-3-3-8 0-11zM50 7c4-4 7-4 10 0-3 4-6 4-10 0zM70 7c-4-4-7-4-10 0 3 4 6 4 10 0z" fill="currentColor"/></svg>
+                  <p class="v-text">Integrity and honesty are at the heart of our business. We expect high ethical standards in everything our people do, at work and in their personal lives.</p>
+                  <p class="v-folio" aria-hidden="true">VI</p>
+                </div>
+              </div>
+              <div class="page page-r">
+                <div class="page-in">
+                  <figure class="plate" data-cursor="">
+                    <div class="plate-img"><picture><source type="image/webp" srcset="/img/values-integrity-800.webp 800w, /img/values-integrity-1200.webp 1200w" sizes="(min-width: 821px) 24vw, 80vw"><img src="/img/values-integrity-800.webp" width="800" height="1000" alt="A small gold balance scale held level on a wooden base" loading="lazy" decoding="async"></picture></div>
+                    <figcaption class="plate-cap">Plate VI. The scales, held level.</figcaption>
+                  </figure>
+                  <p class="v-folio" aria-hidden="true">Plate VI</p>
+                </div>
+              </div>
+            </article>
+              </div>
+              <div class="shade shade-l" aria-hidden="true"></div>
+              <div class="shade shade-r" aria-hidden="true"></div>
+              <div class="book-crease" aria-hidden="true"></div>
+              <button class="corner corner-prev" type="button" tabindex="-1" aria-label="Previous page" data-cursor="Turn"></button>
+              <button class="corner corner-next" type="button" tabindex="-1" aria-label="Next page" data-cursor="Turn"></button>
             </div>
+            <button class="book-arrow arrow-prev" type="button" aria-label="Previous spread" aria-disabled="true" data-cursor="Turn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="book-arrow arrow-next" type="button" aria-label="Next spread" data-cursor="Turn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
-          <ol class="values-list" role="list">
-            <li class="value"><span class="rule" aria-hidden="true"></span><h3 class="value-h"><button class="value-btn" type="button" id="value-btn-1" aria-expanded="true" aria-controls="value-panel-1"><span class="value-no">01</span><span class="value-title">People, capital and reputation</span><span class="value-icon" aria-hidden="true"></span></button></h3><div class="value-body" id="value-panel-1" role="region" aria-labelledby="value-btn-1"><div class="value-inner"><p>Our assets are our people, capital and reputation. If any of these is diminished, the last is the hardest to restore. We comply fully with the letter and spirit of the laws and ethical principles that govern us.</p></div></div></li>
-            <li class="value"><span class="rule" aria-hidden="true"></span><h3 class="value-h"><button class="value-btn" type="button" id="value-btn-2" aria-expanded="true" aria-controls="value-panel-2"><span class="value-no">02</span><span class="value-title">Professional quality</span><span class="value-icon" aria-hidden="true"></span></button></h3><div class="value-body" id="value-panel-2" role="region" aria-labelledby="value-btn-2"><div class="value-inner"><p>We take great pride in the quality of our work and are determined to achieve excellence in everything we do. Given a choice, we would rather be best than biggest.</p></div></div></li>
-            <li class="value"><span class="rule" aria-hidden="true"></span><h3 class="value-h"><button class="value-btn" type="button" id="value-btn-3" aria-expanded="true" aria-controls="value-panel-3"><span class="value-no">03</span><span class="value-title">Teamwork</span><span class="value-icon" aria-hidden="true"></span></button></h3><div class="value-body" id="value-panel-3" role="region" aria-labelledby="value-btn-3"><div class="value-inner"><p>Individual creativity is always encouraged, but we have found that team effort often produces the best results.</p></div></div></li>
-            <li class="value"><span class="rule" aria-hidden="true"></span><h3 class="value-h"><button class="value-btn" type="button" id="value-btn-4" aria-expanded="true" aria-controls="value-panel-4"><span class="value-no">04</span><span class="value-title">Dedication</span><span class="value-icon" aria-hidden="true"></span></button></h3><div class="value-body" id="value-panel-4" role="region" aria-labelledby="value-btn-4"><div class="value-inner"><p>The dedication of our people to the firm, and the effort they give their work, is greater than one finds in most organisations. It is an important part of our success.</p></div></div></li>
-            <li class="value"><span class="rule" aria-hidden="true"></span><h3 class="value-h"><button class="value-btn" type="button" id="value-btn-5" aria-expanded="true" aria-controls="value-panel-5"><span class="value-no">05</span><span class="value-title">Fair competition</span><span class="value-icon" aria-hidden="true"></span></button></h3><div class="value-body" id="value-panel-5" role="region" aria-labelledby="value-btn-5"><div class="value-inner"><p>Our business is highly competitive and we actively seek to grow our key relationships. We must always be fair competitors and never denigrate other firms.</p></div></div></li>
-            <li class="value"><span class="rule" aria-hidden="true"></span><h3 class="value-h"><button class="value-btn" type="button" id="value-btn-6" aria-expanded="true" aria-controls="value-panel-6"><span class="value-no">06</span><span class="value-title">Integrity and honesty</span><span class="value-icon" aria-hidden="true"></span></button></h3><div class="value-body" id="value-panel-6" role="region" aria-labelledby="value-btn-6"><div class="value-inner"><p>Integrity and honesty are at the heart of our business. We expect high ethical standards in everything our people do, at work and in their personal lives.</p></div></div></li>
-          </ol>
+          <p class="sr-only" id="book-live" aria-live="polite" role="status"></p>
         </div>
       </section>
 

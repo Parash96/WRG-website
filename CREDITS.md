@@ -17,6 +17,12 @@ All stock images are used under the [Unsplash License](https://unsplash.com/lice
 | partner-sph | ThisisEngineering | https://unsplash.com/photos/scientist-using-laptop-in-laboratory-8yS04veb1TQ | Unsplash License |
 | partner-apd | AbsolutVision | https://unsplash.com/photos/business-newspaper-article-WYd_PkCa1BY | Unsplash License |
 | partner-carnival | Aalo Lens | https://unsplash.com/photos/modern-lounge-area-with-contemporary-furniture-and-large-windows-yGEohCLnrl0 | Unsplash License |
+| values-people | Rock Staar | https://unsplash.com/photos/two-people-shaking-hands-over-a-wooden-table-NzIV4vOBA7s | Unsplash License |
+| values-quality | Magic Fan | https://unsplash.com/photos/antique-brass-surveying-instrument-on-a-polished-wooden-table-PSK74ybL9b8 | Unsplash License |
+| values-team | Mandeep Shrestha | https://unsplash.com/photos/a-group-of-people-standing-on-top-of-a-snow-covered-mountain-_LNj9PbSvbU | Unsplash License |
+| values-dedication | Harsh Khandelwal | https://unsplash.com/photos/hikers-climbing-stone-steps-in-nepal-K4cPCYd0s3Q | Unsplash License |
+| values-fair | Felix Mittermeier | https://unsplash.com/photos/chess-pieces-on-board-nAjil1z3eLk | Unsplash License |
+| values-integrity | Elena Mozhvilo | https://unsplash.com/photos/small-gold-balance-scale-on-colorful-wood-j06gLuKK0GM | Unsplash License |
 
 ## Profile images
 
@@ -29,3 +35,7 @@ The White Rock Group mark and wordmark (`src/assets/wrg-mark.svg`, `src/assets/w
 ## Illustration
 
 The line illustration behind the picture ring (hills, pylons, skyline, dam, train, moon) is an original hand-built SVG drawn for this site; it is not traced from any stock image.
+
+## Values section background (T17)
+
+`values-bg.webp` / `values-bg.avif` come from the Kathmandu watercolour skyline on the "The Company Values" page of the WRG company profile (client-supplied). WRG company profile, artwork provenance unconfirmed; replace if the captain cannot confirm WRG owns it. Shown at 15% opacity, upscaled, warm-tinted, edge-masked. The values plates (`values-*`) are sepia-graded (about 35%) and cropped to 4:5.

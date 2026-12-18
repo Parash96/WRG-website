@@ -1,142 +1,213 @@
-// Values: animated accordion plus an arch image that pans and zooms per open value.
+// Values: an open illuminated manuscript. Each leaf turns on a real 3D hinge, bent through nested strips.
+// Only the visible spread, the turning leaf and its neighbour are rendered; everything else is hidden and inert.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
 import { reduced } from './smooth.js';
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
-const all = (sel, root = document) => [...root.querySelectorAll(sel)];
+gsap.registerPlugin(ScrollTrigger);
 
-// One focal state per value: scale plus x/y offset from centre (xPercent is of the image width). Transforms only.
-const FOCI = [
-  { s: 1.15, x: 0, y: 0 },
-  { s: 1.35, x: -12, y: -4 },
-  { s: 1.2, x: 12, y: 3 },
-  { s: 1.45, x: -5, y: -6 },
-  { s: 1.25, x: -20, y: 4 },
-  { s: 1.4, x: 15, y: -3 },
-];
+const DURATION = 1;
+const BEND = 11; // degrees between neighbouring strips at the peak of the turn
+const mq = matchMedia('(max-width: 820px)');
 
 export function init() {
   const root = document.querySelector('#values');
-  if (!root || reduced) return;
-  const items = all('.value', root);
-  if (!items.length) return;
-  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  const book = root && root.querySelector('.book');
+  if (!book) return;
+  const spreads = [...book.querySelectorAll('.spread')];
+  const N = spreads.length;
+  if (!N) return;
+  const tilt = book.querySelector('.book-tilt');
+  const shadeL = book.querySelector('.shade-l');
+  const shadeR = book.querySelector('.shade-r');
+  const prevBtn = book.querySelector('.arrow-prev');
+  const nextBtn = book.querySelector('.arrow-next');
+  const corners = [...book.querySelectorAll('.corner')];
+  const stackL = book.querySelector('.stack-l');
+  const stackR = book.querySelector('.stack-r');
+  const live = root.querySelector('#book-live');
+  const single = () => mq.matches;
 
-  const rows = items.map((li, i) => ({
-    li, i,
-    btn: li.querySelector('.value-btn'),
-    panel: li.querySelector('.value-body'),
-    p: li.querySelector('.value-inner p'),
-    no: li.querySelector('.value-no'),
-    icon: li.querySelector('.value-icon'),
-    title: li.querySelector('.value-title'),
-    rule: li.querySelector('.rule'),
-    split: null,
-  }));
+  let idx = 0;
+  let turning = null; // { tl, finish }
+  let pending = 0;
+  let onScreen = false;
 
-  // Closed by default. CSS already collapsed the panels, so this changes no layout.
-  // The cue sits on the +/x icon only, so the cursor label never covers a title.
-  rows.forEach(r => { r.btn.setAttribute('aria-expanded', 'false'); r.panel.inert = true; r.icon.dataset.cursor = 'Open'; });
+  const show = (s, mode) => { s.dataset.show = mode; s.inert = mode !== 'both'; };
+  const settle = () => { spreads.forEach((s, i) => { show(s, i === idx ? 'both' : 'none'); s.style.zIndex = ''; s.style.opacity = ''; }); };
+  const label = () => `${single() ? 'Page' : 'Spread'} ${idx + 1} of ${N}: ${spreads[idx].dataset.title}`;
 
-  /* ---------- arch image ---------- */
-  const arch = root.querySelector('[data-arch]');
-  const frame = arch && arch.querySelector('.values-arch-frame');
-  const layers = arch ? all('.values-arch-layer', arch) : [];
-  const imgs = layers.map(l => l.querySelector('img'));
-  let top = 0;
-  const place = (img, f) => gsap.set(img, { xPercent: f.x, yPercent: f.y, scale: f.s, force3D: true });
-  if (layers.length === 2) {
-    place(imgs[0], FOCI[0]);
-    place(imgs[1], FOCI[0]);
-    gsap.set(layers[1], { opacity: 0 });
-    gsap.set(layers[0], { opacity: 1 });
-  }
-  const showFocus = idx => {
-    if (layers.length !== 2) return;
-    const f = FOCI[idx < 0 ? 0 : idx % FOCI.length];
-    const next = 1 - top, cur = top;
-    gsap.killTweensOf([layers[next], imgs[next]]);
-    // The incoming copy starts a little wider and off-centre, then settles on its focus.
-    gsap.set(imgs[next], { xPercent: f.x + (idx % 2 ? 6 : -6), yPercent: f.y + 2, scale: f.s + 0.14 });
-    gsap.set(layers[next], { opacity: 0, zIndex: 1 });
-    gsap.set(layers[cur], { zIndex: 0 });
-    gsap.to(imgs[next], { xPercent: f.x, yPercent: f.y, scale: f.s, duration: 1.8, ease: 'power3.out' });
-    gsap.to(layers[next], { opacity: 1, duration: 0.9, ease: 'power2.inOut' });
-    gsap.to(layers[cur], { opacity: 0, duration: 0.9, ease: 'power2.inOut', delay: 0.25 });
-    top = next;
-  };
-
-  /* ---------- accordion ---------- */
-  let openIdx = -1;
-  const setOpen = (r, on) => {
-    r.btn.setAttribute('aria-expanded', String(on));
-    r.icon.dataset.cursor = on ? 'Close' : 'Open';
-    gsap.killTweensOf([r.panel, r.icon, r.no]);
-    if (r.split) { r.split.revert(); r.split = null; }
-    if (on) {
-      r.panel.inert = false;
-      gsap.to(r.panel, { height: 'auto', duration: 0.6, ease: 'power3.inOut' });
-      r.split = new SplitText(r.p, { type: 'lines', mask: 'lines' });
-      gsap.from(r.split.lines, {
-        yPercent: 110, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07, delay: 0.2,
-        onComplete: () => { if (r.split) { r.split.revert(); r.split = null; } },
-      });
-      gsap.to(r.icon, { rotation: 45, duration: 0.6, ease: 'back.out(1.7)' });
-      gsap.fromTo(r.no, { rotationX: -100, opacity: 0, transformPerspective: 400 }, { rotationX: 0, opacity: 1, duration: 0.7, ease: 'power3.out' });
-    } else {
-      r.panel.inert = true;
-      gsap.to(r.panel, { height: 0, duration: 0.5, ease: 'power3.inOut' });
-      gsap.to(r.icon, { rotation: 0, duration: 0.5, ease: 'power3.inOut' });
-    }
-  };
-  const toggle = i => {
-    const next = openIdx === i ? -1 : i;
-    if (openIdx > -1) setOpen(rows[openIdx], false);
-    if (next > -1) setOpen(rows[next], true);
-    openIdx = next;
-    showFocus(next);
-  };
-  rows.forEach(r => r.btn.addEventListener('click', () => toggle(r.i)));
-  root.addEventListener('keydown', e => {
-    const k = e.key;
-    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(k)) return;
-    const cur = rows.findIndex(r => r.btn === document.activeElement);
-    if (cur < 0) return;
-    e.preventDefault();
-    const n = rows.length;
-    const to = k === 'Home' ? 0 : k === 'End' ? n - 1 : (cur + (k === 'ArrowDown' ? 1 : -1) + n) % n;
-    rows[to].btn.focus();
-  });
-
-  /* ---------- entrance ---------- */
-  fonts.then(() => {
-    if (arch) {
-      ScrollTrigger.create({
-        trigger: arch, start: 'top 85%', once: true,
-        onEnter: () => {
-          arch.classList.add('is-in');
-          gsap.to(frame, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power4.inOut', onComplete: () => gsap.set(frame, { clipPath: 'none' }) });
-          gsap.fromTo(imgs[0], { scale: FOCI[0].s + 0.25 }, { scale: FOCI[0].s, duration: 1.8, ease: 'power3.out' });
-        },
-      });
-    }
-    rows.forEach(r => {
-      // Split and animate only when the row enters: no per-character layers sit around before that.
-      ScrollTrigger.create({
-        trigger: r.li, start: 'top 88%', once: true,
-        onEnter: () => {
-          const tl = gsap.timeline();
-          const split = new SplitText(r.title, { type: 'chars' });
-          gsap.set(r.title, { opacity: 1 });
-          gsap.set(split.chars, { opacity: 0, yPercent: 70, rotateX: -50, transformOrigin: '0% 100%', transformPerspective: 500 });
-          tl.to(r.rule, { scaleX: 1, duration: 1.2, ease: 'power3.inOut' }, 0)
-            .to(split.chars, { opacity: 1, yPercent: 0, rotateX: 0, duration: 0.9, ease: 'power3.out', stagger: 0.018, onComplete: () => split.revert() }, 0.1)
-            .fromTo(r.no, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.15)
-            .fromTo(r.icon, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.6)' }, 0.3);
-        },
-      });
+  const preload = i => {
+    [i - 1, i + 1].forEach(j => {
+      const img = spreads[j] && spreads[j].querySelector('img');
+      if (img && img.loading === 'lazy') img.loading = 'eager';
     });
+  };
+
+  const ui = (announce) => {
+    const first = idx === 0, last = idx === N - 1;
+    prevBtn.setAttribute('aria-disabled', String(first));
+    nextBtn.setAttribute('aria-disabled', String(last));
+    corners.forEach(c => c.setAttribute('aria-disabled', String(c.classList.contains('corner-prev') ? first : last)));
+    const f = N > 1 ? idx / (N - 1) : 0;
+    if (stackL) stackL.style.transform = `scaleX(${(.35 + .65 * f).toFixed(3)})`;
+    if (stackR) stackR.style.transform = `scaleX(${(1 - .65 * f).toFixed(3)})`;
+    if (announce && live) live.textContent = label();
+    preload(idx);
+  };
+
+  /* ---------- building the leaf ---------- */
+  const clone = src => {
+    const c = src.cloneNode(true);
+    c.removeAttribute('id'); c.removeAttribute('data-show'); c.removeAttribute('aria-labelledby'); c.removeAttribute('style');
+    c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+    c.querySelectorAll('img').forEach(i => { i.loading = 'eager'; i.decoding = 'sync'; });
+    c.setAttribute('aria-hidden', 'true'); c.inert = true;
+    return c;
+  };
+  const verso = () => { const d = document.createElement('div'); d.className = 'spread book-back'; return d; };
+
+  const buildLeaf = (L, R, sgl, n) => {
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.setAttribute('aria-hidden', 'true');
+    const frontSrc = sgl ? L : L.querySelector('.page-r');
+    const backSrc = sgl ? null : R.querySelector('.page-l');
+    const strips = [];
+    let parent = leaf;
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement('div');
+      el.className = 'strip'; el.style.setProperty('--i', i);
+      const front = document.createElement('div'); front.className = 'face face-front';
+      const back = document.createElement('div'); back.className = 'face face-back';
+      front.append(clone(frontSrc));
+      back.append(sgl ? verso() : clone(backSrc));
+      el.append(front, back);
+      parent.append(el); parent = el;
+      strips.push({ el, front, back });
+    }
+    return { leaf, strips };
+  };
+
+  /* ---------- the turn ---------- */
+  const startTurn = (t, dir) => {
+    const lowI = Math.min(idx, t);
+    const L = spreads[lowI], R = spreads[lowI + 1];
+    const sgl = single();
+    const n = sgl ? 3 : 4;
+    book.style.setProperty('--n', n);
+    const { leaf, strips } = buildLeaf(L, R, sgl, n);
+    spreads.forEach(s => show(s, 'none'));
+    if (sgl) show(R, 'both'); else { show(L, 'left'); show(R, 'right'); }
+    tilt.append(leaf);
+    book.classList.add('is-turning');
+    root.__ambHold = true;
+
+    const state = { p: dir > 0 ? 0 : 1 };
+    const apply = p => {
+      const bend = BEND * Math.pow(Math.sin(Math.PI * p), 1.15) * dir;
+      let a = 0;
+      for (let i = 0; i < strips.length; i++) {
+        const rel = i === 0 ? -180 * p : bend;
+        strips[i].el.style.transform = `rotateY(${rel.toFixed(2)}deg)`;
+        a += rel;
+        const rad = a * Math.PI / 180;
+        const sn = Math.abs(Math.sin(rad));
+        const frontUp = Math.cos(rad) > 0;
+        const sh = (0.34 * Math.pow(sn, 1.3)).toFixed(3);
+        const hl = (0.16 * Math.max(0, 1 - Math.abs(sn - 0.6) / 0.35)).toFixed(3);
+        const vis = frontUp ? strips[i].front : strips[i].back;
+        const hid = frontUp ? strips[i].back : strips[i].front;
+        vis.style.setProperty('--sh', sh); vis.style.setProperty('--hl', hl);
+        hid.style.setProperty('--sh', 0); hid.style.setProperty('--hl', 0);
+      }
+      const bump = Math.sin(Math.PI * p);
+      shadeR.style.opacity = (0.5 * Math.pow(bump, 0.8)).toFixed(3);
+      if (!sgl) shadeL.style.opacity = (0.6 * Math.sin(Math.PI * Math.max(0, (p - 0.25) / 0.75))).toFixed(3);
+      if (sgl) leaf.style.opacity = p > 0.75 ? ((1 - p) / 0.25).toFixed(3) : '1';
+    };
+    apply(state.p);
+
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      leaf.remove();
+      shadeL.style.opacity = shadeR.style.opacity = '';
+      idx = t;
+      settle();
+      book.classList.remove('is-turning');
+      root.__ambHold = false;
+      turning = null;
+      const wasFocused = document.activeElement;
+      ui(true);
+      if (wasFocused && wasFocused.getAttribute && wasFocused.getAttribute('aria-disabled') === 'true') {
+        (wasFocused === nextBtn ? prevBtn : nextBtn).focus({ preventScroll: true });
+      }
+      if (pending) { const d = pending; pending = 0; go(d); }
+    };
+    const tl = gsap.to(state, { p: dir > 0 ? 1 : 0, duration: DURATION, ease: 'power2.inOut', onUpdate: () => apply(state.p), onComplete: finish });
+    turning = { tl, seek: p => { tl.pause(); state.p = p; apply(p); }, finish: () => { tl.kill(); apply(dir > 0 ? 1 : 0); finish(); } };
+  };
+
+  const fade = t => {
+    const B = spreads[t];
+    show(B, 'both'); B.style.zIndex = '2'; B.style.opacity = '0';
+    const finish = () => { idx = t; settle(); turning = null; ui(true); };
+    const tl = gsap.to(B, { opacity: 1, duration: 0.25, ease: 'none', onComplete: finish });
+    turning = { tl, finish: () => { tl.kill(); finish(); } };
+  };
+
+  const jump = t => { idx = t; settle(); ui(true); };
+
+  function go(dir) {
+    const t = idx + dir;
+    if (t < 0 || t >= N) return;
+    if (turning) { if (!pending) pending = dir; return; }
+    if (!onScreen) return jump(t);
+    if (reduced) return fade(t);
+    startTurn(t, dir);
+  }
+  const cancel = () => { pending = 0; if (turning) turning.finish(); };
+
+  /* ---------- controls ---------- */
+  const press = (btn, dir) => btn.addEventListener('click', () => { if (btn.getAttribute('aria-disabled') === 'true') return; go(dir); });
+  press(prevBtn, -1); press(nextBtn, 1);
+  corners.forEach(c => press(c, c.classList.contains('corner-prev') ? -1 : 1));
+
+  book.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
   });
+
+  let sx = 0, sy = 0, sid = -1;
+  book.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; sid = e.pointerId; sx = e.clientX; sy = e.clientY; }, { passive: true });
+  book.addEventListener('pointerup', e => {
+    if (e.pointerId !== sid) return; sid = -1;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  });
+  book.addEventListener('pointercancel', () => { sid = -1; });
+
+  /* ---------- state, interruptions, entrance ---------- */
+  settle(); ui(false);
+  addEventListener('resize', () => { if (turning) cancel(); });
+  const onMq = () => { cancel(); settle(); ui(false); };
+  mq.addEventListener ? mq.addEventListener('change', onMq) : mq.addListener(onMq);
+
+  ScrollTrigger.create({
+    trigger: book, start: 'top bottom', end: 'bottom top',
+    onToggle: self => { onScreen = self.isActive; if (!self.isActive) cancel(); },
+  });
+
+  book.__book = { get tl() { return turning && turning.tl; }, seek: p => turning && turning.seek(p), go, get index() { return idx; } };
+
+  const bg = root.querySelector('.values-bg-in');
+  if (!reduced) {
+    if (bg) gsap.fromTo(bg, { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } });
+    ScrollTrigger.create({
+      trigger: book, start: 'top 88%', once: true,
+      onEnter: () => gsap.fromTo(book, { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform' }),
+    });
+  }
 }

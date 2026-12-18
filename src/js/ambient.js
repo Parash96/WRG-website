@@ -127,6 +127,6 @@ export function init() {
     if (document.hidden) return;
     const dt = Math.min(time - last, 0.1); last = time;
     px += (pointerX - px) * 0.06; py += (pointerY - py) * 0.06;
-    for (const l of layers) if (l.visible) l.update(time, dt);
+    for (const l of layers) if (l.visible && !l.section.__ambHold) l.update(time, dt);
   });
 }
