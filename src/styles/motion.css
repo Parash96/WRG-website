@@ -7,12 +7,11 @@
   .js [data-reveal="lines"],
   .js [data-reveal="chars"],
   .js .hero-title { visibility: hidden; }
-  .js .hero .eyebrow, .js .hero-lede, .js .scroll-cue { clip-path: inset(-10px -10px 100% -10px); }
+  .js .hero .eyebrow, .js .hero-lede { clip-path: inset(-10px -10px 100% -10px); }
   /* Phones and touch: the supporting copy rises in by CSS alone, so first paint never waits on JS. */
   @media not ((min-width: 821px) and (pointer: fine)) {
-    .js .hero .eyebrow, .js .hero-lede, .js .scroll-cue { animation: hero-rise .8s var(--ease) forwards; }
+    .js .hero .eyebrow, .js .hero-lede { animation: hero-rise .8s var(--ease) forwards; }
     .js .hero-lede { animation-delay: .1s; }
-    .js .scroll-cue { animation-delay: .25s; }
   }
   .js .media:not(.values .media):not(.sectors .media) { clip-path: inset(0 0 100% 0); }
   .js .about-lead .w { opacity: .5; display: inline-block; will-change: opacity; }
