@@ -113,3 +113,6 @@ html.has-logo-cursor.rg-open .rg-dlg .rg-frame, html.has-logo-cursor.rg-open .rg
   .rg-glint, .rg-moon { animation: none; }
   .rg-moon { opacity: .9; }
 }
+
+/* first mate: the caption already shows NN / 13, so keep this counter for screen readers only */
+.rg-count { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
