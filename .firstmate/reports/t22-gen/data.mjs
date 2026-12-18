@@ -179,7 +179,7 @@ export const sectors = [
     { t: 'WRG Medtech Solutions Pvt. Ltd., established in 2024, is the healthcare technology arm of the WRG Group. It is committed to strengthening Nepal’s healthcare system through reliable, high-quality and future-ready medical solutions that improve clinical outcomes, operational efficiency and patient safety in public and private institutions.', pg: 14 },
     { t: 'It is an authorised distributor of Comen, Jinshan, SWS, MinFound and Gient: internationally compliant, clinically proven equipment, supported by local expertise and after-sales service.', pg: 14 },
     { t: 'WRG Medtech provides end-to-end solutions across key hospital departments: operation theatres, patient monitoring and critical care, neonatal monitoring, endoscopy, and radiology and imaging. Beyond equipment supply, it emphasises solution design, installation, commissioning, training and long-term technical support.', pg: 15 },
-    { t: 'In line with Nepal’s growing focus on environmental compliance and hospital safety, it has partnered with Gient, the world’s largest medical waste management company, to introduce industry-leading medical waste treatment technologies: advanced, environmentally responsible solutions for infectious and hazardous healthcare waste.', pg: 15 },
+    { t: 'In line with Nepal’s growing focus on environmental compliance and hospital safety, it has partnered with Gient, a leading medical waste management company, to introduce industry-leading medical waste treatment technologies: advanced, environmentally responsible solutions for infectious and hazardous healthcare waste.', pg: 15 },
   ],
   stats: [
     { to: 5, label: 'globally recognised brands distributed: Comen, Jinshan, SWS, MinFound and Gient', pg: 14 },
@@ -189,7 +189,7 @@ export const sectors = [
   companies: [
     { name: 'WRG Medtech Solutions', tag: 'Healthcare technology arm', logo: { src: '/img/sectors/logo-medtech.webp', w: 837, h: 205, alt: 'WRG Medtech Solutions logo', wide: true },
       text: 'End-to-end solutions across operation theatres, patient monitoring and critical care, neonatal monitoring, endoscopy, and radiology and imaging.', pg: '14, 15' },
-    { name: 'Gient', tag: 'Medical waste treatment', text: 'The world’s largest medical waste management company. With WRG Medtech it brings advanced treatment technology for infectious and hazardous healthcare waste to Nepal.', pg: 15 },
+    { name: 'Gient', tag: 'Medical waste treatment', text: 'A leading medical waste management company. With WRG Medtech it brings advanced treatment technology for infectious and hazardous healthcare waste to Nepal.', pg: 15 },
     { name: 'Shanghai Pharmaceuticals', tag: 'Healthcare partner', text: 'WRG and Shanghai Pharmaceuticals (SPH) join forces to introduce high-quality Chinese medical equipment, services and medications into Nepal.', pg: 13 },
   ],
   brands: [
@@ -212,7 +212,7 @@ export const sectors = [
   lede: 'Exclusive distributor in Nepal of Kaili Group’s new-energy utility vehicles for cities.',
   hero: { src: '/img/sectors/auto-1.webp', w: 946, h: 193, alt: 'A line-up of colourful municipal utility trucks in front of a city skyline', pos: '50% 50%', banner: true },
   paras: [
-    { t: 'Kaili Automobile Group is the most influential brand enterprise in China’s special purpose vehicle industry. It focuses on research and development, manufacturing and sales of special purpose vehicles, environmental technology applications and services, import and export trade, intelligent parts sales, financial services, used special purpose vehicles, asset management and industrial chain investment.', pg: 16 },
+    { t: 'Kaili Automobile Group is a leading brand in China’s special purpose vehicle industry. It focuses on research and development, manufacturing and sales of special purpose vehicles, environmental technology applications and services, import and export trade, intelligent parts sales, financial services, used special purpose vehicles, asset management and industrial chain investment.', pg: 16 },
     { t: 'WRG has partnered with Kaili Group Hubei and is the exclusive distributor of its specialised new-energy utility vehicles in Nepal. The range brings municipal solutions: fire emergency response vehicles, environmental sanitation trucks, road maintenance equipment and other essential utility vehicles.', pg: 16 },
     { t: 'Together, the aim is to support Nepal’s urban infrastructure development and contribute to a cleaner, safer and more sustainable future.', pg: 16 },
   ],
