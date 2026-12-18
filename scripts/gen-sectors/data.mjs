@@ -208,7 +208,7 @@ export const sectors = [
   paras: [
     { t: 'WRG is a key importer of luxury lifestyle products, specialising in premium goods that enhance modern living. It has established strategic partnerships with manufacturers to offer top-tier products.', pg: 11 },
     { t: 'WRG has collaborated with Steel-land, a Chinese furniture manufacturer, to support and execute high-end real estate projects. It also imports an exclusive range of luxury lighting and decorative items for customers and developers.', pg: 11 },
-    { t: 'Spirits International Pvt. Ltd. is WRG’s trading arm. It collaborates with Guizhou Qianzui Liquor (Group) Co., Ltd., a Chinese Moutai company, to bring Moutai liquor to the Nepalese market, and it has an association for the exclusive distribution in Nepal of heated cigarette products from China Tobacco’s heated cigarettes division. Both parties intend to establish a production unit in Nepal once the market volume justifies the investment.', pg: '10, 12' },
+    { t: 'Spirits International Pvt. Ltd. is WRG’s trading arm. It collaborates with Guizhou Qianzui Liquor (Group) Co., Ltd., a Chinese Moutai company, to bring Moutai liquor to the Nepalese market, and it has an association for the exclusive distribution in Nepal of heated cigarette products from China Tobacco’s heated cigarettes division.', pg: '10, 12' },
   ],
   stats: [],
   companiesTitle: 'Group <em>partners and lines</em>',
@@ -223,7 +223,7 @@ export const sectors = [
     { id: 'spirits-intl', name: 'Spirits International', role: 'WRG’s trading arm', motion: 'wipe-up', pg: '10, 12',
       logo: P(IMG + 'logo-spirits.webp', 272, 150, 'Spirits International logo', 11, ''),
       desc: 'Spirits International Pvt. Ltd. is WRG’s trading arm. It collaborates with Guizhou Qianzui Liquor (Group) Co., Ltd., a Chinese Moutai company, to bring Moutai liquor to the Nepalese market, and holds an association for the exclusive distribution in Nepal of heated cigarette products from China Tobacco’s heated cigarettes division.',
-      facts: [{ t: 'Both parties intend to establish a production unit in Nepal once the market volume justifies the investment.', pg: 12 }] },
+      facts: [] },
   ],
 },
 {
