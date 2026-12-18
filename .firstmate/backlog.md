@@ -18,3 +18,4 @@
 - [done (retired)] T16 ring section — 66d4851
 - [done (retired)] T16s web facts — context/web-facts.md
 - [done (retired)] T17 values manuscript book — f794524
+- [running] T18 values book v2 — sonnet/fm/wrg-site
