@@ -1,69 +1,27 @@
 // Sectors: a 3D ring of eight cards.
 // ONE angle drives everything. On desktop that angle comes only from the scroll progress of a sticky
-// runway; drag, keys, buttons and card clicks all move the page scroll (lenis.scrollTo) and never set the
-// angle directly. On phones the ring is not pinned, so there the angle is set directly (swipe, buttons, auto-turn).
+// runway; drag, keys and buttons move the page scroll (lenis.scrollTo) and never set the
+// angle directly; a click or tap on any card opens that sector's page. On phones the ring is not pinned, so there the angle is set directly (swipe, buttons, auto-turn).
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
 import { lenis, reduced } from './smooth.js';
 import { leaveTo, isPlainClick } from './transition.js';
 import '../styles/wipe.css';
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger);
 
 const DESK = '(min-width: 821px) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
 const MOB = '(prefers-reduced-motion: no-preference) and (not ((min-width: 821px) and (pointer: fine)))';
 
-// Lines shown under the ring. Every "t" is copied word for word from the WRG Group Profile (page in "pg");
-// every figure ("fig") is a number printed in the profile. No dates, nothing attributed to a person.
-const QUOTES = [
-  /* 01 International Representation */ [
-    { t: 'With a legacy of four decades in delivering exceptional local representation and logistics services', pg: 6 },
-    { fig: 'USD 600M', cap: 'of business secured for foreign principals', pg: 6 },
-    { t: 'METTA Services excels in identifying, promoting, securing, and managing diverse business opportunities.', pg: 6 },
-  ],
-  /* 02 Energy & Hydropower */ [
-    { t: 'The group is one of the major promoters of Upper Solu Hydro-Electric Company (USHEC).', pg: 7 },
-    { fig: '73.5 MW', cap: 'installed capacity of the Middle Mewa project', pg: 7 },
-    { t: 'The group is also an investor in the Samling Power Company Limited.', pg: 7 },
-  ],
-  /* 03 Engineering & Construction */ [
-    { t: 'ICCL focuses on challenging civil engineering and tunneling work, owning specialized equipment for such projects.', pg: 8 },
-    { fig: 'EUR 25M', cap: 'construction equipment fleet', pg: 8 },
-    { t: 'The company is equipped to handle all electromechanical requirements across various infrastructure projects', pg: 8 },
-  ],
-  /* 04 Manufacturing */ [
-    { t: 'Highland Distillery is a prominent player in Nepal’s alcoholic beverage industry', pg: 9 },
-    { fig: '3 distilleries', cap: 'in Kathmandu, Narayangadh and Abukhareni', pg: 9 },
-  ],
-  /* 05 Consumer Distribution */ [
-    { t: 'Our comprehensive distribution network ensures that we can efficiently reach customers in every corner of the country.', pg: 10 },
-    { fig: '60+ retail partners', cap: 'across Nepal for our fashion brand, Kilometer', pg: 11 },
-    { t: 'Kilometer boasts a robust network of over 60 retail partners across Nepal, ensuring widespread availability and accessibility.', pg: 11 },
-  ],
-  /* 06 Trading & Lifestyle */ [
-    { t: 'WRG is a key importer of luxury lifestyle products, specializing in premium goods that enhance modern living.', pg: 11 },
-    { t: 'WRG has collaborated with Steel-land, a prestigious Chinese furniture manufacturer, to support and execute various high-end real estate projects.', pg: 11 },
-  ],
-  /* 07 Healthcare */ [
-    { t: 'WRG Medtech emphasizes solution design, installation, commissioning, training, and long-term technical support', pg: 15 },
-    { fig: '5 brands', cap: 'Comen, Jinshan, SWS, MinFound and Gient', pg: 14 },
-    { t: 'WRG Medtech Solutions has partnered with Gient, the world’s largest medical waste management company, to introduce industry-leading medical waste treatment technologies in Nepal.', pg: 15 },
-  ],
-  /* 08 Automobile */ [
-    { t: 'Together, we aim to support Nepal’s urban infrastructure development and contribute to a cleaner, safer, and more sustainable future.', pg: 16 },
-    { fig: 'Exclusive', cap: 'distributor of Kaili Group Hubei’s new-energy utility vehicles in Nepal', pg: 16 },
-  ],
-];
-const CYCLE = 7; // seconds between lines
 const pad = n => String(n).padStart(2, '0');
 const mod = (n, m) => ((n % m) + m) % m;
 
-// From the first frame only the front card is a live link (the ring starts on card 01); the rest get their href
-// back one at a time as they come to the front. Without JS or with reduced motion all eight stay plain links.
+// From the first frame only the front card and its two neighbours are live links (the ring starts on card 01); the cards behind
+// the ring get their href back as they come round. Without JS or with reduced motion all eight stay plain links.
 if (!reduced) document.querySelectorAll('.sectors-track .panel').forEach((c, i) => {
   c.dataset.href = c.getAttribute('href');
-  if (i) { c.removeAttribute('href'); c.tabIndex = -1; }
+  if (i > 1 && i < 7) c.removeAttribute('href');
+  if (i) c.tabIndex = -1;
 });
 
 export function init() {
@@ -74,21 +32,24 @@ export function init() {
   const ring = sectors.querySelector('.ring');
   const cards = gsap.utils.toArray('.panel', ring);
   const N = cards.length, STEP = 360 / N;
-  const quote = sectors.querySelector('[data-quote]');
+  const explore = sectors.querySelector('.ring-explore');
+  const exLink = explore && explore.querySelector('[data-re="link"]');
+  const exName = explore && explore.querySelector('[data-re="name"]');
+  const exLive = explore && explore.querySelector('[data-re="live"]');
   const countEl = sectors.querySelector('.ring-count');
   const fillEl = sectors.querySelector('.ring-fill');
   const prevBtn = sectors.querySelector('[data-ring="prev"]');
   const nextBtn = sectors.querySelector('[data-ring="next"]');
   const autoBtn = sectors.querySelector('[data-ring="auto"]');
-  if (!runway || !stage || !ring || !quote) return;
+  if (!runway || !stage || !ring || !explore) return;
 
   stage.setAttribute('role', 'group');
   stage.setAttribute('aria-roledescription', 'carousel');
   stage.setAttribute('aria-label', 'Sectors. Use the arrow keys, buttons or drag to turn.');
   stage.tabIndex = 0;
   cards.forEach(c => { c.draggable = false; c.querySelectorAll('img').forEach(i => { i.draggable = false; }); });
-  cards.forEach(c => { c.dataset.href = c.dataset.href || c.getAttribute('href'); });
   const data = cards.map((c, i) => ({ no: pad(i + 1), name: c.querySelector('.h3').innerHTML, href: c.dataset.href }));
+  let silent = false;
 
   /* ---------- render: the single place that turns angle into pixels ---------- */
   const setRot = gsap.quickSetter(ring, 'rotationY', 'deg');
@@ -120,14 +81,13 @@ export function init() {
     cards.forEach((c, i) => {
       const dist = Math.min(mod(i - idx, N), mod(idx - i, N));
       c.classList.toggle('is-front', i === idx);
-      // Cursor cue: the front card says "Open", its neighbours say "Go"; the rest fall back to the stage's "Drag".
-      if (i === idx) c.setAttribute('data-cursor', 'Open');
-      else if (isDesk ? Math.abs(i - idx) === 1 : dist === 1) c.setAttribute('data-cursor', 'Go');
-      else c.removeAttribute('data-cursor');
-      // One tab stop: only the front card is in the tab order; the others still take a click or tap (which turns the ring).
-      // Only the front card is a live link; the others lose their href while they sit in the ring (they just turn it).
-      if (i === idx) { c.removeAttribute('tabindex'); c.setAttribute('href', c.dataset.href); } else { c.setAttribute('tabindex', '-1'); c.removeAttribute('href'); }
+      // The three visible cards are real links (right-click, middle-click and keyboard work from the first frame);
+      // the cursor says "Open" on all of them. One tab stop: only the front card is in the tab order.
+      c.setAttribute('data-cursor', 'Open');
+      if (i === idx) c.removeAttribute('tabindex'); else c.setAttribute('tabindex', '-1');
       const side = dist <= 1;
+      // The front card and its two visible neighbours are live links; cards behind the ring get their href back as they come round.
+      if (side) c.setAttribute('href', data[i].href); else c.removeAttribute('href');
       if (side) c.removeAttribute('inert'); else c.setAttribute('inert', '');
       if (i === idx) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
     });
@@ -135,79 +95,17 @@ export function init() {
     const atStart = isDesk && idx === 0, atEnd = isDesk && idx === N - 1;
     prevBtn.setAttribute('aria-disabled', String(atStart));
     nextBtn.setAttribute('aria-disabled', String(atEnd));
-    showQuote(idx, !first);
+    showExplore(idx, !first);
   }
 
-  /* ---------- the quote under the ring: lines cycle slowly, words rise through a mask, a gold rule draws ---------- */
-  const qEl = k => quote.querySelector(`[data-q="${k}"]`);
-  const rule = quote.querySelector('.rq-rule');
-  let qIdx = -1, qLine = 0, qSplits = [], qTl = null, silent = false, qHold = false, qInView = true;
-  const MASK_PAD = m => { m.style.paddingBottom = '.14em'; m.style.marginBottom = '-.14em'; };
-  const lineHtml = it => it.fig
-    ? `<p class="rq-fig"><strong>${it.fig}</strong><span>${it.cap}</span></p>`
-    : `<p class="rq-line">\u201C${it.t}\u201D</p>`;
-  const link = qEl('link');
-  link.addEventListener('click', e => { if (isPlainClick(e, link)) { e.preventDefault(); leaveTo(link.href); } });
-
-  function paintLine(animate) {
-    const it = QUOTES[qIdx][qLine];
-    qEl('text').innerHTML = lineHtml(it);
-    if (!animate) return;
-    const parts = it.fig ? [qEl('text').querySelector('strong'), qEl('text').querySelector('span')] : [qEl('text').querySelector('.rq-line')];
-    const splits = parts.map(el => new SplitText(el, { type: 'lines,words', mask: 'lines', linesClass: 'rq-l', wordsClass: 'rq-w', aria: 'none' }));
-    splits.forEach(sp => sp.masks && sp.masks.forEach(MASK_PAD));
-    qSplits = splits;
-    const done = () => { splits.forEach(sp => sp.revert()); qSplits = []; };
-    qTl
-      .from(splits.flatMap(sp => sp.words), { yPercent: 115, duration: 0.85, ease: 'power3.out', stagger: 0.035 }, 0)
-      .fromTo(qEl('src'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.25)
-      .fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'power3.inOut' }, 0.1)
-      .call(done);
-  }
-
-  function showQuote(i, animate) {
-    const changed = i !== qIdx;
-    qIdx = i; qLine = 0;
+  /* ---------- under the ring: the active sector's name and a plain Explore link ---------- */
+  exLink.addEventListener('click', e => { if (isPlainClick(e, exLink)) { e.preventDefault(); leaveTo(exLink.href); } });
+  function showExplore(i, animate) {
     const d = data[i];
-    if (qTl) qTl.kill();
-    const all = [qEl('text'), qEl('src'), qEl('no'), qEl('name'), link];
-    gsap.killTweensOf(all.concat(rule));
-    qSplits.forEach(sp => sp.revert()); qSplits = [];
-    const swap = () => {
-      gsap.set(all, { clearProps: 'opacity,transform' });
-      qEl('no').textContent = `${d.no} / ${pad(N)}`;
-      qEl('name').innerHTML = d.name;
-      link.href = d.href;
-      qTl = gsap.timeline();
-      paintLine(animate);
-      if (animate) qTl.fromTo([qEl('no'), qEl('name'), link], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07 }, 0);
-    };
-    if (animate && changed && qEl('text').firstElementChild) {
-      qTl = gsap.timeline({ onComplete: swap }).to(all, { opacity: 0, y: -12, duration: 0.3, ease: 'power2.in' }, 0);
-    } else swap();
-    if (animate && !silent) qEl('live').textContent = `${d.name.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')}, sector ${i + 1} of ${N}`;
-    cycle.restart(true);
+    exName.innerHTML = d.name;
+    exLink.href = d.href;
+    if (animate && !silent) exLive.textContent = `${d.name.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')}, sector ${i + 1} of ${N}`;
   }
-
-  function nextLine() {
-    const lines = QUOTES[qIdx];
-    if (qHold || !qInView || document.hidden || lines.length < 2) { cycle.restart(true); return; }
-    const out = [qEl('text'), qEl('src')];
-    if (qTl) qTl.kill();
-    qTl = gsap.timeline({ onComplete: () => {
-      qLine = (qLine + 1) % lines.length;
-      gsap.set(out, { clearProps: 'opacity,transform' });
-      qTl = gsap.timeline();
-      paintLine(true);
-    } }).to(out, { opacity: 0, y: -12, duration: 0.35, ease: 'power2.in' });
-    cycle.restart(true);
-  }
-  const cycle = gsap.delayedCall(CYCLE, nextLine);
-  quote.addEventListener('pointerenter', () => { qHold = true; });
-  quote.addEventListener('pointerleave', () => { qHold = false; });
-  quote.addEventListener('focusin', () => { qHold = true; });
-  quote.addEventListener('focusout', () => { qHold = false; });
-  new IntersectionObserver(([en]) => { qInView = en.isIntersecting; }, { threshold: 0.2 }).observe(stage);
 
   /* ---------- shared interaction: drag, click, keys; the mode decides what "move" means ---------- */
   function bind(api) {
@@ -251,14 +149,11 @@ export function init() {
       if (suppress) { if (c) e.preventDefault(); return; } // the click that ends a drag never opens a page
       if (!c || !ring.contains(c)) return;
       if (!isPlainClick(e, c)) return;                     // ctrl/cmd/shift click: the browser opens it in a new tab
-      const i = cards.indexOf(c);
       e.preventDefault();
-      if (i === api.index()) { leaveTo(c.dataset.href); return; }  // the front card opens its page
-      if (isDesk && Math.abs(i - api.index()) > 1) return; // the runway is linear: card 08 only sits beside 01 visually
-      api.interacted(); api.goTo(api.nearest(i));          // a side card turns the ring to it
+      leaveTo(c.dataset.href);                     // any card, front or side, opens its sector page
     };
     const key = e => {
-      if (e.target.closest('.ring-quote')) return;
+      if (e.target.closest('.ring-explore')) return;
       const k = e.key;
       let to = null;
       if (k === 'ArrowRight') to = api.index() + 1;
@@ -304,7 +199,7 @@ export function init() {
   ScrollTrigger.create({ trigger: stage, start: 'top 88%', once: true, onEnter: startIntro });
   render();
 
-  // Skyline band behind the quote: a slow transform-only drift while the section scrolls past.
+  // Skyline band behind the ring controls: a slow transform-only drift while the section scrolls past.
   const sky = document.querySelector('.sectors-sky .sky-in');
   if (sky) gsap.fromTo(sky, { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: runway.parentElement, start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
