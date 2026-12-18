@@ -26,4 +26,4 @@
 - [done (retired)] T23 values three-scroll — 7052c05 merged
 - [done (retired)] T24 sector pages v2 — 05c4825 merged ; deployed live (version 6b33a636); pushed to github.com/Parash96/WRG-website main
 - [running] T25 hero pop-up, train, about speed — sonnet/worktree
-- [running] T26 partners core card + gears, sector type scale — sonnet/worktree
+- [done (retired)] T26 partners core card + gears + sector type scale — 2da4555 merged
