@@ -1,0 +1,14 @@
+/* Page transition wipe (see js/transition.js). Transform only. */
+.wipe { position: fixed; inset: 0; z-index: 250; pointer-events: none; background: var(--ivory); transform: scaleY(0); transform-origin: 50% 100%; visibility: hidden; }
+.wipe::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--gold-deep), var(--gold) 55%, #E0BE7E); }
+.wipe.is-leaving { visibility: visible; animation: wipe-in .45s cubic-bezier(.7, 0, .2, 1) forwards; }
+@keyframes wipe-in { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+/* Sector pages start covered and lift off, by CSS alone, so a slow script never holds the page back. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .wipe { visibility: visible; transform: scaleY(1); transform-origin: 50% 0; animation: wipe-out .8s cubic-bezier(.7, 0, .2, 1) .05s forwards; }
+  .js .wipe::after { top: auto; bottom: 0; }
+  .js .wipe.is-leaving { transform-origin: 50% 100%; animation: wipe-in .45s cubic-bezier(.7, 0, .2, 1) forwards; }
+  .js .wipe.is-leaving::after { top: 0; bottom: auto; }
+}
+@keyframes wipe-out { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .wipe { display: none; } }
