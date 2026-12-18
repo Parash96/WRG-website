@@ -35,6 +35,8 @@ export function init() {
 
   let bL = 0, bR = 0, W = 0, H = 0, cx = 0, cy = 0, rx = 0, ry = 0, hr = 0, coreR = 0;
   let theta = 0, clock = 0, spd = 1, spdT = 1;
+  const CORE = -2;                                       // active index for the WRG core (partners are 0..N-1)
+  const CP = { x: 0, y: 0, xo: 0, yo: 0, s: 1 };
   let active = -1, pinned = false, cardW = 0, cardH = 0, side = 'r', anchor = null;
   let visible = false, started = false, ptrDown = false;
   let tx = 0, ty = 0, cxT = 0, cyT = 0;                  // core tilt target / current
@@ -45,7 +47,7 @@ export function init() {
 
   function measure() {
     W = stage.offsetWidth; H = stage.offsetHeight;
-    cx = W / 2; cy = H / 2;
+    cx = W / 2; cy = H / 2; CP.x = CP.xo = cx; CP.y = CP.yo = cy;
     const sr = stage.getBoundingClientRect(); bL = -Math.max(0, sr.left - 14); bR = W + Math.max(0, innerWidth - sr.right - 14);
     hr = items[0].offsetWidth / 2;
     coreR = core.offsetWidth / 2;
@@ -56,7 +58,7 @@ export function init() {
     rings[0].setAttribute('cx', cx); rings[0].setAttribute('cy', cy); rings[0].setAttribute('rx', rx); rings[0].setAttribute('ry', ry);
     rings[1].setAttribute('cx', cx); rings[1].setAttribute('cy', cy); rings[1].setAttribute('rx', rx * 0.7); rings[1].setAttribute('ry', ry * 0.7);
     render(0);
-    if (active >= 0) placeCard(true);
+    if (active !== -1) placeCard(true);
   }
 
   // positions + connectors; dt is the frame time (for the bob, from the eased clock)
@@ -86,10 +88,10 @@ export function init() {
   function pulseFrame(time) {
     for (let i = 0; i < N; i++) {
       const p = P[i], t = (time * 0.2 + i * 0.27) % 1;
-      const hot = i === active, k = p.s0 + (p.s1 - p.s0) * t;
+      const hot = i === active || active === CORE, k = p.s0 + (p.s1 - p.s0) * t;
       const el = pulses[i];
       el.setAttribute('cx', (cx + p.ux * k).toFixed(1)); el.setAttribute('cy', (cy + p.uy * k).toFixed(1));
-      el.style.opacity = (started ? Math.sin(Math.PI * t) * (hot ? 1 : 0.5) * (active >= 0 && !hot ? 0.4 : 1) : 0).toFixed(2);
+      el.style.opacity = (started ? Math.sin(Math.PI * t) * (hot ? 1 : 0.5) * (active !== -1 && !hot ? 0.4 : 1) : 0).toFixed(2);
       el.setAttribute('r', hot ? 4 : 3);
     }
   }
@@ -107,25 +109,31 @@ export function init() {
   // Choose the outer side first, then above or below, so the card never covers the core or another partner.
   // It may reach into the page margins beside the stage (bounds), never off the screen.
   function placeCard(measureCard) {
-    if (mobile.matches || active < 0) return;
+    if (mobile.matches || active === -1) return;
     if (measureCard) { cardW = card.offsetWidth; cardH = cIn.offsetHeight; }
-    const p = P[active], g = 16, r = hr * p.s + 2, k = 22;
+    const isCore = active === CORE;
+    const p = isCore ? CP : P[active], g = 16, r = isCore ? coreR * 1.14 + 2 : hr * p.s + 2, k = 22;
     const right = p.xo >= cx, down = p.yo >= cy;
-    const cands = [right ? 'r' : 'l', down ? 'b' : 't', down ? 't' : 'b', right ? 'l' : 'r'];
+    // the core card goes below or above the mark (the stage has no room beside it; it may reach past the stage edge)
+    const cands = isCore ? ['b', 't'] : [right ? 'r' : 'l', down ? 'b' : 't', down ? 't' : 'b', right ? 'l' : 'r'];
+    const ov = isCore ? -70 : 8;
     const coreBox = { l: cx - coreR * 1.18, r: cx + coreR * 1.18, t: cy - coreR * 1.18, b: cy + coreR * 1.18 };
     const clampX = x => Math.min(bR - cardW, Math.max(bL, x)), clampY = y => Math.min(H - 8 - cardH, Math.max(8, y));
     let best = null;
-    for (const sd of cands) {
+    // the core card also tries sliding along the core (arrow still on the mark) to clear a partner
+    const xs = isCore ? [0, -cardW / 2 + 52, cardW / 2 - 52] : [0];
+    const tries = []; for (const sd of cands) for (const sx of xs) tries.push([sd, sx]);
+    for (const [sd, sx] of tries) {
       let x, y, valid = true;
       if (sd === 'r') { x = p.xo + r + g; y = clampY(p.yo - cardH / 2); valid = x + cardW <= bR; }
       else if (sd === 'l') { x = p.xo - r - g - cardW; y = clampY(p.yo - cardH / 2); valid = x >= bL; }
-      else if (sd === 'b') { y = p.yo + r + g; x = clampX(p.xo - cardW / 2); valid = y + cardH <= H - 8; }
-      else { y = p.yo - r - g - cardH; x = clampX(p.xo - cardW / 2); valid = y >= 8; }
+      else if (sd === 'b') { y = p.yo + r + g; x = clampX(p.xo - cardW / 2 + sx); valid = y + cardH <= H - ov; }
+      else { y = p.yo - r - g - cardH; x = clampX(p.xo - cardW / 2 + sx); valid = y >= ov; }
       if (sd === 'r' || sd === 'l') valid = valid && p.yo - y >= k && p.yo - y <= cardH - k;
       else valid = valid && p.xo - x >= k && p.xo - x <= cardW - k;
       if (!valid) continue;
       const box = { l: x, r: x + cardW, t: y, b: y + cardH };
-      let ok = !hit(box, coreBox);
+      let ok = isCore || !hit(box, coreBox);
       if (ok) for (let j = 0; j < N; j++) if (j !== active) {
         const q = P[j], rr = hr * q.s;
         if (hit(box, { l: q.xo - rr, r: q.xo + rr, t: q.yo - rr, b: q.yo + rr })) { ok = false; break; }
@@ -144,38 +152,49 @@ export function init() {
   }
   function moveCard() {
     if (!anchor) return;
-    const p = P[active];
+    const p = active === CORE ? CP : P[active];
     card.style.transform = `translate3d(${(anchor.x + p.x - anchor.px).toFixed(1)}px,${(anchor.y + p.y - anchor.py).toFixed(1)}px,0)`;
   }
 
+  function mark(i, on) {
+    if (i === CORE) {
+      core.setAttribute('aria-expanded', on ? 'true' : 'false');
+      root.classList.toggle('has-core', on);
+      lines.forEach(l => l.classList.toggle('is-hot', on));
+    } else {
+      items[i].classList.toggle('is-active', on); lines[i].classList.toggle('is-hot', on); nodes[i].setAttribute('aria-expanded', on ? 'true' : 'false');
+      root.classList.toggle('has-active', on);
+    }
+  }
   function open(i, how) {
     if (i === active) { if (how === 'pin') pinned = true; return; }
-    if (active >= 0) items[active].classList.remove('is-active'), lines[active].classList.remove('is-hot'), nodes[active].setAttribute('aria-expanded', 'false');
+    if (active !== -1) mark(active, false);
     active = i; pinned = how === 'pin';
-    items[i].classList.add('is-active'); lines[i].classList.add('is-hot'); nodes[i].setAttribute('aria-expanded', 'true');
-    root.classList.add('has-active');
-    fill(i);
+    mark(i, true);
+    fill(i === CORE ? N : i);
     card.classList.add('is-open');
     placeCard(true);
     spdT = 0;
     if (!reduced) gsap.fromTo(disc, { scale: 1 }, { scale: 1.05, duration: 0.32, ease: 'power2.out', yoyo: true, repeat: 1, overwrite: 'auto' });
-    const p = P[i];
-    tx = Math.max(-1, Math.min(1, (p.xo - cx) / rx)) * 8; ty = Math.max(-1, Math.min(1, (p.yo - cy) / ry)) * -6;
+    if (i === CORE) { tx = ty = 0; }
+    else {
+      const p = P[i];
+      tx = Math.max(-1, Math.min(1, (p.xo - cx) / rx)) * 8; ty = Math.max(-1, Math.min(1, (p.yo - cy) / ry)) * -6;
+    }
     if (reduced) frameStatic();
   }
   function close() {
-    if (active < 0) return;
-    items[active].classList.remove('is-active'); lines[active].classList.remove('is-hot'); nodes[active].setAttribute('aria-expanded', 'false');
+    if (active === -1) return;
+    mark(active, false);
     active = -1; pinned = false; anchor = null;
-    root.classList.remove('has-active');
     card.classList.remove('is-open');
     if (!stage.matches(':focus-within')) spdT = 1;
     tx = ty = 0;
   }
   function frameStatic() { if (reduced) { render(); pulseFrame(0); } }
 
-  items.forEach((li, i) => {
-    const b = nodes[i];
+  // partners and the core share one set of handlers (index -2 is the core)
+  [...nodes.map((b, i) => [b, i]), [core, CORE]].forEach(([b, i]) => {
     b.addEventListener('pointerdown', () => { ptrDown = true; });
     b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(i, 'hover'); });
     b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pinned && active === i && !b.matches(':focus-visible')) close(); });
@@ -192,8 +211,8 @@ export function init() {
       else open(i, 'pin');
     });
   });
-  document.addEventListener('pointerdown', e => { if (active >= 0 && !e.target.closest('.p-item')) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && active >= 0) { const n = nodes[active]; close(); n.blur(); stage.contains(document.activeElement) && document.activeElement.blur(); } });
+  document.addEventListener('pointerdown', e => { if (active !== -1 && !e.target.closest('.p-item, .p-core')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && active !== -1) { close(); stage.contains(document.activeElement) && document.activeElement.blur(); } });
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     mx = (e.clientX / innerWidth - 0.5) * 2; my = (e.clientY / innerHeight - 0.5) * 2;
@@ -237,13 +256,14 @@ export function init() {
     items.forEach(li => { li.style.willChange = on ? 'transform' : ''; });
     tilt.style.willChange = on ? 'transform' : '';
     root.classList.toggle('p-off', !on);
+    root.closest('.partnerships')?.classList.toggle('p-off', !on);
   };
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; setLayers(visible); if (visible) { measure(); } }, { rootMargin: '10% 0px 10% 0px' }).observe(stage);
   new IntersectionObserver(([en]) => { if (en.isIntersecting) play(); }, { threshold: 0.3 }).observe(stage);
 
   // focus anywhere inside the stage also holds the orbit still
   stage.addEventListener('focusin', () => { spdT = 0; });
-  stage.addEventListener('focusout', e => { if (!stage.contains(e.relatedTarget) && active < 0) spdT = 1; });
+  stage.addEventListener('focusout', e => { if (!stage.contains(e.relatedTarget) && active === -1) spdT = 1; });
 
   let last = 0;
   gsap.ticker.add(time => {
@@ -257,7 +277,7 @@ export function init() {
     moveCard();
     pulseFrame(time);
     // core: slight tilt toward the pointer (or toward the open partner)
-    const gx = active >= 0 ? tx : mx * 4, gy = active >= 0 ? ty : my * -3;
+    const gx = active !== -1 ? tx : mx * 4, gy = active !== -1 ? ty : my * -3;
     cxT += (gx - cxT) * 0.07; cyT += (gy - cyT) * 0.07;
     tilt.style.transform = `perspective(700px) rotateX(${cyT.toFixed(2)}deg) rotateY(${cxT.toFixed(2)}deg)`;
   });

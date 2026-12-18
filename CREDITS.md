@@ -50,3 +50,7 @@ The Asia Pacific Daily and Shanghai Pharmaceuticals logos shown on the partnersh
 - The four new stock photographs above are shown only as sector context bands, tagged "Stock photograph" in the caption, and are never presented as a WRG project. Downloaded from images.unsplash.com (real photo pages recorded above), WebP at 800 and 1600 px wide. The tunnel image is cropped to none, the others are uncropped.
 - Considered and rejected: a Nepal "dam" photograph that turned out to show a concrete terrace with motorbikes; a municipal refuse truck (readable slogan and logos on the body); a museum CT scanner (a museum exhibit, not a hospital); a hospital ICU shelf (equipment with legible screens). None is used.
 - Company-block images are all from the WRG Group Profile (client-supplied): endoscopy tower, anaesthesia machine and Kundal bottles (profile pages 14 and 12), subsidiary crests (page 9), and the Prime International and Spirits International logos (pages 10 and 11). They are shown at or below native size. Third-party client logos (profile page 6) are not used.
+
+## Partnerships gear illustration (T26)
+
+The interlocking-gear illustration behind the Partnerships orbit is original work for this site: inline SVG with hand-generated tooth paths (one module, centre distance equal to the sum of pitch radii, teeth phase-aligned). No stock image, raster or external file is used, and no credit is needed.

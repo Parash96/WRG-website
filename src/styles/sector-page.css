@@ -1,8 +1,27 @@
-/* Sector pages (sectors/<slug>.html). Same tokens and shell as the home page; own layout only. */
+/* Sector pages (sectors/<slug>.html). Same tokens and shell as the home page; own layout only.
+   ONE type scale for the eight pages. Every font-size below this block is one of these tokens (no other sizes):
+   body (Manrope) for all running text, label (Manrope caps) for every kicker, h1/h2/h3 (Cormorant) for headings only,
+   stat for the big figures with one fixed sub-size for their prefix and unit. The shared nav, menu and footer keep their own sizes. */
+.sector-page {
+  --fs-body: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --fs-label: .78rem;
+  --ls-label: .16em;
+  --fs-h3: clamp(1.6rem, 1.3rem + 1vw, 2.2rem);
+  --fs-h2: clamp(2.1rem, 1.6rem + 2vw, 3.2rem);
+  --fs-h1: clamp(2.8rem, 1.5rem + 4.5vw, 5rem);
+  --fs-stat: clamp(2.8rem, 1.9rem + 3.4vw, 5rem);
+  --fs-stat-sub: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --lh-body: 1.65;
+}
+/* running text */
+:where(.sector-page main) :where(p, li, figcaption) { font-size: var(--fs-body); line-height: var(--lh-body); }
+.sector-page main .lede, .sector-page main .btn { font-size: var(--fs-body); line-height: var(--lh-body); }
+/* kickers and labels */
+.sector-page main .eyebrow, .sector-page main .sec-no, .sector-page main .sp-cos, .sector-page main .co-tag, .sector-page main .sp-crumb *, .sector-page main .sp-brands-t, .sector-page main .co-logo-card span { font-size: var(--fs-label); letter-spacing: var(--ls-label); line-height: 1.5; }
 .sector-page main { display: block; }
 .sector-page .sec-label { width: fit-content; }
 .sp-section { padding-block: clamp(3.5rem, 2.5rem + 4.5vw, 7rem); }
-.sp-h2 { font-size: var(--fs-xl); margin-top: .7rem; }
+.sector-page main .sp-h2 { font-size: var(--fs-h2); line-height: 1.04; margin-top: .7rem; }
 
 /* ---- hero ---- */
 .sp-hero { display: flex; flex-direction: column; min-height: 100svh; padding-top: calc(var(--nav-h) + clamp(1.5rem, 5svh, 4rem)); padding-bottom: clamp(1.5rem, 4vw, 3rem); }
@@ -15,8 +34,8 @@
 .sp-hero-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: clamp(2rem, 5vw, 6rem); align-items: end; margin-bottom: clamp(1.5rem, 4svh, 3rem); }
 .sp-crumb { display: flex; gap: .5rem; flex-wrap: wrap; }
 .sp-crumb a { color: var(--gold-deep); text-decoration: none; }
-.sp-title { margin-top: 1rem; font-family: var(--serif); font-weight: 400; font-size: clamp(2.9rem, 1.3rem + 5.6vw, 6.2rem); line-height: .98; letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
-.sp-cos { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); line-height: 1.7; margin-bottom: .9rem; }
+.sp-title { margin-top: 1rem; font-family: var(--serif); font-weight: 400; font-size: var(--fs-h1); line-height: 1; letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+.sp-cos { font-weight: 600; text-transform: uppercase; color: var(--ink); line-height: 1.7; margin-bottom: .9rem; }
 .sp-lede { max-width: 28rem; }
 .sp-hero-media img { object-position: var(--pos, 50% 50%); }
 .sp-hero-media.is-banner { height: auto; aspect-ratio: 946 / 193; }
@@ -25,8 +44,7 @@
 .sp-about-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2rem, 5vw, 6rem); row-gap: 2rem; align-items: start; }
 .sp-about-head { position: sticky; top: 7rem; }
 .sp-prose { display: grid; gap: 1.5rem; max-width: 46rem; }
-.sp-prose p { color: var(--ink); font-size: var(--fs-md); line-height: 1.65; }
-.sp-prose .sp-lead { font-family: var(--serif); font-size: clamp(1.4rem, 1.15rem + 1vw, 2rem); line-height: 1.32; }
+.sp-prose p { color: var(--ink); }
 .sp-lit .w { display: inline-block; }
 
 /* ---- key facts ---- */
@@ -34,19 +52,18 @@
 .sp-stats--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sp-stats--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sp-stat { padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.sp-fig { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15em; font-family: var(--serif); font-size: clamp(3rem, 1.9rem + 3.8vw, 5.6rem); line-height: 1; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
-.sp-pre, .sp-unit { font-style: italic; font-size: .4em; letter-spacing: .04em; color: var(--gold-deep); }
+.sp-fig { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15em; font-family: var(--serif); font-size: var(--fs-stat); line-height: 1; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.sp-pre, .sp-unit { font-style: italic; font-size: var(--fs-stat-sub); letter-spacing: .04em; color: var(--gold-deep); }
 .sp-pre { margin-right: .2em; }
-.sp-suf { font-size: .6em; font-style: normal; }
-.sp-word { font-size: .78em; }
+.sp-suf { font-size: var(--fs-stat-sub); font-style: normal; }
 .cnt { display: inline-grid; }
 .cnt > * { grid-area: 1 / 1; }
 .cnt-g { visibility: hidden; }
-.sp-label { margin-top: .9rem; max-width: 18rem; font-size: var(--fs-sm); line-height: 1.55; color: var(--graphite); }
+.sp-label { margin-top: .9rem; max-width: 22rem; color: var(--graphite); }
 
 /* ---- shared chips and brand logos ---- */
 .sp-chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: .5rem 0 0; padding: 0; }
-.sp-chips li { padding: .4rem .85rem; border: 1px solid var(--line); border-radius: 999px; background: var(--ivory); color: var(--ink); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .05em; line-height: 1.4; }
+.sp-chips li { padding: .4rem .85rem; border: 1px solid var(--line); border-radius: 999px; background: var(--ivory); color: var(--ink); font-weight: 600; }
 .sp-brands-wrap { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
 .sp-brands { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 1rem 0 0; padding: 0; }
 .sp-brand { display: grid; place-items: center; height: 112px; padding: 1rem 1.25rem; background: #fff; border: 1px solid var(--line); }
@@ -60,7 +77,7 @@
 .sp-pager-link:hover, .sp-pager-link:focus-visible { transform: translateY(-2px); border-color: rgba(122, 92, 38, .55); box-shadow: 0 24px 40px -30px rgba(70, 50, 20, .45); }
 .sp-pager-link.is-next { text-align: right; }
 .sp-pager-text { display: grid; gap: .5rem; min-width: 0; }
-.sp-pager-name { font-family: var(--serif); font-size: var(--fs-lg); line-height: 1.1; }
+.sector-page main .sp-pager-name { font-family: var(--serif); font-size: var(--fs-h3); line-height: 1.1; }
 .sp-pager-thumb { flex: none; width: clamp(88px, 12vw, 160px); aspect-ratio: 3 / 2; }
 .js .sp-pager .media.sp-pager-thumb { clip-path: none !important; }
 .sp-back { display: flex; justify-content: center; margin-top: clamp(2rem, 4vw, 3rem); }
@@ -93,9 +110,9 @@
 .sp-context { padding-block: 0 clamp(2rem, 4vw, 4rem); }
 .co-ctx { position: relative; margin: 0; overflow: hidden; background: var(--limestone); aspect-ratio: var(--ar); max-height: 68svh; width: 100%; }
 .co-ctx img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.co-ctx figcaption, .co-img figcaption, .co-strip-cap { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.co-ctx figcaption, .co-img figcaption, .co-strip-cap { font-weight: 600; }
 .co-ctx figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 2.4rem clamp(1rem, 2.4vw, 2rem) 1rem; color: #fff; background: linear-gradient(0deg, rgba(20, 16, 10, .6), transparent); }
-.co-tag { display: inline-block; padding: .25rem .6rem; border: 1px solid rgba(255, 255, 255, .55); font-size: .66rem; letter-spacing: .14em; }
+.co-tag { display: inline-block; padding: .25rem .6rem; border: 1px solid rgba(255, 255, 255, .55); }
 .co-ctx::after { display: none; }
 
 /* ---- photo strip (PDF photographs shown at the head of the company list) ---- */
@@ -116,17 +133,15 @@
 .co--wide .co-body { order: 1; max-width: 52rem; }
 .co-body { display: grid; gap: .9rem; align-content: start; min-width: 0; }
 .co-role { color: var(--gold-deep); }
-.co-name { font-size: var(--fs-xl); line-height: 1.04; letter-spacing: -.01em; }
-.co--split-title .co-name { font-size: clamp(2.6rem, 1.6rem + 3.4vw, 5rem); line-height: .98; }
-.co-desc { color: var(--graphite); max-width: 36rem; line-height: 1.65; }
+.sector-page main .co-name { font-size: var(--fs-h3); line-height: 1.1; letter-spacing: -.005em; }
+.co-desc { color: var(--graphite); max-width: 38rem; }
 .co-chip { display: inline-flex; align-items: center; width: fit-content; padding: 8px 14px; background: #fff; border: 1px solid var(--line); }
 .co-chip img { display: block; height: 40px; width: auto; max-width: 190px; object-fit: contain; }
 .co-chip.is-wide img { height: 36px; max-width: 230px; }
 .co-facts { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .55rem; max-width: 36rem; }
-.co-facts li { position: relative; padding: .6rem 0 0 1.4rem; border-top: 1px solid var(--line); font-size: var(--fs-sm); line-height: 1.55; color: var(--ink); }
+.co-facts li { position: relative; padding: .6rem 0 0 1.4rem; border-top: 1px solid var(--line); color: var(--ink); }
 .co-facts li::before { content: ""; position: absolute; left: 0; top: 1.15rem; width: .6rem; height: 1px; background: var(--gold-deep); }
 .co-figure { margin-top: .4rem; }
-.co-num-fig { font-size: clamp(2.8rem, 1.8rem + 3.4vw, 5rem); }
 .co-plain { display: inline-block; }
 
 /* media */
@@ -151,11 +166,11 @@
 .co-logo-big img { max-width: min(100%, 300px); height: auto; }
 .co-logo-big.is-wide img { max-width: min(100%, 420px); }
 .co-mark svg { position: absolute; right: -10%; top: 50%; width: 80%; height: auto; transform: translateY(-50%); color: var(--gold); opacity: .14; }
-.co-mark p { position: relative; margin: 0; font-family: var(--serif); font-style: italic; font-size: var(--fs-lg); color: var(--gold-deep); }
+.co-mark p { position: relative; margin: 0; font-family: var(--serif); font-style: italic; font-size: var(--fs-h3); line-height: 1.1; color: var(--gold-deep); }
 .co-logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; width: 100%; }
 .co-logo-card { display: grid; justify-items: center; align-content: center; gap: .6rem; padding: 1.2rem .8rem; background: #fff; border: 1px solid var(--line); text-align: center; }
 .co-logo-card img { max-width: 100%; max-height: 90px; width: auto; height: auto; object-fit: contain; }
-.co-logo-card span { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--graphite); }
+.co-logo-card span { font-weight: 600; text-transform: uppercase; color: var(--graphite); }
 .co-media--logos { background: var(--limestone); padding: clamp(1rem, 2.4vw, 2rem); display: grid; place-items: center; min-height: clamp(220px, 26vw, 340px); }
 
 /* pin-swap (healthcare): a plain stacked list by default; on desktop JS adds .is-swap and pins it */
@@ -165,10 +180,10 @@
 .co-swap-t { margin-bottom: 1.25rem; color: var(--gold-deep); }
 .co-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
 .co-step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: center; padding-top: 1.25rem; border-top: 1px solid var(--line); }
-.co-step-t { margin: 0; font-family: var(--serif); font-weight: 400; font-size: var(--fs-lg); line-height: 1.1; color: var(--ink); display: flex; gap: 1rem; align-items: baseline; }
-.co-step-no { font-style: italic; font-size: var(--fs-md); color: var(--gold-deep); font-variant-numeric: tabular-nums; }
+.sector-page main .co-step-t { margin: 0; font-family: var(--serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.1; color: var(--ink); display: flex; gap: 1rem; align-items: baseline; }
+.sector-page main .co-step-no { font-style: italic; font-size: var(--fs-h3); color: var(--gold-deep); font-variant-numeric: tabular-nums; }
 .co-step-media .co-img { max-width: min(var(--nw), 380px); background: #fff; padding: 0; }
-.co-step-type { display: grid; place-items: center; min-height: 140px; padding: 1.5rem; background: var(--limestone); font-family: var(--serif); font-style: italic; font-size: var(--fs-lg); color: var(--gold-deep); text-align: center; }
+.co-step-type { display: grid; place-items: center; min-height: 140px; padding: 1.5rem; background: var(--limestone); font-family: var(--serif); font-style: italic; font-size: var(--fs-h3); color: var(--gold-deep); text-align: center; }
 .co--pin .co-brands { grid-column: 1; }
 .co-swap-after { margin-top: 2rem; }
 
