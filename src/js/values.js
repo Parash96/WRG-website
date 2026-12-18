@@ -15,8 +15,10 @@ export function init() {
   const book = root && root.querySelector('.book');
   if (!book) return;
   const spreads = [...book.querySelectorAll('.spread')];
-  const N = spreads.length;
-  if (!N) return;
+  const S = spreads.length;
+  if (!S) return;
+  // On a phone the book shows one page at a time: each value is a title page, then its description page.
+  const pageEls = spreads.flatMap(s => [s.querySelector('.page-l'), s.querySelector('.page-r')]);
   const tilt = book.querySelector('.book-tilt');
   const shadeL = book.querySelector('.shade-l');
   const shadeR = book.querySelector('.shade-r');
@@ -27,25 +29,31 @@ export function init() {
   const stackR = book.querySelector('.stack-r');
   const live = root.querySelector('#book-live');
   const single = () => mq.matches;
+  const count = () => (single() ? S * 2 : S);
+  const spreadOf = i => (single() ? i >> 1 : i);
+  const sideOf = i => (i & 1 ? 'r' : 'l');
 
   let idx = 0;
   let turning = null; // { tl, finish }
   let pending = 0;
   let onScreen = false;
 
-  const show = (s, mode) => { s.dataset.show = mode; s.inert = mode !== 'both'; };
-  const settle = () => { spreads.forEach((s, i) => { show(s, i === idx ? 'both' : 'none'); s.style.zIndex = ''; s.style.opacity = ''; }); };
-  const label = () => `${single() ? 'Page' : 'Spread'} ${idx + 1} of ${N}: ${spreads[idx].dataset.title}`;
-
-  const preload = i => {
-    [i - 1, i + 1].forEach(j => {
-      const img = spreads[j] && spreads[j].querySelector('img');
-      if (img && img.loading === 'lazy') img.loading = 'eager';
-    });
+  const show = (s, mode, side) => {
+    s.dataset.show = mode; s.inert = mode !== 'both';
+    if (side) s.dataset.side = side; else delete s.dataset.side;
   };
+  const settle = () => {
+    const cur = spreadOf(idx);
+    spreads.forEach((s, i) => { show(s, i === cur ? 'both' : 'none', i === cur && single() ? sideOf(idx) : ''); s.style.zIndex = ''; s.style.opacity = ''; });
+  };
+  // The value's name is announced on both of its pages.
+  const label = () => `Value ${spreadOf(idx) + 1} of ${S}: ${spreads[spreadOf(idx)].dataset.title}${single() ? (idx & 1 ? ', description' : ', title page') : ''}`;
 
   const ui = (announce) => {
+    const N = count();
     const first = idx === 0, last = idx === N - 1;
+    prevBtn.setAttribute('aria-label', single() ? 'Previous page' : 'Previous spread');
+    nextBtn.setAttribute('aria-label', single() ? 'Next page' : 'Next spread');
     prevBtn.setAttribute('aria-disabled', String(first));
     nextBtn.setAttribute('aria-disabled', String(last));
     corners.forEach(c => c.setAttribute('aria-disabled', String(c.classList.contains('corner-prev') ? first : last)));
@@ -53,7 +61,6 @@ export function init() {
     if (stackL) stackL.style.transform = `scaleX(${(.35 + .65 * f).toFixed(3)})`;
     if (stackR) stackR.style.transform = `scaleX(${(1 - .65 * f).toFixed(3)})`;
     if (announce && live) live.textContent = label();
-    preload(idx);
   };
 
   /* ---------- building the leaf ---------- */
@@ -61,18 +68,15 @@ export function init() {
     const c = src.cloneNode(true);
     c.removeAttribute('id'); c.removeAttribute('data-show'); c.removeAttribute('aria-labelledby'); c.removeAttribute('style');
     c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-    c.querySelectorAll('img').forEach(i => { i.loading = 'eager'; i.decoding = 'sync'; });
     c.setAttribute('aria-hidden', 'true'); c.inert = true;
     return c;
   };
   const verso = () => { const d = document.createElement('div'); d.className = 'spread book-back'; return d; };
 
-  const buildLeaf = (L, R, sgl, n) => {
+  const buildLeaf = (frontSrc, backSrc, sgl, n) => {
     const leaf = document.createElement('div');
     leaf.className = 'leaf';
     leaf.setAttribute('aria-hidden', 'true');
-    const frontSrc = sgl ? L : L.querySelector('.page-r');
-    const backSrc = sgl ? null : R.querySelector('.page-l');
     const strips = [];
     let parent = leaf;
     for (let i = 0; i < n; i++) {
@@ -92,13 +96,15 @@ export function init() {
   /* ---------- the turn ---------- */
   const startTurn = (t, dir) => {
     const lowI = Math.min(idx, t);
-    const L = spreads[lowI], R = spreads[lowI + 1];
     const sgl = single();
     const n = sgl ? 3 : 4;
     book.style.setProperty('--n', n);
-    const { leaf, strips } = buildLeaf(L, R, sgl, n);
+    let L, R, frontSrc, backSrc;
+    if (sgl) { frontSrc = pageEls[lowI]; backSrc = null; R = spreads[(lowI + 1) >> 1]; }
+    else { L = spreads[lowI]; R = spreads[lowI + 1]; frontSrc = L.querySelector('.page-r'); backSrc = R.querySelector('.page-l'); }
+    const { leaf, strips } = buildLeaf(frontSrc, backSrc, sgl, n);
     spreads.forEach(s => show(s, 'none'));
-    if (sgl) show(R, 'both'); else { show(L, 'left'); show(R, 'right'); }
+    if (sgl) show(R, 'both', sideOf(lowI + 1)); else { show(L, 'left'); show(R, 'right'); }
     tilt.append(leaf);
     book.classList.add('is-turning');
     root.__ambHold = true;
@@ -150,9 +156,10 @@ export function init() {
   };
 
   const fade = t => {
-    const B = spreads[t];
-    show(B, 'both'); B.style.zIndex = '2'; B.style.opacity = '0';
-    const finish = () => { idx = t; settle(); turning = null; ui(true); };
+    idx = t; settle();
+    const B = spreads[spreadOf(t)];
+    B.style.opacity = '0';
+    const finish = () => { B.style.opacity = ''; turning = null; ui(true); };
     const tl = gsap.to(B, { opacity: 1, duration: 0.25, ease: 'none', onComplete: finish });
     turning = { tl, finish: () => { tl.kill(); finish(); } };
   };
@@ -161,7 +168,7 @@ export function init() {
 
   function go(dir) {
     const t = idx + dir;
-    if (t < 0 || t >= N) return;
+    if (t < 0 || t >= count()) return;
     if (turning) { if (!pending) pending = dir; return; }
     if (!onScreen) return jump(t);
     if (reduced) return fade(t);
@@ -192,7 +199,13 @@ export function init() {
   /* ---------- state, interruptions, entrance ---------- */
   settle(); ui(false);
   addEventListener('resize', () => { if (turning) cancel(); });
-  const onMq = () => { cancel(); settle(); ui(false); };
+  let wasSingle = single();
+  const onMq = () => {
+    cancel();
+    const now = single();
+    if (now !== wasSingle) { idx = now ? idx * 2 : idx >> 1; wasSingle = now; }
+    settle(); ui(false);
+  };
   mq.addEventListener ? mq.addEventListener('change', onMq) : mq.addListener(onMq);
 
   ScrollTrigger.create({
