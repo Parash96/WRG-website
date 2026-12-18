@@ -1,5 +1,5 @@
 // Writes sectors/<slug>.html and the home ring cards (index.html between the sectors:ring markers) from data.mjs.
-// Usage: node scripts/gen-sectors/gen.mjs [repo-root] [report-dir]   (npm run gen:sectors)
+// Usage: node scripts/gen-sectors/gen.mjs [repo-root] [report-dir]   (node scripts/gen-sectors/gen.mjs)
 // It also fails the run on: a company without a PDF page, the same motion on adjacent blocks, stale-prone wording,
 // or an image budget overrun (first load about 900 KB, page total about 2.5 MB).
 import fs from 'node:fs';
