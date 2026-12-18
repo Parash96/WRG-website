@@ -1,21 +1,9 @@
-.contact { --label: #4A3711; /* darker gold-brown: >=7:1 even on the brightest frame of the panning photo */ padding-top: clamp(4rem, 7vw, 7rem); padding-bottom: var(--space-section); }
-.contact-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 6vw, 7rem); align-items: stretch; }
-.contact-title { font-family: var(--serif); font-weight: 400; font-size: var(--fs-display); line-height: .94; letter-spacing: -.03em; color: var(--ink); }
+/* Contact: section frame, title type and the details block. The ring and the title placement are in circle.css. */
+.contact { --label: #4A3711; /* darker gold-brown: >=7:1 on the champagne ground */ padding-top: clamp(4rem, 7vw, 7rem); padding-bottom: var(--space-section); }
+.contact-title { font-family: var(--serif); font-weight: 400; letter-spacing: -.03em; color: var(--ink); }
 .contact-title em { color: var(--gold-deep); }
-.contact-info { margin-top: clamp(2.5rem, 5vw, 4.5rem); max-width: 34rem; }
-.contact-info dl { margin: 0; }
 .contact-info dl > div { padding: 1.3rem 0; border-top: 1px solid var(--line); }
 .contact-info dl > div:last-child { border-bottom: 1px solid var(--line); }
 .contact-info dt { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--label); }
 .contact-info dd { margin: .5rem 0 0; font-family: var(--serif); font-size: var(--fs-lg); line-height: 1.25; color: var(--ink); }
-.contact-info .btn { margin-top: 2.25rem; }
-.contact-visual { position: relative; min-height: 420px; }
-.contact-media { position: absolute; inset: 0; }
-.contact-media img { object-position: 38% 50%; }
-
-@media (max-width: 820px) {
-  .contact-grid { grid-template-columns: 1fr; row-gap: 3rem; }
-  .contact-info .btn { width: 100%; justify-content: center; }
-  .contact-visual { min-height: 0; aspect-ratio: 4 / 3; }
-}
 .contact .sec-label { color: var(--label); }

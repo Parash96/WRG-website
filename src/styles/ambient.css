@@ -69,12 +69,7 @@
 
 /* Partnerships: sector-photo fragments drifting at different depths */
 
-/* Contact: slow-panning Himalaya band under a champagne veil, gold sheen, richer contours */
-.amb-contact .amb-band { position: absolute; inset: 0; opacity: .55; transform: scaleX(-1); -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
-.amb-contact .amb-band picture { display: block; width: 100%; height: 100%; }
-.amb-contact .amb-band img { width: 150%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 30%; animation: amb-pan 70s ease-in-out infinite alternate; }
-@keyframes amb-pan { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-33%, 0, 0); } }
-.amb-contact::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(246, 243, 236, .95), rgba(246, 243, 236, .92) 36%, rgba(239, 230, 214, .45) 62%, rgba(239, 230, 214, .2) 100%); }
+/* Contact: gold sheen and richer contours (the ring of people is circle.css) */
 .amb-sheen { position: absolute; top: -20%; bottom: -20%; left: -40%; width: 30%; background: linear-gradient(90deg, transparent, rgba(224, 190, 126, .10) 25%, rgba(224, 190, 126, .42) 50%, rgba(224, 190, 126, .10) 75%, transparent); transform: rotate(12deg); animation: amb-sheen 18s ease-in-out infinite; }
 @keyframes amb-sheen { 0% { translate: 0 0; } 55%, 100% { translate: 520% 0; } }
 .contact .contours { z-index: 1; }
@@ -83,7 +78,6 @@
 .contact .contours-svg { animation: amb-drift 40s ease-in-out infinite alternate; }
 @keyframes amb-drift { from { translate: -1.2% 0; } to { translate: 1.8% -1%; } }
 
-@media (max-width: 820px) { .amb-contact::after { background: rgba(246, 243, 236, .9); } .amb-contact .amb-band { opacity: .45; } }
 
 /* Footer: gold sweep along the top hairline */
 .amb-foot { position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 2px; overflow: hidden; pointer-events: none; }

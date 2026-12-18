@@ -28,6 +28,7 @@ import { init as initContours } from './js/contours.js';
 import { init as initNav } from './js/nav.js';
 import { init as initAmbient } from './js/ambient.js';
 import { init as initPartners } from './js/partners.js';
+import { init as initCircle } from './js/circle.js';
 
 initMenu();
 initSmooth();
@@ -37,6 +38,7 @@ initValues();
 initAbout();
 initRing();
 initPartners();
+initCircle();
 ScrollTrigger.sort();
 window.__wrg = true;
 
