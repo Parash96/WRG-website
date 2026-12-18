@@ -1,45 +1,21 @@
-/* ===== WRG logo cursor (see js/cursor.js; hotspot = the ink point at the element's origin) ===== */
-.lc, .lc-ripple { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; }
-.lc { opacity: 0; transition: opacity .25s var(--ease); will-change: transform; }
-.lc.is-on { opacity: 1; }
-.lc-dot { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: var(--ink); }
-.lc-body { position: absolute; left: 0; top: 0; width: 26px; height: 26px; translate: 5px 5px; transition: translate .3s var(--ease), opacity .3s; }
-.lc-tilt { width: 100%; height: 100%; transform-origin: 0 0; }
-.lc-grow { position: relative; width: 100%; height: 100%; transform-origin: 0 0; transition: transform .45s var(--ease); }
-.lc-mark, .lc-ring { position: absolute; display: block; }
-.lc-mark { inset: 0; width: 100%; height: 100%; overflow: visible; }
-.lc-sun, .lc-shard { fill: var(--gold); transition: fill .3s; }
-.lc-sun { transform-box: fill-box; transform-origin: 50% 50%; animation: lc-breathe 3s ease-in-out infinite; }
-.lc-ring { left: -9px; top: -9px; width: calc(100% + 18px); height: calc(100% + 18px); overflow: visible; }
-.lc-ring circle { fill: none; stroke: var(--gold); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset .55s var(--ease), stroke .3s; }
-@keyframes lc-breathe { 50% { transform: scale(1.03); } }
+/* ===== Gilded lens cursor (see js/cursor.js; the dot is the hotspot) ===== */
+.gc { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; opacity: 0; transition: opacity .22s var(--ease); }
+.gc.is-on { opacity: 1; }
+.gc-dot, .gc-ring { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; will-change: transform; }
+.gc-dot b { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px rgba(246, 243, 236, .85); }
+.gc-shape { position: absolute; left: 0; top: 0; box-sizing: border-box; border: 1px solid var(--gold); border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 2px 12px rgba(28, 27, 25, .22); }
+.gc[data-mode="text"] .gc-shape { box-shadow: 0 0 0 1px rgba(246, 243, 236, .6); }
+.gc-label { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: .55em; white-space: nowrap; opacity: 0; font: 600 10.5px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ink); padding-left: .18em; }
+.gc-label i { font-style: normal; font-size: 13px; letter-spacing: 0; color: var(--gold-deep); }
 
-.lc.is-link .lc-grow { transform: scale(1.6); }
-.lc.is-link .lc-ring circle, .lc.is-label .lc-ring circle { stroke-dashoffset: 0; }
-.lc.is-label .lc-grow { transform: scale(1.5); }
-.lc.is-down .lc-grow { transform: scale(.84, .78); transition-duration: .1s; }
-.lc.is-link.is-down .lc-grow { transform: scale(1.35, 1.25); }
-.lc.is-text .lc-body { translate: 11px 13px; opacity: .55; }
-.lc.is-deep .lc-sun, .lc.is-deep .lc-shard { fill: var(--gold-deep); }
-.lc.is-deep .lc-ring circle { stroke: var(--gold-deep); }
-.lc-label { position: absolute; left: 6px; top: 46px; padding: .22rem .5rem; border-radius: 999px; background: var(--ivory); border: 1px solid var(--gold-deep); color: var(--ink); font: 600 9px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translateY(-4px); transition: opacity .25s var(--ease), transform .35s var(--ease); }
-.lc.is-label .lc-label { opacity: 1; transform: none; }
-.lc-ripple { width: 56px; height: 56px; margin: -28px 0 0 -28px; opacity: 0; }
-.lc-ripple::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--gold); }
-.lc-ripple.is-go { animation: lc-ripple .4s ease-out forwards; }
-.lc-ripple.is-go::before { animation: lc-ripple-s .4s var(--ease) forwards; }
-@keyframes lc-ripple { 0% { opacity: .85; } 100% { opacity: 0; } }
-@keyframes lc-ripple-s { from { transform: scale(.15); } to { transform: scale(1.5); } }
-
-/* Native cursor off ONLY while the logo pointer is live; never for forced colours or touch hybrids.
-   Text and form fields keep the I-beam (the ornament sits beside it, faded). */
+/* Native cursor off ONLY while the lens is live; never for forced colours or touch hybrids. Same precedence as the JS:
+   form fields keep their native cursor; everything else is hidden because the lens replaces it. */
 @media (forced-colors: none) and (any-pointer: fine) and (not (any-pointer: coarse)) and (min-width: 821px) {
-  html.has-logo-cursor, html.has-logo-cursor * { cursor: none !important; }
-  html.has-logo-cursor :is(p, li, h1, h2, h3, dd, dt, input, textarea, [contenteditable], [contenteditable] *) { cursor: text !important; }
-  html.has-logo-cursor select { cursor: default !important; }
-  html.has-logo-cursor :is(a, button, [role="button"], summary, label, .ring-btn, [data-cursor], .media, .arch, img, picture), html.has-logo-cursor :is(a, button, [role="button"], summary, label) * { cursor: none !important; }
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+  html.has-cursor :is(input, textarea, [contenteditable], [contenteditable] *) { cursor: text !important; }
+  html.has-cursor select { cursor: default !important; }
 }
-@media (hover: none), (pointer: coarse), (max-width: 820px), (forced-colors: active), (prefers-reduced-motion: reduce) { .lc, .lc-ripple { display: none; } }
+@media (hover: none), (pointer: coarse), (max-width: 820px), (forced-colors: active), (prefers-reduced-motion: reduce) { .gc { display: none; } }
 
 /* ===== Ambient section backgrounds (decorative, aria-hidden; transform/opacity only) ===== */
 .amb { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
