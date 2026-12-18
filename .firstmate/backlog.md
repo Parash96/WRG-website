@@ -17,4 +17,4 @@
 - [done (retired)] T15 WRG letters — 19e99d8; deployed https://white-rock-group.parash96.workers.dev (Workers static assets, version eee7f5b9)
 - [done (retired)] T16 ring section — 66d4851
 - [done (retired)] T16s web facts — context/web-facts.md
-- [running] T17 values manuscript book — sonnet/fm/wrg-site
+- [done (retired)] T17 values manuscript book — f794524
