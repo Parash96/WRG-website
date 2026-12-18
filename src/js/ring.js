@@ -57,14 +57,70 @@ export function init() {
   const loops = [];
   const sync = () => { const on = inView && !document.hidden; loops.forEach(t => t.paused(!on)); root.classList.toggle('is-off', !on); };
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { rootMargin: '10% 0px' }).observe(root);
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) setupTrain(); sync(); }, { rootMargin: '10% 0px' }).observe(root);
     document.addEventListener('visibilitychange', sync);
   }
-  if (!reduced) {
-    const train = root.querySelector('#train');
-    if (train) {
-      loops.push(gsap.to(train, { motionPath: { path: '#rg-track', align: '#rg-track', alignOrigin: [0.5, 1], autoRotate: true }, duration: 46, ease: 'none', repeat: -1, paused: true }));
+  // The train: a nose car and three articulated cars, each following #rg-track on its own motionPath, offset by a
+  // fixed distance so the gangway gaps hold through every bend. One eased pass (it leaves slowly, reaches speed
+  // mid-scene and brakes out of view), a long dwell off-screen, then again.
+  // Set up lazily, the first time the section nears the screen, so none of it runs during page load.
+  let trainReady = false;
+  const setupTrain = () => {
+  if (trainReady) return;
+  trainReady = true;
+  const trainCars = gsap.utils.toArray('#train .tc', root).sort((a, b) => a.id.localeCompare(b.id));
+  const trackEl = root.querySelector('#rg-track');
+  if (trainCars.length && trackEl && trackEl.getTotalLength) {
+    const L = trackEl.getTotalLength();
+    // arc length where the track is at user x (the track runs left to right, so x grows with length)
+    const at = x => { let lo = 0, hi = L; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (trackEl.getPointAtLength(m).x < x) lo = m; else hi = m; } return lo; };
+    const DIST = [0, 117, 226, 335];                       // car centre to nose centre, along the rail
+    const mp = (c, i, from, to) => {
+      const bb = c.getBBox();                              // car-local (0,0) = rail level, centre of the car
+      return { path: trackEl, align: trackEl, alignOrigin: [-bb.x / bb.width, -bb.y / bb.height], autoRotate: true, start: (from - DIST[i]) / L, end: (to - DIST[i]) / L };
+    };
+    const wheels = trainCars.flatMap(c => [...c.querySelectorAll('.wh')]);
+    wheels.forEach(w => { gsap.set(w, { svgOrigin: `${w.dataset.cx} -5` }); });
+    if (reduced) {
+      // parked mid-track, nose at x = 1420
+      const park = at(1420);
+      trainCars.forEach((c, i) => { c.removeAttribute('transform'); gsap.set(c, { motionPath: mp(c, i, park, park + 1) }); });
+      const hl = trainCars[0].querySelector('.hl'); if (hl) gsap.set(hl, { opacity: 0.7 });
+      const tr = root.querySelector('.trail'); if (tr) gsap.set(tr, { opacity: 0 });
+    } else {
+      const from = at(-80), to = at(2010), DUR = 17, R = 5;
+      trainCars.forEach(c => c.removeAttribute('transform'));
+      const tl = gsap.timeline({ repeat: -1, repeatDelay: 7, paused: true });
+      trainCars.forEach((c, i) => tl.to(c, { motionPath: mp(c, i, from, to), duration: DUR, ease: 'power2.inOut', immediateRender: true }, 0));
+      // wheels turn with the distance travelled; the speed-line trail fades in with speed
+      const lead = tl.getChildren()[0];
+      const trail = root.querySelector('.trail');
+      const spinW = wheels.map(w => gsap.quickSetter(w, 'rotation'));
+      const setTrail = trail ? gsap.quickSetter(trail, 'opacity') : null;
+      let lastD = 0, lastT = performance.now();
+      tl.eventCallback('onUpdate', () => {
+        const d = lead.progress() * (to - from), now = performance.now();
+        const v = Math.max(0, (d - lastD) / Math.max(1, now - lastT) * 1000);     // units per second
+        lastD = d; lastT = now;
+        const deg = d / R * 57.2958;
+        spinW.forEach(set => set(deg));
+        if (setTrail) setTrail(Math.min(0.85, v / 230));
+      });
+      if (import.meta.env.DEV) window.__trainTl = tl;
+      loops.push(tl);
+      trainCars.forEach((c, i) => {
+        const sw = c.querySelector('.sw');
+        gsap.set(sw, { svgOrigin: '0 0' });
+        loops.push(gsap.fromTo(sw, { y: -0.5, rotation: -0.35 }, { y: 0.5, rotation: 0.35, duration: 1.3 + i * 0.07, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true, delay: i * 0.21 }));
+      });
+      const hl = trainCars[0].querySelector('.hl');
+      if (hl) loops.push(gsap.fromTo(hl, { opacity: 0.7 }, { opacity: 1, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true }));
     }
+  }
+  sync();
+  };
+  if (!('IntersectionObserver' in window)) setupTrain();
+  if (!reduced) {
     [['#rg-spark-a', '#rg-wire-a', 9, 0], ['#rg-spark-b', '#rg-wire-b', 11, 3.5]].forEach(([s, w, dur, delay]) => {
       const el = root.querySelector(s);
       if (!el) return;

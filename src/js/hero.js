@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import data from '../data/ring-captions.json';
 import { lenis, reduced } from './smooth.js';
 
 const q = (s, r = document) => r.querySelector(s);
@@ -12,8 +13,8 @@ const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); r
 // Cards: rotateX(theta) translateZ(R) inside a container pushed back by R, so the centre card is flat at z = 0.
 // theta = ((i * STEP + offset + 180) mod 360) - 180, so card 0 starts flat in the centre.
 export function init() {
-  if (reduced) return { play() {} };
   const hero = q('#hero');
+  if (reduced) { setupPop(hero, null); return { play() {} }; }
   const rich = matchMedia('(min-width: 821px) and (pointer: fine)').matches;
   const spans = gsap.utils.toArray('.hero-title .line > span');
   gsap.set(spans, { yPercent: 110, rotate: 2, transformOrigin: '0% 100%' });
@@ -66,6 +67,27 @@ export function init() {
   render();
   addEventListener('resize', () => { measure(); render(); });
 
+  // The picture pop-up pauses the drum and turns the chosen card to the centre; closing resumes from that held step.
+  const st = { o: 0, tx: 0, ty: 0 };
+  let turn = null;
+  const ctl = {
+    hold(i) {
+      on = false;
+      const m = i + N * Math.round((-offset / STEP - i) / N);
+      st.o = offset; st.tx = tx; st.ty = ty;
+      if (turn) turn.kill();
+      turn = gsap.to(st, { o: -m * STEP, tx: 0, ty: 0, duration: 0.7, ease: 'power3.inOut', onUpdate() { offset = st.o; tx = st.tx; ty = st.ty; render(); } });
+    },
+    release() {
+      if (turn) turn.kill();
+      const m = Math.round(-offset / STEP);
+      phase = (((m % 120) + 120) % 120) * CYCLE;
+      tgx = 0; tgy = 0;
+      on = true;
+    },
+  };
+  const popApi = setupPop(hero, ctl);
+
   // Pause whenever the hero is off-screen, the tab is hidden, or the picture drum below holds the screen.
   new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(hero);
   const drumEl = q('.drum');
@@ -74,7 +96,7 @@ export function init() {
   // Pointer over the hero tilts the column a few degrees (lerped).
   if (rich) {
     hero.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType !== 'mouse' || popApi.isOpen()) return;
       const r = hero.getBoundingClientRect();
       tgy = ((e.clientX - r.left) / r.width - .5) * 6;
       tgx = -((e.clientY - r.top) / r.height - .5) * 6;
@@ -131,8 +153,138 @@ export function init() {
       const rise = (sel, at, d) => tl.fromTo(sel, { clipPath: 'inset(-10px -10px 100% -10px)', y: 16 }, { clipPath: 'inset(-10px -10px -10px -10px)', y: 0, duration: d, ease: 'power3.out' }, at);
       rise('.hero .eyebrow', 0.1, 0.8);
       rise('.hero-lede', 0.5, 0.9);
-      rise('.scroll-cue', 0.7, 0.8);
       return tl;
     },
   };
+}
+
+// ---------- Picture pop-up ----------
+// Each card is a button. Opening shrinks and lifts the column (the .hc-stage wrapper; the drum is never touched
+// except to pause and turn it) and raises a non-modal dialog from the bottom. Any press outside it reverses all.
+const url = path => import.meta.env.BASE_URL + path.replace(/^\//, '');
+const key = f => f.split('/').pop().replace(/-\d+\.webp$/, '');
+const SECTOR = { 'sector-energy': 'energy-hydropower', 'sector-engineering': 'engineering-construction', 'sector-healthcare': 'healthcare', 'sector-manufacturing': 'manufacturing-distilleries', 'sector-trading': 'trading-lifestyle', 'sector-distribution': 'consumer-distribution' };
+const CAPS = Object.fromEntries(data.photos.map(p => [key(p.src), p]));
+
+function setupPop(hero, ctl) {
+  const col = q('.hero-col'), stage = q('.hc-stage', col), frame = q('.hc-frame', col);
+  const pop = q('#hero-pop'), body = q('.hp-body', pop);
+  const img = q('.hp-img', pop), noEl = q('.hp-no', pop), nameEl = q('.hp-name', pop), capEl = q('.hp-cap', pop), link = q('.hp-link', pop);
+  const cards = gsap.utils.toArray('.hc', col);
+  const N = cards.length;
+  const mobile = () => matchMedia('(max-width: 820px)').matches;
+  let open = false, cur = -1, downInPop = false, y0 = 0, tok = 0, tl = null;
+  const api = { isOpen: () => open };
+  // cards that are fully faded are not targets (the drum's own render() keeps visibility in step once it runs)
+  cards.forEach(c => { if (parseFloat(c.style.opacity) < 0.01) c.style.visibility = 'hidden'; });
+
+  const fill = i => {
+    const c = cards[i], info = CAPS[key(c.querySelector('img').getAttribute('src'))];
+    const slug = SECTOR[key(c.querySelector('img').getAttribute('src'))];
+    noEl.textContent = `${String(i + 1).padStart(2, '0')} / ${N}`;
+    nameEl.textContent = info ? info.name : c.dataset.label;
+    capEl.textContent = info ? info.text : '';
+    capEl.hidden = !info;
+    img.alt = info ? info.alt : '';
+    img.src = c.querySelector('img').src;
+    if (info) { img.width = info.w; img.height = info.h; }
+    if (slug) { link.href = url(`sectors/${slug}.html`); link.textContent = 'Explore the sector \u2192'; link.hidden = false; }
+    else if (info && /^partner-/.test(key(info.src))) { link.href = '#partnerships'; link.textContent = 'See our partners \u2192'; link.hidden = false; }
+    else { link.hidden = true; link.removeAttribute('href'); }
+    return info;
+  };
+  // the card's own picture shows at once; the large file swaps in when it has decoded
+  const upgrade = i => {
+    const info = CAPS[key(cards[i].querySelector('img').getAttribute('src'))];
+    if (!info) return;
+    const im = new Image(); im.src = url(info.src);
+    (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { if (open && cur === i) img.src = im.src; });
+  };
+
+  // where the shrunken column sits: centred in the band between the nav and the pop-up's top edge
+  const place = () => {
+    const hr = hero.getBoundingClientRect(), nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
+    const m = mobile();
+    const top = m ? nav + 6 : hr.top + nav + 6;
+    const bottom = m ? innerHeight - pop.offsetHeight : hr.top + pop.offsetTop;
+    const band = Math.max(120, bottom - top - 12);
+    const fr = frame.getBoundingClientRect();
+    const scale = Math.max(0.38, Math.min(m ? 0.52 : 0.62, band / (fr.height + 12)));
+    const cy = fr.top + fr.height / 2;
+    return { scale, y: (top + (bottom - top) / 2 - 4) - cy };
+  };
+
+  const doOpen = i => {
+    open = true; y0 = scrollY; cur = i;
+    hero.classList.add('is-pop');
+    pop.hidden = false;
+    gsap.set(pop, reduced ? { opacity: 0 } : { yPercent: 118 });
+    fill(i);
+    upgrade(i);
+    ctl && ctl.hold(i);
+    const { scale, y } = place();
+    gsap.set(stage, { transformOrigin: '50% 50%' });
+    tl && tl.kill();
+    if (reduced) {
+      gsap.set(stage, { scale, y });
+      tl = gsap.to(pop, { opacity: 1, duration: 0.3 });
+    } else {
+      tl = gsap.timeline();
+      tl.to(stage, { scale, y, duration: 0.7, ease: 'power3.inOut' }, 0)
+        .to(pop, { yPercent: 0, duration: 0.7, ease: 'power3.inOut' }, 0);
+    }
+    nameEl.focus({ preventScroll: true });
+  };
+  const doSwap = i => {
+    if (i === cur) return;
+    const t = ++tok;
+    cur = i;
+    ctl && ctl.hold(i);
+    gsap.to(body, { opacity: 0, duration: reduced ? 0.01 : 0.12, onComplete: () => {
+      if (t !== tok || !open) return;
+      fill(i); upgrade(i);
+      gsap.to(body, { opacity: 1, duration: reduced ? 0.01 : 0.2 });
+    } });
+  };
+  const close = (refocus, instant) => {
+    if (!open) return;
+    open = false; tok++;
+    hero.classList.remove('is-pop');
+    const from = cards[cur];
+    tl && tl.kill();
+    const done = () => { pop.hidden = true; gsap.set(pop, { clearProps: 'transform,opacity' }); gsap.set(stage, { clearProps: 'transform' }); gsap.set(body, { clearProps: 'opacity' }); };
+    ctl && ctl.release();
+    if (instant) done();
+    else if (reduced) { gsap.set(stage, { clearProps: 'transform' }); tl = gsap.to(pop, { opacity: 0, duration: 0.2, onComplete: done }); }
+    else {
+      tl = gsap.timeline({ onComplete: done });
+      tl.to(pop, { yPercent: 118, duration: 0.55, ease: 'power3.in' }, 0)
+        .to(stage, { scale: 1, y: 0, duration: 0.7, ease: 'power3.inOut' }, 0);
+    }
+    if (refocus) {
+      const target = from && getComputedStyle(from).visibility !== 'hidden' ? from : col;
+      if (target === col) col.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    }
+  };
+
+  cards.forEach((c, i) => c.addEventListener('click', () => { if (open) doSwap(i); else doOpen(i); }));
+  q('.hp-x', pop).addEventListener('click', () => close(true));
+  document.addEventListener('pointerdown', e => {
+    downInPop = !!(e.target.closest && e.target.closest('#hero-pop'));
+  }, true);
+  // a press that starts outside the pop-up and is not on a card closes it (click, so a touch scroll does not)
+  document.addEventListener('click', e => {
+    if (!open) return;
+    const t = e.target;
+    if (downInPop || !t.closest || t.closest('#hero-pop') || t.closest('.hc')) return;
+    close(false);
+  });
+  document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { e.preventDefault(); close(true); } });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) close(false, true); }).observe(hero);
+  addEventListener('pagehide', () => close(false, true));
+  let wasMobile = mobile();
+  addEventListener('resize', () => { const m = mobile(); if (m !== wasMobile) { wasMobile = m; close(false, true); } else if (open) close(false, true); });
+  addEventListener('scroll', () => { if (open && mobile() && Math.abs(scrollY - y0) > innerHeight * 0.25) close(false); }, { passive: true });
+  return api;
 }
