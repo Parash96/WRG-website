@@ -1,30 +1,27 @@
 import { gsap } from 'gsap';
 import { reduced } from './smooth.js';
 
-// WRG logo pointer (mouse only, fine pointers, >820px, no reduced motion).
+// "Gilded lens" cursor (mouse only, fine pointers, >820px, no reduced motion).
 //
-// HOTSPOT: the tiny ink point at the top-left of the cursor is the real pointer position. It follows the
-// mouse 1:1 (transform written straight in the pointermove handler, never lerped), so clicks land exactly
-// where the ink point is. The gold mark hangs 5px down-right of it, like the body of an arrow, and is purely
-// decorative: its mountain cut-outs, tilt and ring may lag, the hotspot never does.
+// HOTSPOT: the 6px ink dot is the real pointer position. Its transform is written straight in the pointermove
+// handler (1:1, never lerped), so clicks land exactly where the dot is. The gold ring trails it with a
+// frame-time-normalised lerp, stretches along the direction of travel and morphs per target (link, label, text,
+// media). The ring is decoration; the hotspot never lags.
 //
-// The native cursor is hidden (html.has-logo-cursor, see ambient.css) only after a real mouse move, and the
-// class is removed again on leave, blur, touch/pen, and tab hide. If this module never runs, nothing is hidden.
-// Contract: [data-cursor="View|Drag|Go|..."] shows that label under the mark.
-const TEXTY = 'input, textarea, select, [contenteditable], [contenteditable] *, p, li, h1, h2, h3, dd, dt';
+// The native cursor is hidden (html.has-cursor, see cursor.css) only after a real mouse move, and the class is
+// removed again on leave, blur, touch/pen, pointercancel and tab hide. Over the modal ring <dialog> (top layer, which
+// no z-index can beat) both parts hide and the native cursor shows. If this module never runs, nothing is hidden.
+// Contract: [data-cursor="View|Drag|Go|..."] labels the ring; data-cursor="" means the plain hover state.
+// Precedence: data-cursor, then ACTION, then TEXTY, then MEDIA.
+const NATIVE = 'input, textarea, select, [contenteditable], [contenteditable] *';
+const TEXTY = 'p, li, h1, h2, h3, dd, dt';
 const ACTION = 'a, button, [role="button"], summary, label, .ring-btn';
 const MEDIA = '.media, .arch, picture, img, video';
-const DEEP = '.btn, .ring-btn:hover';
 
-const MARK = `<svg class="lc-mark" viewBox="48 36 746 700" aria-hidden="true" focusable="false">
-  <defs><mask id="lc-mask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1240" height="1200">
-    <rect x="-200" y="-200" width="1240" height="1200" fill="#fff"/>
-    <g class="lc-peaks"><path fill="#000" d="M66 512 L312 200 L430 435 L305 650 L305 1000 L-200 1000 L-200 512 Z"/><path fill="#000" d="M305 650 L578 332 L762 540 L1040 540 L1040 1000 L200 1000 Z"/></g>
-  </mask></defs>
-  <circle class="lc-sun" cx="421" cy="409" r="369" mask="url(#lc-mask)"/>
-  <path class="lc-shard" d="M260 380 L108 608 L124 628 Z"/>
-  <path class="lc-shard" d="M512 472 L324 712 L366 725 Z"/>
-</svg>`;
+const REST = 36;
+const LERP = 0.18;
+const clampDt = ms => Math.min(50, Math.max(1, ms || 16.667));
+const ease = (k, dt) => 1 - Math.pow(1 - k, dt / 16.667);
 
 export function init() {
   if (reduced) return;
@@ -34,74 +31,187 @@ export function init() {
 
   const root = document.documentElement;
   const el = document.createElement('div');
-  el.className = 'lc';
+  el.className = 'gc';
   el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<i class="lc-dot"></i><div class="lc-body"><div class="lc-tilt"><div class="lc-grow">${MARK}<svg class="lc-ring" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="30" cy="30" r="28" pathLength="1"/></svg></div></div></div><span class="lc-label"></span>`;
-  const ripple = document.createElement('div');
-  ripple.className = 'lc-ripple';
-  ripple.setAttribute('aria-hidden', 'true');
-  document.body.append(el, ripple);
-  const peaks = el.querySelector('.lc-peaks');
-  const tilt = el.querySelector('.lc-tilt');
-  const label = el.querySelector('.lc-label');
+  el.innerHTML = '<i class="gc-dot"><b></b></i><div class="gc-ring"><div class="gc-shape"></div><span class="gc-label"></span></div>';
+  document.body.append(el);
+  const dot = el.querySelector('.gc-dot');
+  const dotCore = dot.firstElementChild;
+  const ring = el.querySelector('.gc-ring');
+  const shape = el.querySelector('.gc-shape');
+  const label = el.querySelector('.gc-label');
 
-  let live = false, over = null;
-  let px = -100, py = -100, lx = 0, ly = 0;
-  let vx = 0, vy = 0;        // smoothed pointer velocity (decoration only)
-  let rise = 0, riseTo = 0;  // mountains lift on links
-  let lastPeak = '', lastTilt = '';
+  let live = false, ready = false, over = null, dialogOpen = false, running = false;
+  let px = -100, py = -100;          // pointer
+  let rx = -100, ry = -100;          // ring centre
+  let sx = 1, sy = 1, ang = 0;       // stretch (eased)
+  let down = 1, downV = 0, downTo = 1;
+  let tx = 0, ty = 0;                // ring target offset (magnet)
+  let rect = null, magnet = false;   // cached target rect (invalidated on scroll)
+  let mode = '', labelText = '';
+  let lastT = 0;
 
-  const show = () => { if (!live) { live = true; root.classList.add('has-logo-cursor'); el.classList.add('is-on'); } };
-  const hide = () => { live = false; root.classList.remove('has-logo-cursor'); el.classList.remove('is-on', 'is-down'); };
+  const dim = { w: REST, h: REST };
+  gsap.set(shape, { width: REST, height: REST });
+  gsap.set(dotCore, { scale: 1 });
+
+  // ---------- state morphs ----------
+  const MODES = {
+    plain: { w: REST, h: REST, r: '18px', bg: 'rgba(239,230,214,0)', bd: '#C8A05A', dot: 1 },
+    link:  { w: 56, h: 56, r: '28px', bg: 'rgba(239,230,214,.55)', bd: '#C8A05A', dot: 0 },
+    label: { w: 84, h: 84, r: '42px', bg: 'rgba(239,230,214,.94)', bd: '#C8A05A', dot: 0 },
+    media: { w: 64, h: 64, r: '32px', bg: 'rgba(246,243,236,.14)', bd: '#C8A05A', dot: 0.6 },
+    text:  { w: 2, h: 22, r: '1px', bg: 'rgba(200,160,90,1)', bd: 'rgba(200,160,90,1)', dot: 0 },
+  };
+  function morph(m) {
+    if (m === mode) return;
+    mode = m;
+    const s = MODES[m];
+    el.dataset.mode = m;
+    gsap.to(shape, { width: s.w, height: s.h, borderRadius: s.r, backgroundColor: s.bg, borderColor: s.bd, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+    gsap.to(dotCore, { scale: s.dot, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+    dim.w = s.w; dim.h = s.h;
+  }
+  function setLabel(text) {
+    if (text === labelText) return;
+    labelText = text;
+    gsap.killTweensOf(label);
+    const put = () => {
+      label.textContent = '';
+      if (!text) return;
+      if (/^drag$/i.test(text)) {
+        label.innerHTML = '<i>\u2039</i><span></span><i>\u203A</i>';
+        label.querySelector('span').textContent = text;
+      } else label.textContent = text;
+    };
+    if (!text) { gsap.to(label, { opacity: 0, duration: 0.15, ease: 'power3.out', onComplete: put }); return; }
+    if (label.textContent) gsap.to(label, { opacity: 0, duration: 0.1, onComplete: () => { put(); gsap.to(label, { opacity: 1, duration: 0.22, ease: 'power3.out' }); } });
+    else { put(); gsap.to(label, { opacity: 1, duration: 0.3, delay: 0.08, ease: 'power3.out' }); }
+  }
+
+  function resolve(t) {
+    if (!t || !t.closest) return;
+    if (t.closest(NATIVE)) { over = t; root.classList.add('gc-native'); el.classList.remove('is-on'); return; }
+    root.classList.remove('gc-native');
+    if (live && !dialogOpen) el.classList.add('is-on');
+    over = t;
+    const cue = t.closest('[data-cursor]');
+    const action = t.closest(ACTION);
+    let m = 'plain', text = '';
+    if (cue) { text = cue.dataset.cursor.trim(); m = text ? 'label' : (action ? 'link' : 'plain'); }
+    else if (action) m = 'link';
+    else if (t.closest(TEXTY)) m = 'text';
+    else if (t.closest(MEDIA)) m = 'media';
+    setLabel(m === 'label' ? text : '');
+    morph(m);
+    // Magnet: small plain targets pull the ring about 30% toward their centre (never the .is-magnetic contact button).
+    magnet = false; rect = null;
+    if (m === 'link' && action && !action.classList.contains('is-magnetic')) {
+      const r = action.getBoundingClientRect();
+      if (r.width < 80 && r.height < 80) { rect = r; magnet = true; }
+    }
+    wake();
+  }
+
+  // ---------- visibility ----------
+  const show = () => { if (!live) { live = true; ready = false; root.classList.add('has-cursor'); } };
+  const hide = () => {
+    live = false; ready = false; over = null;
+    root.classList.remove('has-cursor', 'gc-native');
+    el.classList.remove('is-on', 'is-down');
+    stop();
+  };
+  const refresh = () => {
+    if (!live || !ready || dialogOpen) return;
+    const t = document.elementFromPoint(px, py);
+    if (t) { over = null; resolve(t); }
+  };
 
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') { hide(); return; }
-    show();
     px = e.clientX; py = e.clientY;
-    el.style.transform = `translate3d(${px}px,${py}px,0)`; // hotspot: 1:1, no easing
+    if (!live) show();
+    dot.style.transform = `translate3d(${px}px,${py}px,0)`; // hotspot: 1:1, no easing
+    if (!ready) {
+      // First move (or re-entry): the ring snaps to the pointer, then fades in. No fly-in from (0,0).
+      ready = true; rx = px; ry = py; sx = sy = 1; lastT = 0;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      shape.style.transform = 'translate(-50%,-50%)';
+      const t = document.elementFromPoint(px, py);
+      mode = ''; labelText = ''; over = null;
+      if (t) resolve(t);
+      requestAnimationFrame(() => { if (live && !dialogOpen && !root.classList.contains('gc-native')) el.classList.add('is-on'); });
+    }
+    wake();
   }, { passive: true });
   addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse') { hide(); return; }
-    el.classList.add('is-down');
+    el.classList.add('is-down'); downTo = 0.82; wake();
   }, { passive: true });
-  addEventListener('pointerup', () => el.classList.remove('is-down'), { passive: true });
-  addEventListener('click', e => {
-    if (!live || !e.clientX && !e.clientY) return; // keyboard-synthesised clicks have no position
-    ripple.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
-    ripple.classList.remove('is-go'); void ripple.offsetWidth; ripple.classList.add('is-go');
-  }, { passive: true });
+  const up = () => { el.classList.remove('is-down'); downTo = 1; wake(); };
+  addEventListener('pointerup', up, { passive: true });
+  addEventListener('pointercancel', () => { up(); hide(); }, { passive: true });
   document.addEventListener('pointerleave', hide);
-  document.documentElement.addEventListener('mouseleave', hide);
+  root.addEventListener('mouseleave', hide);
+  root.addEventListener('pointerleave', hide);
+  document.addEventListener('mouseout', e => { if (!e.relatedTarget) hide(); });
   addEventListener('blur', hide);
   document.addEventListener('visibilitychange', () => { if (document.hidden) hide(); });
   mq.addEventListener && mq.addEventListener('change', () => { if (!mq.matches) hide(); });
 
   document.addEventListener('pointerover', e => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || !live) return;
     const t = e.target.closest ? e.target : e.target.parentElement;
     if (!t || t === over) return;
-    over = t;
-    const cue = t.closest('[data-cursor]');
-    const action = t.closest(ACTION);
-    const text = cue ? cue.dataset.cursor : (!action && t.closest(MEDIA) ? 'View' : '');
-    label.textContent = text;
-    el.classList.toggle('is-label', !!text);
-    el.classList.toggle('is-link', !!action && !text);
-    el.classList.toggle('is-text', !action && !text && !!t.closest(TEXTY));
-    el.classList.toggle('is-deep', !!t.closest(DEEP));
-    riseTo = action && !text ? -34 : 0;
+    resolve(t);
   });
 
-  // One loop for the decoration only. Writes are skipped when nothing changed (no layout reads, ever).
-  gsap.ticker.add(() => {
-    if (!live) return;
-    vx += ((px - lx) - vx) * 0.18; vy += ((py - ly) - vy) * 0.18;
-    lx = px; ly = py;
-    rise += (riseTo - rise) * 0.14;
-    const k = 1.3, mx = Math.max(-22, Math.min(22, -vx * k)), my = Math.max(-22, Math.min(22, -vy * k)) + rise;
-    const a = `translate(${mx.toFixed(1)} ${my.toFixed(1)})`;
-    if (a !== lastPeak) { peaks.setAttribute('transform', a); lastPeak = a; }
-    const r = `rotate(${Math.max(-12, Math.min(12, vx * 0.7)).toFixed(1)}deg)`;
-    if (r !== lastTilt) { tilt.style.transform = r; lastTilt = r; }
-  });
+  // Scrolling under a still mouse: drop the cached rect, then re-resolve once the scroll settles.
+  let sTimer = 0;
+  addEventListener('scroll', () => {
+    rect = null;
+    clearTimeout(sTimer);
+    sTimer = setTimeout(refresh, 140);
+  }, { passive: true });
+
+  // The modal ring dialog lives in the top layer: fall back to the native cursor while it is open.
+  const syncDialog = () => {
+    const open = root.classList.contains('rg-open');
+    if (open === dialogOpen) return;
+    dialogOpen = open;
+    if (open) { el.classList.remove('is-on'); stop(); }
+    else if (live) setTimeout(() => { ready = true; refresh(); rx = px; ry = py; if (!root.classList.contains('gc-native')) el.classList.add('is-on'); }, 60);
+  };
+  new MutationObserver(syncDialog).observe(root, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('close', syncDialog, true);
+
+  // ---------- one loop, running only while something is still moving ----------
+  function tick(_, deltaMs) {
+    const dt = clampDt(deltaMs);
+    const a = ease(LERP, dt);
+    if (magnet) {
+      if (!rect) { rect = over && over.closest(ACTION) ? over.closest(ACTION).getBoundingClientRect() : null; if (!rect) magnet = false; }
+      if (rect) { tx = (rect.left + rect.width / 2 - px) * 0.3; ty = (rect.top + rect.height / 2 - py) * 0.3; }
+    } else { tx = 0; ty = 0; }
+    const gx = px + tx, gy = py + ty;
+    const ox = rx, oy = ry;
+    rx += (gx - rx) * a; ry += (gy - ry) * a;
+    // Stretch along the direction of travel with speed; relaxes at rest.
+    const vx = (rx - ox) / dt * 16.667, vy = (ry - oy) / dt * 16.667;
+    const sp = Math.hypot(vx, vy);
+    const k = Math.min(1, sp / 28);
+    if (sp > 0.6) ang = Math.atan2(vy, vx) * 180 / Math.PI;
+    const wantX = mode === 'text' ? 1 : 1 + 0.25 * k, wantY = mode === 'text' ? 1 : 1 - 0.15 * k;
+    const b = ease(0.22, dt);
+    sx += (wantX - sx) * b; sy += (wantY - sy) * b;
+    // Press spring (slightly under-damped so release springs back).
+    const steps = Math.max(1, Math.round(dt / 8));
+    for (let i = 0; i < steps; i++) { downV += (downTo - down) * 0.12; downV *= 0.72; down += downV; }
+    ring.style.transform = `translate3d(${rx.toFixed(2)}px,${ry.toFixed(2)}px,0)`;
+    shape.style.transform = `translate(-50%,-50%) rotate(${ang.toFixed(1)}deg) scale(${(sx * down).toFixed(4)},${(sy * down).toFixed(4)})`;
+    const settled = Math.abs(gx - rx) < 0.1 && Math.abs(gy - ry) < 0.1 && Math.abs(sx - wantX) < 0.002 && Math.abs(sy - wantY) < 0.002 && Math.abs(down - downTo) < 0.002 && Math.abs(downV) < 0.002;
+    if (settled) { stop(); ring.style.transform = `translate3d(${gx}px,${gy}px,0)`; rx = gx; ry = gy; }
+  }
+  function wake() { if (!running && live && !dialogOpen && !document.hidden) { running = true; gsap.ticker.add(tick); } }
+  function stop() { if (running) { running = false; gsap.ticker.remove(tick); } }
 }

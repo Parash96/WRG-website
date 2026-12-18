@@ -90,10 +90,10 @@
 
 /* page state while open */
 html.rg-lock { overflow: hidden; }
-html.rg-open .lc, html.rg-open .lc-ripple { opacity: 0 !important; }
-html.has-logo-cursor.rg-open .rg-dlg, html.has-logo-cursor.rg-open .rg-dlg * { cursor: auto !important; }
-html.has-logo-cursor.rg-open .rg-dlg :is(button, .rg-shell) { cursor: pointer !important; }
-html.has-logo-cursor.rg-open .rg-dlg .rg-frame, html.has-logo-cursor.rg-open .rg-dlg .rg-frame * { cursor: default !important; }
+html.rg-open .gc { opacity: 0 !important; }
+html.has-cursor.rg-open .rg-dlg, html.has-cursor.rg-open .rg-dlg * { cursor: auto !important; }
+html.has-cursor.rg-open .rg-dlg :is(button, .rg-shell) { cursor: pointer !important; }
+html.has-cursor.rg-open .rg-dlg .rg-frame, html.has-cursor.rg-open .rg-dlg .rg-frame * { cursor: default !important; }
 
 @media (max-width: 820px) {
   .rg { padding-bottom: clamp(6rem, 16vh, 9rem); }
