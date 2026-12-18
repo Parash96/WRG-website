@@ -170,3 +170,6 @@ Accepted all points. (Stand-in Sonnet reviewer.)
 - No protected files and no new npm deps.
 - Use recommended defaults and fix minor issues yourself.
 - Leave no background processes running.
+
+## Captain update (mid-task)
+Three scrolls: left rolled (previous), centre open (current value), right rolled (next). Next: centre rolls up and merges into the left stack; the right scroll moves to centre and unrolls. Prev mirrors it. Rolled scrolls carry a numeral tag and are clickable. Commit message: "values: three-scroll manuscript with rolling hand-off". Sent to the crewmate by message.
