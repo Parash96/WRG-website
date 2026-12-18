@@ -28,3 +28,4 @@
 - [done (retired)] T25 hero pop-up + train + about speed + no scroll cue — merged; cross-browser 54/54 pages + pop-up flow 7/7 engines
 - [done (retired)] T26 partners core card + gears + sector type scale — 2da4555 merged
 - [done] Train: left start on entry, slower continuous loop — 15addbb; pushed; deployed live (version 3b096b80); live checks Chrome 18/18, Safari/iPhone/iPad 27/27
+- [running] T27 gilded lens cursor — sonnet/worktree
