@@ -2,8 +2,8 @@ import { gsap } from 'gsap';
 import { reduced } from './smooth.js';
 
 // Ambient section backgrounds. Most of the motion is CSS (transform/opacity keyframes in ambient.css);
-// this module adds the two things CSS cannot do: gold dust on a canvas (Values) and scroll + pointer parallax
-// on the photo fragments (Partnerships), both from ONE gsap.ticker callback.
+// this module adds what CSS cannot do: gold dust on a canvas (Values), from one gsap.ticker callback.
+// (Partnerships has no ambient layer any more: its 3D WRG and clouds live in partners.js.)
 // - Every section gets an IntersectionObserver: off-screen it gets .amb-paused (CSS animations pause, the
 //   ticker skips it). document.hidden also skips everything.
 // - Layers are built lazily, as their section comes within a screen of the viewport.
@@ -52,28 +52,8 @@ function dust(host, section) {
   return layer;
 }
 
-function fragments(host, section) {
-  const frags = [...host.querySelectorAll('.amb-frag')].map(el => ({ el, depth: +el.dataset.depth || 1, x: 0, y: 0 }));
-  let top = 0, h = 0, vh = innerHeight;
-  const measure = () => { const r = section.getBoundingClientRect(); top = r.top + scrollY; h = r.height; vh = innerHeight; };
-  measure();
-  return {
-    section, visible: false, resize: measure,
-    update() {
-      const mid = scrollY + vh / 2 - (top + h / 2);       // 0 when the section is centred in the viewport
-      for (const f of frags) {
-        const ty = -mid * 0.12 * f.depth + py * 10 * f.depth;
-        const tx = px * 16 * f.depth;
-        if (Math.abs(ty - f.y) < 0.15 && Math.abs(tx - f.x) < 0.15) continue;
-        f.x = tx; f.y = ty;
-        f.el.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0)`;
-      }
-    },
-  };
-}
-
 export function init() {
-  const sections = [...document.querySelectorAll('.values, .sectors-section, .partnerships, .contact, .footer')];
+  const sections = [...document.querySelectorAll('.values, .sectors-section, .contact, .footer')];
   if (!sections.length) return;
 
   // Reduced motion: layers stay as static pictures (CSS stops every animation); dust is drawn once.
@@ -86,9 +66,6 @@ export function init() {
     if (section.classList.contains('values')) {
       const host = section.querySelector('.amb-dust');
       if (host) layer = dust(host, section);
-    } else if (section.classList.contains('partnerships')) {
-      const host = section.querySelector('.amb-partners');
-      if (host && motion) layer = fragments(host, section);
     }
     if (!layer) return;
     layer.visible = section.__ambVisible || false;

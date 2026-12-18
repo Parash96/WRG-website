@@ -27,6 +27,7 @@ import { init as initBand } from './js/band.js';
 import { init as initContours } from './js/contours.js';
 import { init as initNav } from './js/nav.js';
 import { init as initAmbient } from './js/ambient.js';
+import { init as initPartners } from './js/partners.js';
 
 initMenu();
 initSmooth();
@@ -35,6 +36,7 @@ initReveals();
 initValues();
 initAbout();
 initRing();
+initPartners();
 ScrollTrigger.sort();
 window.__wrg = true;
 

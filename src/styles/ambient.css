@@ -68,18 +68,6 @@
 .amb-sectors .amb-rings + .amb-rings { width: min(100vw, 1300px); margin: calc(min(100vw, 1300px) / -2) 0 0 calc(min(100vw, 1300px) / -2); animation-duration: 220s; animation-direction: reverse; }
 
 /* Partnerships: sector-photo fragments drifting at different depths */
-.amb-frag { position: absolute; will-change: transform; }
-.amb-frag-in { width: 100%; height: 100%; overflow: hidden; background: var(--limestone); box-shadow: 0 14px 34px -18px rgba(60, 42, 16, .45); animation: amb-bob 9s ease-in-out infinite alternate; }
-.amb-frag picture { display: block; width: 100%; height: 100%; }
-.amb-frag img { width: 100%; height: 100%; object-fit: cover; }
-@keyframes amb-bob { from { transform: translate3d(0, -7px, 0); } to { transform: translate3d(0, 7px, 0); } }
-.amb-frag--a { right: 7%; top: 4.5rem; width: clamp(5.5rem, 9vw, 8.5rem); aspect-ratio: 4 / 5; }
-.amb-frag--a .amb-frag-in { border-radius: 999px 999px 4px 4px; }
-.amb-frag--b { right: 22%; top: 8.5rem; width: clamp(3.75rem, 5.6vw, 5.5rem); aspect-ratio: 1; }
-.amb-frag--b .amb-frag-in { border-radius: 50%; animation-duration: 12s; animation-direction: alternate-reverse; }
-.amb-frag--c { left: 2.5%; bottom: 1.5rem; width: clamp(5rem, 8vw, 7.5rem); aspect-ratio: 5 / 4; }
-.amb-frag--c .amb-frag-in { border-radius: 4px 4px 999px 999px; animation-duration: 11s; }
-@media (max-width: 700px) { .amb-frag--b, .amb-frag--c { display: none; } .amb-frag--a { right: 6%; top: auto; bottom: .75rem; width: 3.25rem; } }
 
 /* Contact: slow-panning Himalaya band under a champagne veil, gold sheen, richer contours */
 .amb-contact .amb-band { position: absolute; inset: 0; opacity: .55; transform: scaleX(-1); -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
@@ -105,7 +93,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .amb *, .amb-foot *, .contours-svg { animation: none !important; }
-  .amb-frag { transform: none !important; }
   .amb-foot i { translate: 120% 0; }
   .amb-contact .amb-sheen { display: none; }
 }
