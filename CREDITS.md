@@ -20,8 +20,12 @@ All stock images are used under the [Unsplash License](https://unsplash.com/lice
 
 ## Profile images
 
-`values` (Kathmandu temple roofs) and the Swayambhunath stupa photograph (used only as a cropped thumbnail in the picture drum, `public/img/drum/d13-about.webp`) come from the White Rock Group company profile and are (c) White Rock Group. The wall and drum thumbnails (`public/img/wall`, `public/img/drum`) are cropped, re-encoded derivatives of the photographs credited above.
+`values` (Kathmandu temple roofs) and the Swayambhunath stupa photograph (a cropped thumbnail in the picture ring, `public/img/drum/d13-about.webp`, and the larger photograph opened from it, `public/img/stupa-1200.webp`) come from the White Rock Group company profile and are (c) White Rock Group. The wall and drum thumbnails (`public/img/wall`, `public/img/drum`) are cropped, re-encoded derivatives of the photographs credited above.
 
 ## Logo
 
 The White Rock Group mark and wordmark (`src/assets/wrg-mark.svg`, `src/assets/wrg-logo.svg`) are a vector redraw of the company logo and belong to White Rock Group.
+
+## Illustration
+
+The line illustration behind the picture ring (hills, pylons, skyline, dam, train, moon) is an original hand-built SVG drawn for this site; it is not traced from any stock image.

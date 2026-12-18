@@ -4,9 +4,6 @@
 .drum { --h: 84px; --gap: 10px; position: relative; padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4rem, 7vw, 7rem); }
 /* soft ivory seam into About: the drum fades into the colour the wall's veil starts from */
 .drum::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(3.5rem, 7vw, 6.5rem); pointer-events: none; background: linear-gradient(180deg, rgba(246, 243, 236, 0), rgb(246, 243, 236)); }
-.drum-cap { color: #5A4116; /* darker than --gold-deep: the aurora's gold blobs sit behind it */ display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem .9rem; margin: 0 auto clamp(1.5rem, 3vw, 2.5rem); padding-inline: var(--gutter); text-align: center; }
-.cap-g { display: inline-flex; align-items: center; gap: .5rem .9rem; white-space: nowrap; }
-.drum-dot { width: 4px; height: 4px; background: var(--gold); transform: rotate(45deg); flex: none; }
 
 /* Static: a wrapped, centred row of pictures, one copy of each */
 .drum-belt { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); max-width: 1180px; margin-inline: auto; padding-inline: var(--gutter); }
@@ -29,10 +26,3 @@
 .js .drum-card img, .js .drum-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; }
 .js .drum-back { transform: rotateY(180deg); background: var(--limestone) center / cover no-repeat; border: 1px solid rgba(251, 250, 246, .85); box-sizing: border-box; }
 .js .drum-card img { box-sizing: border-box; }
-
-/* Phones: three centred lines. Separators between groups are hidden, so none can end or start a line. */
-@media (max-width: 820px) {
-  .drum-cap { flex-direction: column; gap: .6rem; letter-spacing: .18em; }
-  .drum-cap .sep { display: none; }
-  .cap-g { gap: .6rem; }
-}

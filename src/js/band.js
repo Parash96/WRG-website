@@ -11,6 +11,9 @@ const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); r
 const ease = t => 1 - Math.pow(1 - t, 3);
 const easeIO = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
+// Handle for the ring section (ring.js): turn a photo to the front, slow the spin, read the live state.
+export const drumApi = { ready: false, turnTo() {}, setRate() {} };
+
 export function init() {
   const root = document.querySelector('.drum');
   if (!root || reduced || !document.documentElement.classList.contains('js')) return;
@@ -31,7 +34,7 @@ function build(root) {
     back.className = 'drum-back';
     back.style.backgroundImage = `url("${front.currentSrc || front.src}")`;
     card.appendChild(back);
-    return { front, back, fo: 1, bo: 1 };
+    return { front, back, fo: 1, bo: 1, pe: true };
   });
   const N = cards.length;
   let R = 800, C = 0, arc = new Float32Array(N), ang = new Float32Array(N), fine = matchMedia('(pointer:fine)').matches;
@@ -49,7 +52,8 @@ function build(root) {
 
   // state
   let mode = 0;              // 0 waiting, 1 curling, 2 running
-  let yaw = 0, boost = 1, dragV = 0, dragging = false, lastX = 0;
+  let yaw = 0, boost = 1, dragV = 0, dragging = false, lastX = 0, rate = 1, turning = null;
+  const T = { v: 0 };
   let px = 0, py = 0, nx = 0, ny = 0, hover = false;
   let visible = false;
   const E = { glide: 0, curl: 0 };
@@ -57,6 +61,9 @@ function build(root) {
   const opacityFor = c => 0.26 + 0.74 * smooth(-0.15, 0.72, c);
   const setOpacity = (i, phi) => {
     const c = Math.cos(phi), o = opacityFor(c), f = faces[i];
+    // only the front hemisphere takes clicks, so a click never lands on a card seen through the drum
+    const pe = c > 0.34;
+    if (pe !== f.pe) { f.pe = pe; cards[i].style.pointerEvents = pe ? '' : 'none'; }
     if (c >= 0) { if (Math.abs(o - f.fo) > .008) { f.front.style.opacity = o.toFixed(3); f.fo = o; } }
     else if (Math.abs(o - f.bo) > .008) { f.back.style.opacity = o.toFixed(3); f.bo = o; }
   };
@@ -108,6 +115,7 @@ function build(root) {
   stage.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse') return;
     dragging = true; lastX = e.clientX; dragV = 0;
+    if (turning) { turning.kill(); turning = null; }
   });
   addEventListener('pointermove', e => {
     if (!dragging || mode !== 2) return;
@@ -129,17 +137,29 @@ function build(root) {
     if (mode === 0 || !visible || document.hidden) return;
     const dt = Math.min(dtms / 1000, 0.05);
     if (mode === 1) { renderCurl(); return; }
+    if (turning && turning.isActive()) { renderRun(); return; }
     const v = lenis ? Math.abs(lenis.velocity) : 0;
     const target = Math.min(3, 1 + v / 14);
     boost += (target - boost) * (1 - Math.exp(-dt / (target > boost ? 0.12 : 0.4)));
     if (!dragging) dragV *= Math.exp(-dt * 2.6);
-    yaw += dragging ? 0 : -BASE * boost * dt + dragV * dt;
+    yaw += dragging ? 0 : -BASE * boost * rate * dt + dragV * dt;
     if (dragging) dragV *= 0.9;
     const a = 1 - Math.exp(-dt / 0.18);
     nx += ((hover ? px * 4 : 0) - nx) * a;
     ny += ((hover ? py * 4 : 0) - ny) * a;
     renderRun();
   });
+
+  drumApi.ready = true;
+  drumApi.setRate = r => { rate = r; };
+  drumApi.turnTo = (i, dur = 1.1) => {
+    if (mode !== 2 || !(i >= 0 && i < N)) return;
+    let tgt = -ang[i];
+    tgt += Math.round((yaw - tgt) / TAU) * TAU;       // shortest way round
+    if (turning) turning.kill();
+    T.v = yaw;
+    turning = gsap.to(T, { v: tgt, duration: dur, ease: 'power3.inOut', onUpdate: () => { yaw = T.v; } });
+  };
 
   // --- entrance: once, when the drum is on screen
   const arm = () => { mode = 1; renderCurl(); };
