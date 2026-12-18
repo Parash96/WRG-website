@@ -19,3 +19,4 @@
 - [done (retired)] T16s web facts — context/web-facts.md
 - [done (retired)] T17 values manuscript book — f794524
 - [done (retired)] T18 values book v2 — 39b4db8
+- [running] T19 partnerships 3D WRG + clouds — sonnet/fm/wrg-site
