@@ -23,3 +23,5 @@
 - [done (retired)] T20 partnerships orbit — 6cdc302 ; deployed live (version a2e1190e)
 - [done (retired)] T21 contact people ring — 3a81ff0 merged
 - [done (retired)] T22 sector pages — 2131958 merged ; deployed live (version f876da75)
+- [running] T23 values scroll — sonnet/worktree
+- [running] T24 sector pages v2 — sonnet/worktree
