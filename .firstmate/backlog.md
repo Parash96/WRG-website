@@ -20,4 +20,4 @@
 - [done (retired)] T17 values manuscript book — f794524
 - [done (retired)] T18 values book v2 — 39b4db8
 - [done (retired)] T19 partnerships 3D WRG + clouds — 07a1011
-- [done (retired)] T20 partnerships orbit — 6cdc302
+- [done (retired)] T20 partnerships orbit — 6cdc302 ; deployed live (version a2e1190e)
